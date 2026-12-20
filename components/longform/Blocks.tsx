@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ArticleChart } from "@/components/longform/ArticleChart";
 import { HugeiconsIcon, ArrowRightIcon, CheckIcon, ClockIcon, SparklesIcon } from "@/components/icons";
 import { InlineMarkdown } from "@/components/longform/Markdown";
 import { LocalSeoAuditCalculator } from "@/components/blog/LocalSeoAuditCalculator";
@@ -7,7 +9,7 @@ import { ArchitectureVisualizer } from "@/components/blog/ArchitectureVisualizer
 import { KeywordClusterExplorer } from "@/components/blog/KeywordClusterExplorer";
 import { CoreWebVitalsMeter } from "@/components/blog/CoreWebVitalsMeter";
 import { MythVsRealityCard } from "@/components/blog/MythVsRealityCard";
-import { slugify, type ContentBlock } from "@/lib/blog";
+import { formatDate, slugify, type ContentBlock } from "@/lib/blog";
 
 const body = "text-[17px] leading-[1.75] text-white/[0.84]";
 
@@ -31,8 +33,86 @@ function Block({ block, first }: { block: ContentBlock; first: boolean }) {
         </h2>
       );
 
+    case "subheading":
+      return (
+        <h3 id={slugify(block.text)} className="!mt-10 scroll-mt-28 text-[21px] font-semibold leading-snug tracking-[-.02em] text-white">
+          {block.text}
+        </h3>
+      );
+
     case "paragraph":
       return <p className={body}><InlineMarkdown>{block.text}</InlineMarkdown></p>;
+
+    case "answer":
+      return (
+        <aside aria-label="Short answer" className="rounded-[22px] border border-white/[0.08] bg-white/[0.06] p-6 sm:p-7">
+          <h3 className="text-xl font-semibold text-white">{block.question}</h3>
+          <p className={`mt-3 ${body}`}><InlineMarkdown>{block.answer}</InlineMarkdown></p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-white/[0.84] marker:text-[#BEF70A]">
+            {block.points.map((point, i) => <li key={i}><InlineMarkdown>{point}</InlineMarkdown></li>)}
+          </ul>
+        </aside>
+      );
+
+    case "stats":
+      return (
+        <ul aria-label="Key numbers" className="grid gap-4 sm:grid-cols-3">
+          {block.items.map((item) => {
+            const detail = (
+              <>
+                <span className="block text-3xl font-semibold tracking-tight text-[#BEF70A]">{item.value}</span>
+                <span className="mt-2 block text-sm text-white/80">{item.label}</span>
+              </>
+            );
+            return (
+              <li key={item.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.05]">
+                {item.href ? <a href={item.href} className="block h-full rounded-2xl p-5 hover:bg-white/[0.06]">{detail}</a> : <div className="p-5">{detail}</div>}
+              </li>
+            );
+          })}
+        </ul>
+      );
+
+    case "figure":
+      return (
+        <figure id={`fig-${block.n}`} aria-labelledby={`fig-${block.n}-title`} className="!my-10 scroll-mt-28 border-y border-white/10 py-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#BEF70A]">Figure {block.n}</p>
+          <h3 id={`fig-${block.n}-title`} className="mt-2 text-[22px] font-semibold leading-tight text-white">{block.title}</h3>
+          {block.takeaway && <p className="mt-2 text-base leading-7 text-white/80">{block.takeaway}</p>}
+          <div className="my-6"><ArticleChart chart={block.chart} /></div>
+          <details className="mb-3">
+            <summary className="w-fit cursor-pointer py-2 text-sm font-semibold text-[#BEF70A]">View data table</summary>
+            <Block block={{ type: "table", ...block.table }} first={false} />
+          </details>
+          <figcaption className="text-sm leading-6 text-white/70"><InlineMarkdown>{block.source}</InlineMarkdown></figcaption>
+        </figure>
+      );
+
+    case "sources":
+      return (
+        <div>
+          <p className="text-[15px] leading-6 text-white/75">
+            {block.note && <>{block.note} </>}Sources reviewed <time dateTime={block.reviewed}>{formatDate(block.reviewed)}</time>.
+          </p>
+          <ol className="mt-5 divide-y divide-white/10 border-y border-white/10">
+            {block.items.map((item, i) => (
+              <li key={i} id={`ref-${i + 1}`} className="flex scroll-mt-28 gap-4 py-4 target:bg-white/[0.08]">
+                <span className="w-6 shrink-0 text-[#BEF70A]">{i + 1}</span>
+                <div className="min-w-0 text-base leading-6 text-white/[0.84] [overflow-wrap:anywhere]">
+                  {item.title}
+                  <div className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-sm leading-6">
+                    {item.links.map((link) => (
+                      <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="font-semibold text-[#BEF70A] underline underline-offset-4">
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
 
     case "list":
       return (
@@ -86,16 +166,31 @@ function Block({ block, first }: { block: ContentBlock; first: boolean }) {
     case "image":
       return (
         <figure>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={block.src} alt={block.alt} loading="lazy" className="aspect-[16/9] w-full rounded-2xl border border-white/[0.08] object-cover" />
-          {block.caption && <figcaption className="mt-2.5 text-sm text-white/63">{block.caption}</figcaption>}
+          {block.src.startsWith("/") && block.width && block.height ? (
+            <Image src={block.src} alt={block.alt} width={block.width} height={block.height} sizes="(min-width: 800px) 760px, 100vw" className="h-auto w-full rounded-2xl border border-white/[0.08]" />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={block.src} alt={block.alt} loading="lazy" width={block.width} height={block.height} className="h-auto w-full rounded-2xl border border-white/[0.08]" />
+          )}
+          {block.caption && <figcaption className="mt-2.5 text-sm text-white/70"><InlineMarkdown>{block.caption}</InlineMarkdown></figcaption>}
         </figure>
       );
 
-    case "table":
+    case "image-pair":
       return (
+        <div className="grid items-start gap-4 sm:grid-cols-2">
+          {block.images.map((image) => (
+            <a key={image.src} href={image.src} className="block rounded-2xl focus-visible:outline-offset-4">
+              <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 800px) 372px, (min-width: 640px) 48vw, 100vw" className="h-auto w-full rounded-2xl border border-white/[0.08]" />
+            </a>
+          ))}
+        </div>
+      );
+
+    case "table": {
+      const table = (
         <div className="jt-wrap">
-          <table className="jt min-w-[520px]">
+          <table className={block.headers.length > 3 ? "jt min-w-[520px]" : "jt [&_thead_th]:whitespace-normal"}>
             <thead>
               <tr>
                 {block.headers.map((header, i) => (
@@ -119,6 +214,14 @@ function Block({ block, first }: { block: ContentBlock; first: boolean }) {
           </table>
         </div>
       );
+      if (!block.caption) return table;
+      return (
+        <figure>
+          {table}
+          <figcaption className="mt-2.5 text-sm leading-6 text-white/70"><InlineMarkdown>{block.caption}</InlineMarkdown></figcaption>
+        </figure>
+      );
+    }
 
     case "code":
       return (

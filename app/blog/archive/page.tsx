@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HeroBackground } from "@/components/HeroBackground";
 import { CTASection } from "@/components/CTASection";
 import { BlogArchiveExplorer } from "@/components/blog/BlogArchiveExplorer";
-import { getArchiveByDate, getArchiveStats } from "@/lib/blog";
+import { getArchiveByDate, getArchiveStats, formatDate, type Post } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog Archive by Date — Timeline, Calendar & Search",
@@ -11,8 +11,16 @@ export const metadata: Metadata = {
     "Advanced blog archive: search and filter Jadeed Solutions articles by year, month and topic. Timeline, calendar heatmap and list views.",
 };
 
+// Only pass listing fields to the interactive archive, without article bodies.
+function archiveCard({ slug, title, category, cover, excerpt, date, readingTime, authorSlug }: Post) {
+  return { slug, title, category, cover, excerpt, date, dateLabel: formatDate(date), readingTime, authorSlug };
+}
+
 export default function BlogArchiveIndexPage() {
-  const archive = getArchiveByDate();
+  const archive = getArchiveByDate().map((year) => ({
+    ...year,
+    months: year.months.map((month) => ({ ...month, posts: month.posts.map(archiveCard) })),
+  }));
   const stats = getArchiveStats();
 
   return (
@@ -49,7 +57,7 @@ export default function BlogArchiveIndexPage() {
 
       <section className="bg-transparent py-10 md:py-14">
         <div className="container max-w-5xl">
-          <BlogArchiveExplorer archive={archive} stats={stats} />
+          <BlogArchiveExplorer archive={archive} stats={{ ...stats, latest: archive[0]?.months[0]?.posts[0] }} />
         </div>
       </section>
 

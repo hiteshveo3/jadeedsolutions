@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { FootnoteRef } from "@/components/longform/Footnote";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -17,7 +18,12 @@ export function sectionId(number: number | string) {
 const linkClass =
   "font-semibold text-[#BEF70A] underline decoration-[#BEF70A]/30 underline-offset-4 transition-colors hover:decoration-[#BEF70A]";
 
-function MarkdownLink({ href = "", children }: { href?: string; children?: ReactNode }) {
+function MarkdownLink({ href = "", title, children }: { href?: string; title?: string; children?: ReactNode }) {
+  const source = href.match(/^#ref-(\d+)$/);
+  if (source && title?.includes("||")) {
+    const [name, url] = title.split("||");
+    return <FootnoteRef number={source[1]} name={name} url={url} />;
+  }
   if (href.startsWith("/")) return <Link href={href} className={linkClass}>{children}</Link>;
   if (href.startsWith("#")) return <a href={href} className={linkClass}>{children}</a>;
   return <a href={href} target="_blank" rel="noreferrer" className={linkClass}>{children}</a>;
@@ -26,7 +32,7 @@ function MarkdownLink({ href = "", children }: { href?: string; children?: React
 const components: Components = {
   p: ({ children }) => <p className="mt-5 text-[17px] leading-[1.75] text-white/[0.84] first:mt-0">{children}</p>,
   strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
-  a: ({ href, children }) => <MarkdownLink href={href}>{children}</MarkdownLink>,
+  a: ({ href, title, children }) => <MarkdownLink href={href} title={title}>{children}</MarkdownLink>,
   h3: ({ children }) => {
     const text = textOf(children);
     const match = text.match(/^(\d+\.\d+)\s+(.*)$/);

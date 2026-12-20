@@ -1,16 +1,17 @@
 import type { Post } from "@/lib/blog";
 
-export const seoChecklist2026: Post = {
+export const seoChecklist2026: Omit<Post, "date"> = {
   slug: "seo-checklist-2026",
   title: "The 2026 SEO Checklist: Rank Higher This Year",
   excerpt:
     "A practical, no-fluff SEO checklist for local service businesses: measurement, crawling, Core Web Vitals, site structure, on-page, Google Business Profile, schema, links, AI search and the monthly routine that keeps it all moving.",
-  date: "2026-06-18",
   updated: "2026-09-29",
   readingTime: "17 min read",
   category: "SEO",
   authorSlug: "sameer-ahmad-basra",
-  cover: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1600&q=80",
+  cover: "/blog/seo-checklist-paper-cover.webp",
+  coverSize: { width: 1536, height: 1024 },
+  coverAlt: "The words 2026 SEO Checklist on layered mauve paper tabs with a cut-out checkmark",
   content: [
     {
       type: "paragraph",
@@ -311,7 +312,7 @@ export const seoChecklist2026: Post = {
       type: "cta",
       title: "Want us to run this checklist for you?",
       text: "See [SEO services](/services/seo) and [pricing](/pricing) — fixed plans or a share of the paid jobs we generate.",
-      label: "Get a free growth plan",
+      label: "Apply for partnership",
       href: "/contact",
     },
   ],

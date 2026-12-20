@@ -1,16 +1,17 @@
 import type { Post } from "@/lib/blog";
 
-export const googleAdsRoiFundamentals: Post = {
+export const googleAdsRoiFundamentals: Omit<Post, "date"> = {
   slug: "google-ads-roi-fundamentals",
   title: "Google Ads ROI: The Fundamentals That Actually Matter",
   excerpt:
     "Stop judging ads by clicks. How local service businesses work out a break-even cost per lead, track calls and booked jobs, structure campaigns, cut wasted spend and handle leads so Google Ads makes money.",
-  date: "2026-03-21",
   updated: "2026-09-29",
   readingTime: "16 min read",
   category: "Digital Advertising",
   authorSlug: "sameer-ahmad-basra",
-  cover: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=1600&q=80",
+  cover: "/blog/roi-clicks-to-work.webp",
+  coverSize: { width: 1536, height: 1024 },
+  coverAlt: "Google Ads ROI illustrated in four colour-coded stages: clicks, calls, bookings and confirmed work",
   content: [
     {
       type: "paragraph",
@@ -242,7 +243,7 @@ export const googleAdsRoiFundamentals: Post = {
       type: "cta",
       title: "Want ads that pay for themselves?",
       text: "Tell us your services, area and average job value — we will show you your break-even cost per lead before you spend anything.",
-      label: "Get a free growth plan",
+      label: "Apply for partnership",
       href: "/contact",
     },
   ],

@@ -1,5 +1,10 @@
 "use client";
 
+import Image from "next/image";
+import { blogDate } from "@/lib/blog-calendar";
+import { localSeoAdsCover as cover } from "@/lib/blog-cover-art";
+
+
 import { FaqCards } from "@/components/site/ui";
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -7,6 +12,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { articlePart1, articleFaqs, articlePart2 } from "./articleContent";
 
+const published = blogDate("local-seo-google-ads-service-business");
 const SlidingArrow = ({ colorClass = "text-white" }) => (
   <div className="relative w-4 h-4 overflow-hidden flex items-center justify-center -mr-1">
     <svg className={"absolute w-4 h-4 " + colorClass + " -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out"} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -168,7 +174,7 @@ export default function SingleBlogPage() {
             </span>
             
             <h1 className="text-[38px] md:text-[54px] lg:text-[60px] font-semibold text-white leading-[1.12] tracking-tight mb-8 max-w-[900px]">
-              How to Scale Your Local Service Business With Precision Marketing
+              Local SEO &amp; Google Ads for Service Businesses: 2026 Guide
             </h1>
             <p className="text-[18px] md:text-[21px] text-white/68 max-w-[800px] mb-10 leading-relaxed font-normal">
               The complete 2026 playbook for local SEO, Google Ads, conversion optimization, call tracking, reviews, and revenue-focused growth.
@@ -180,7 +186,7 @@ export default function SingleBlogPage() {
                 Team Jadeed
               </Link>
               <span>•</span>
-              <span>August 24, 2026</span>
+              <time dateTime={published}>{new Date(published).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
               <span>•</span>
               <span>25 min read</span>
             </div>
@@ -193,9 +199,7 @@ export default function SingleBlogPage() {
           {/* Main Article Content */}
           <div className="flex-1 w-full min-w-0 max-w-[800px]">
             
-            <div className="w-full h-[300px] md:h-[480px] bg-black/25 rounded-2xl border border-white/[0.08] mb-14 flex items-center justify-center text-white/28 overflow-hidden relative shadow-sm">
-               <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-85"></div>
-            </div>
+            <Image {...cover} priority sizes="(max-width: 920px) 96vw, 800px" className="mb-14 h-auto w-full rounded-2xl" />
             
             {/* ARTICLE CONTENT USING CUSTOM COMPONENTS */}
             <div className="text-[16.5px] leading-relaxed text-white/88 font-normal">
@@ -235,59 +239,6 @@ export default function SingleBlogPage() {
         </div>
       </section>
 
-      {/* Related Articles Section (Clean Inverted Styling on #f9f9f9 background) */}
-      <div className="w-full bg-transparent py-24 px-6 border-t border-white/[0.08]">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
-            <div>
-              <h2 className="text-[32px] font-bold text-white mb-2">Continue Reading</h2>
-              <p className="text-white/68 text-[18px]">More strategies to help your local business grow.</p>
-            </div>
-            <Link href="/blog" className="bg-[#BEF70A] text-[#0B1F12] font-semibold px-6 py-3 rounded-xl flex items-center gap-2 hover:bg-black/70 transition-colors group shadow-sm">
-              View all articles <SlidingArrow colorClass="text-white" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "How to automate your lead follow-ups via WhatsApp", 
-                date: "Aug 20, 2026", 
-                cat: "Automation",
-                img: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-              },
-              {
-                title: "5 Website mistakes costing your moving company thousands", 
-                date: "Aug 18, 2026", 
-                cat: "Web Design",
-                img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-              },
-              {
-                title: "Understanding Google Local Services Ads vs Traditional PPC", 
-                date: "Aug 12, 2026", 
-                cat: "Google Ads",
-                img: "https://images.unsplash.com/photo-1533750516457-a7f992034fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-              }
-            ].map((item, idx) => (
-              <div key={idx} className="flex flex-col bg-white/[0.05] border border-white/[0.08] rounded-2xl p-6 shadow-sm group">
-                <div className="w-full h-[180px] bg-black/25 rounded-xl mb-6 overflow-hidden relative">
-                   <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
-                </div>
-                <span className="inline-block bg-[#06301D]/[0.06] text-[#BEF70A] text-[12px] font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-4 self-start">
-                  {item.cat}
-                </span>
-                <h3 className="text-[19px] font-bold text-white leading-snug mb-4 group-hover:text-[#BEF70A] transition-colors">
-                  {item.title}
-                </h3>
-                <div className="mt-auto pt-4 border-t border-white/[0.08]">
-                  <span className="text-[13.5px] text-white/58 font-medium">{item.date}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-    </main>
+      </main>
   );
 }

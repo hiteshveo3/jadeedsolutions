@@ -12,15 +12,17 @@ import {
   GridIcon,
   type IconSvgElement,
 } from "@/components/icons";
-import {
-  formatDate,
-  type ArchiveYear,
-  type Post,
-} from "@/lib/blog";
-import { CategoryTile } from "@/components/blog/CategoryTile";
+import type { ArchiveYear as FullArchiveYear, ArchiveMonth } from "@/lib/blog";
+import type { PostSummary } from "@/components/blog/BlogGrid";
+import { BlogCover } from "@/components/blog/BlogCover";
 import { getAuthor } from "@/lib/authors";
 
 type ViewMode = "timeline" | "calendar" | "list";
+
+type Post = PostSummary & { authorSlug: string };
+type ArchiveYear = Omit<FullArchiveYear, "months"> & {
+  months: (Omit<ArchiveMonth, "posts"> & { posts: Post[] })[];
+};
 
 type Stats = {
   totalPosts: number;
@@ -91,6 +93,7 @@ export function BlogArchiveExplorer({
         return {
           ...year,
           months,
+          monthCounts: year.monthCounts.map((_, i) => months.find((m) => Number(m.month) === i + 1)?.count ?? 0),
           count: months.reduce((s, m) => s + m.count, 0),
         };
       })
@@ -111,6 +114,13 @@ export function BlogArchiveExplorer({
       setActiveYear(filteredArchive[0].year);
     }
   }, [filteredArchive, activeYear]);
+
+  // Reveal matching articles even when their month was previously collapsed.
+  useEffect(() => {
+    if (query.trim() || category !== "All") {
+      setOpenMonths(new Set(filteredArchive.flatMap((y) => y.months.map((m) => m.key))));
+    }
+  }, [query, category, filteredArchive]);
 
   function toggleMonth(key: string) {
     setOpenMonths((prev) => {
@@ -166,15 +176,10 @@ export function BlogArchiveExplorer({
           href={`/blog/${latest.slug}`}
           className="group grid overflow-hidden rounded-3xl bg-white/[0.05] md:grid-cols-[1.1fr_1fr]"
         >
-          <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[240px]">
-            <CategoryTile category={latest.category} readingTime={latest.readingTime} fill />
-            <span className="absolute left-4 top-4 rounded-full bg-[#BEF70A] px-3 py-1 text-xs font-bold text-[#0B1F12]">
-              Latest
-            </span>
-          </div>
+          <BlogCover post={latest} sizes="(max-width: 767px) 94vw, (max-width: 1023px) 49vw, 510px" className="rounded-2xl" priority />
           <div className="flex flex-col justify-center p-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-wider text-[#BEF70A]">
-              {latest.category}
+              Latest · {latest.category}
             </p>
             <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white group-hover:text-[#BEF70A]">
               {latest.title}
@@ -183,7 +188,7 @@ export function BlogArchiveExplorer({
               {latest.excerpt}
             </p>
             <p className="mt-4 text-xs text-white/62">
-              {latestAuthor?.name} · {formatDate(latest.date)} ·{" "}
+              {latestAuthor?.name} · {latest.dateLabel} ·{" "}
               {latest.readingTime}
             </p>
             <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#BEF70A]">
@@ -204,6 +209,8 @@ export function BlogArchiveExplorer({
               className="shrink-0 text-white/62"
             />
             <input
+              type="search"
+              aria-label="Search the blog archive"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search title, topic, excerpt…"
@@ -621,9 +628,13 @@ function ListView({ posts }: { posts: Post[] }) {
               <td className="px-4 py-3.5 sm:px-5">
                 <Link
                   href={`/blog/${p.slug}`}
-                  className="font-semibold text-white hover:text-[#BEF70A]"
+                  className="flex flex-col gap-3 font-semibold text-white hover:text-[#BEF70A] md:flex-row md:items-center"
                 >
-                  {p.title}
+                  <div className="w-24 shrink-0">
+                    <BlogCover post={p} sizes="96px" className="rounded-md" />
+                  </div>
+                  <span>{p.title}</span>
+                  <span className="text-xs font-normal text-white/70 sm:hidden">{p.dateLabel}</span>
                 </Link>
               </td>
               <td className="hidden px-4 py-3.5 md:table-cell">
@@ -632,7 +643,7 @@ function ListView({ posts }: { posts: Post[] }) {
                 </span>
               </td>
               <td className="hidden whitespace-nowrap px-4 py-3.5 text-white/62 sm:table-cell">
-                {formatDate(p.date)}
+                {p.dateLabel}
               </td>
               <td className="whitespace-nowrap px-4 py-3.5 text-white/62 sm:px-5">
                 {p.readingTime}
@@ -649,20 +660,18 @@ function PostMiniCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex h-full gap-3 overflow-hidden rounded-xl bg-white/[0.05] p-2.5"
+      className="group flex h-full flex-col gap-3 overflow-hidden rounded-xl bg-white/[0.05] p-3"
     >
-      <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-white/[0.05]">
-        <CategoryTile category={post.category} readingTime={post.readingTime} fill />
-      </div>
+      <BlogCover post={post} sizes="(max-width: 639px) 85vw, (max-width: 1023px) 43vw, 426px" className="rounded-lg" />
       <div className="min-w-0 flex-1 py-0.5">
         <p className="text-[10px] font-bold uppercase tracking-wider text-[#BEF70A]">
           {post.category}
         </p>
-        <p className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-white group-hover:text-[#BEF70A]">
+        <p className="mt-1 text-base font-semibold leading-snug text-white group-hover:text-[#BEF70A]">
           {post.title}
         </p>
         <p className="mt-1 text-[11px] text-white/62">
-          {formatDate(post.date)} · {post.readingTime}
+          {post.dateLabel} · {post.readingTime}
         </p>
       </div>
     </Link>

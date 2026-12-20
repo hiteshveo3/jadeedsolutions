@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { HugeiconsIcon, ArrowRightIcon } from "@/components/icons";
+import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { ContentBlocks } from "@/components/longform/Blocks";
 import { InlineMarkdown } from "@/components/longform/Markdown";
 import { FaqCards } from "@/components/site/ui";
 import { LongformBody, LongformHero, LongformSection, Pill } from "@/components/longform/Layout";
 import { ShareRow } from "@/components/blog/ShareRow";
 import { getAuthor } from "@/lib/authors";
-import { formatDate, getPost, getRelatedPosts, getToc, postArchiveHref, posts } from "@/lib/blog";
+import { formatDate, getPost, getToc, postArchiveHref, posts } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 
 /** Posts with their own hand-built route under app/blog/<slug>. */
@@ -27,6 +27,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   if (!post) return {};
   const url = `${siteConfig.url}/blog/${post.slug}`;
   const author = getAuthor(post.authorSlug);
+  const image = new URL(post.cover, siteConfig.url).href;
   return {
     title: post.title,
     description: post.excerpt,
@@ -37,13 +38,13 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       title: post.title,
       description: post.excerpt,
       url,
-      images: [post.cover],
+      images: [{ url: image, alt: post.coverAlt ?? post.title }],
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       authors: [author.name],
       section: post.category,
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [post.cover] },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [image] },
   };
 }
 
@@ -58,7 +59,6 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
 
   const url = `${siteConfig.url}/blog/${post.slug}`;
   const author = getAuthor(post.authorSlug);
-  const related = getRelatedPosts(post.slug).filter((p) => p.content.length > 1 || customRoutes.has(p.slug));
   const contents = [
     ...getToc(post).map((item) => {
       const numbered = item.label.match(/^(\d+)\.\s+(.*)$/);
@@ -75,7 +75,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
         "@id": `${url}#article`,
         headline: post.title,
         description: post.excerpt,
-        image: [post.cover],
+        image: [new URL(post.cover, siteConfig.url).href],
         datePublished: post.date,
         dateModified: post.updated ?? post.date,
         inLanguage: "en",
@@ -128,6 +128,11 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
       />
 
       <LongformBody contents={contents} contentsTitle="In this article">
+        {post.cover.startsWith("/blog/") && (
+          <Image src={post.cover} alt={post.coverAlt ?? post.title}
+            width={post.coverSize?.width ?? 1536} height={post.coverSize?.height ?? 1024}
+            sizes="(max-width: 900px) 96vw, 810px" priority className="mb-9 h-auto w-full rounded-2xl" />
+        )}
         <ContentBlocks blocks={post.content} />
 
         {post.faqs && post.faqs.length > 0 && (
@@ -153,30 +158,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
         </div>
       </LongformBody>
 
-      {related.length > 0 && (
-        <section className="bg-transparent py-14 sm:py-20" aria-labelledby="related-heading">
-          <div className="container max-w-[1200px]">
-            <div className="flex items-end justify-between gap-4">
-              <h2 id="related-heading" className="text-[28px] font-semibold tracking-[-.035em] sm:text-4xl">Keep reading</h2>
-              <Link href="/blog" className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#BEF70A]">
-                All articles <HugeiconsIcon icon={ArrowRightIcon} size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {related.map((p) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} className="group flex flex-col rounded-[24px] border border-white/[0.08] bg-white/[0.05] p-6 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.09]">
-                  <span className="text-xs font-bold uppercase tracking-[.12em] text-[#BEF70A]">{p.category} · {p.readingTime}</span>
-                  <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-.02em]">{p.title}</h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-white/68">{p.excerpt}</p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-[#BEF70A]">
-                    Read article <HugeiconsIcon icon={ArrowRightIcon} size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <RelatedPosts slug={post.slug} />
     </>
   );
 }

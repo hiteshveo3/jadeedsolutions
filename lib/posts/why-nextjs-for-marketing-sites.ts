@@ -1,11 +1,10 @@
 import type { Post } from "@/lib/blog";
 
-export const whyNextjsForMarketingSites: Post = {
+export const whyNextjsForMarketingSites: Omit<Post, "date"> = {
   slug: "why-nextjs-for-marketing-sites",
   title: "Why We Build Marketing Sites with Next.js",
   excerpt:
     "Speed, crawlable HTML, built-in SEO tools and room to grow — plus the honest trade-offs against WordPress and site builders, and when Next.js is the wrong choice for a local service business.",
-  date: "2026-05-02",
   updated: "2026-09-29",
   readingTime: "14 min read",
   category: "Web Development",

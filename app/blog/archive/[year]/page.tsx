@@ -9,7 +9,7 @@ import {
   getArchiveByDate,
   getPostsByYear,
 } from "@/lib/blog";
-import { CategoryTile } from "@/components/blog/CategoryTile";
+import { BlogCover } from "@/components/blog/BlogCover";
 import { HugeiconsIcon, ArrowRightIcon, CalendarIcon } from "@/components/icons";
 
 export function generateStaticParams() {
@@ -150,9 +150,10 @@ export default async function BlogYearArchivePage(props: { params: Promise<{ yea
                     href={`/blog/${p.slug}`}
                     className="group overflow-hidden rounded-2xl bg-white/[0.05]"
                   >
-                    <div className="relative aspect-[16/9] bg-transparent">
-                      <CategoryTile category={p.category} readingTime={p.readingTime} fill />
-                    </div>
+                    <BlogCover
+                      post={{ ...p, cover: p.archiveCovers?.year ?? p.cover }}
+                      sizes="(max-width: 639px) 94vw, (max-width: 1023px) 46vw, 480px"
+                    />
                     <div className="p-5">
                       <span className="text-xs font-bold uppercase tracking-wider text-[#BEF70A]">
                         {p.category}

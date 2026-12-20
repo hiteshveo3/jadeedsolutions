@@ -1,16 +1,26 @@
+import { schedulePosts } from "@/lib/blog-calendar";
+import { beyondGoogle } from "@/lib/posts/beyond-google";
+import { fieldNotesPosts } from "@/lib/posts/field-notes";
+import { placementPosts } from "@/lib/posts/article-placements";
 import { seoChecklist2026 } from "@/lib/posts/seo-checklist-2026";
 import { whyNextjsForMarketingSites } from "@/lib/posts/why-nextjs-for-marketing-sites";
 import { googleAdsRoiFundamentals } from "@/lib/posts/google-ads-roi-fundamentals";
+import { beyondCapitalismSocialismAbundance } from "@/lib/posts/beyond-capitalism-socialism-abundance";
+import { instagramFruitCover, localSeoAdsCover } from "@/lib/blog-cover-art";
 
 export type ContentBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string }
+  /** A smaller heading inside a section; not listed in the contents. */
+  | { type: "subheading"; text: string }
   | { type: "list"; items: string[] }
   | { type: "numbered"; items: string[] }
   | { type: "quote"; text: string }
   | { type: "callout"; title?: string; items: string[] }
-  | { type: "image"; src: string; alt: string; caption?: string }
-  | { type: "table"; headers: string[]; rows: string[][] }
+  | { type: "image"; src: string; alt: string; caption?: string; width?: number; height?: number }
+  | { type: "image-pair"; images: readonly [ArticleImage, ArticleImage] }
+  /** `caption` is the source line printed under the table (Markdown allowed). */
+  | { type: "table"; headers: string[]; rows: string[][]; caption?: string }
   | { type: "code"; language?: string; code: string }
   | { type: "cta"; title: string; text?: string; label: string; href: string }
   | {
@@ -23,12 +33,51 @@ export type ContentBlock =
         bullets?: string[];
       }[];
     }
+  /** Google featured-snippet style answer box. */
+  | { type: "answer"; question: string; answer: string; points: string[] }
+  /** A row of key numbers, each linking to the section that explains it. */
+  | { type: "stats"; items: { value: string; label: string; href?: string }[] }
+  /** A numbered figure: chart by default, the same data as a table one tap away. */
+  | {
+      type: "figure";
+      n: number;
+      title: string;
+      takeaway?: string;
+      chart: FigureChart;
+      table: { headers: string[]; rows: string[][] };
+      /** Source line (Markdown allowed). */
+      source: string;
+    }
+  /** Numbered source list; item i gets the anchor `ref-{i+1}` for footnotes. */
+  | {
+      type: "sources";
+      reviewed: string;
+      note?: string;
+      items: { title: string; links: { label: string; url: string }[] }[];
+    }
   | { type: "seo-audit" }
   | { type: "interactive-roadmap" }
   | { type: "architecture-visualizer" }
   | { type: "keyword-cluster-explorer" }
   | { type: "core-web-vitals-meter" }
   | { type: "myth-vs-reality" };
+
+type ArticleImage = { src: string; alt: string; width: number; height: number };
+
+/** Chart kinds drawn by components/longform/figures.tsx. Values are always verified figures. */
+export type FigureChart =
+  /** Tall square bars on a 0–100 track; the filled part and the rest are labelled inside. */
+  | { kind: "share-bands"; bars: { label: string; value: number; display: string; rest: string }[] }
+  /** 100 squares filled in order; parts are percentages and may be fractional. */
+  | { kind: "waffle"; parts: { label: string; value: number; display: string; tone: "deep" | "mid" | "ink" }[]; callout?: string }
+  /** Two columns side by side, one row per measure. */
+  | { kind: "compare"; a: string; b: string; rows: { label: string; a: string; b: string; hint?: string }[] }
+  /** Groups of horizontal bars; every bar starts at zero and each group has its own scale. */
+  | { kind: "bars"; groups: { label: string; rows: { label: string; value: number; display: string; tone?: "deep" | "mid" }[] }[]; note?: string }
+  /** Circles whose areas are proportional to the values. */
+  | { kind: "circles"; items: { label: string; value: number; display: string }[] }
+  /** One source box branching to several outcomes. */
+  | { kind: "flow"; from: { title: string; note?: string }; to: { label: string; note?: string }[]; foot?: string };
 
 export type Faq = { q: string; a: string };
 
@@ -39,28 +88,44 @@ export type Post = {
   date: string;
   /** Last substantive revision, when later than `date`. */
   updated?: string;
+  /** When the figures were last checked against their sources. */
+  reviewed?: string;
+  /** Key figure shown beside the title on desktop (answer-first hero). */
+  heroStat?: { value: string; label: string; source: string };
+  /** One-paragraph answer shown in the hero card; falls back to the excerpt. */
+  shortAnswer?: string;
+  /** Up to four figures for the stat cards under the hero. */
+  stats?: { value: string; label: string }[];
   readingTime: string;
   category: string;
   authorSlug: string;
   cover: string;
+  /** Alternative editorial art for archive cards. The article and social cards retain the primary cover. */
+  archiveCovers?: { year: string; month: string };
+  /** Describes the cover for screen readers; falls back to the title. */
+  coverAlt?: string;
+  coverSize?: { width: number; height: number };
   featured?: boolean;
   content: ContentBlock[];
   faqs?: Faq[];
 };
 
-const postData: Post[] = [
+const postData: Omit<Post, "date">[] = [
+  ...fieldNotesPosts,
+  ...placementPosts,
+  beyondGoogle,
   {
     slug: "download-public-instagram-photos-without-login",
     title: "How to Bulk Download Public Instagram Photos Without Login: 2026 Guide",
     excerpt:
       "Learn how to bulk download photos and videos from a public Instagram profile without logging in using Python and Instaloader, then organize, convert and optimize the images for website SEO.",
-    date: "2026-08-28",
+
     readingTime: "20 min read",
     category: "Development & SEO",
     authorSlug: "sameer-ahmad-basra",
     featured: true,
-    cover:
-      "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1600&q=80",
+    cover: instagramFruitCover.src,
+    coverAlt: instagramFruitCover.alt,
     content: [
       {
         type: "paragraph",
@@ -73,13 +138,13 @@ const postData: Post[] = [
     title: "Local SEO & Google Ads for Service Businesses: 2026 Guide",
     excerpt:
       "Learn how to scale your local service business using precision marketing. Discover the 2026 playbook for local SEO, Google Ads, and conversion optimization.",
-    date: "2026-08-24",
+
     readingTime: "18 min read",
     category: "Local SEO",
     authorSlug: "sameer-ahmad-basra",
     featured: true,
-    cover:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
+    cover: localSeoAdsCover.src,
+    coverAlt: localSeoAdsCover.alt,
     content: [
       {
         type: "paragraph",
@@ -92,7 +157,7 @@ const postData: Post[] = [
     title: "Modern Local SEO Roadmap for a Service-Based Business",
     excerpt:
       "A complete, actionable local SEO roadmap for service businesses — combining technical SEO, Next.js architecture, local content, Google Business Profile, reviews, citations, schema and conversion tracking with authoritative sources.",
-    date: "2026-08-14",
+
     readingTime: "15 min read",
     category: "SEO",
     authorSlug: "sameer-ahmad-basra",
@@ -149,6 +214,13 @@ const postData: Post[] = [
       {
         type: "heading",
         text: "2. Perform intent-based keyword research",
+      },
+      {
+        type: "image",
+        src: "/blog/beyond-google-cover.webp",
+        alt: "A removals van and a map pin beside the search question “Who can help me move in London?”",
+        width: 1536,
+        height: 1024,
       },
       {
         type: "paragraph",
@@ -501,12 +573,13 @@ const postData: Post[] = [
       "How to Use Icons in Mobile Apps and Websites: Complete UI/UX Guide (2026)",
     excerpt:
       "Choose sizes, states, labels, accessibility and performance for interface icons — with practical Iconsax (apps) and Hugeicons (web) systems, Flutter and React patterns, and a full testing checklist.",
-    date: "2026-07-26",
+
     readingTime: "18 min read",
     category: "App Development",
     authorSlug: "sameer-ahmad-basra",
-    cover:
-      "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1600&q=80",
+    cover: "/blog/app-icons-editorial-cover.webp",
+    coverSize: { width: 1536, height: 1024 },
+    coverAlt: "Three ceramic icons, a house, a bell and a heart, on a green design grid with the bell selected",
     content: [
       {
         type: "paragraph",
@@ -1024,7 +1097,7 @@ export function AppIcon({
     title: "10 Best Icon Libraries for Mobile Apps and Websites in 2026 (Rated)",
     excerpt:
       "Compare Hugeicons, Iconsax, Lucide, Phosphor, Tabler, Material Symbols and more — rated for apps and websites, with clear picks for Flutter, Next.js, dashboards and design systems.",
-    date: "2026-07-26",
+
     readingTime: "16 min read",
     category: "App Development",
     authorSlug: "sameer-ahmad-basra",
@@ -1386,13 +1459,14 @@ export function AppIcon({
       "How to Do SEO for a Local Service Business: A Complete Step-by-Step Guide",
     excerpt:
       "A practical local SEO system for movers, cleaners, plumbers and trades — from Google Business Profile and reviews to service pages, pricing, CTAs, Core Web Vitals and a 90-day plan that aims at bookings, not vanity traffic.",
-    date: "2026-07-26",
+
     readingTime: "18 min read",
     category: "SEO",
     authorSlug: "sameer-ahmad-basra",
     featured: true,
-    cover:
-      "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1600&q=80",
+    cover: "/blog/get-found-locally-cover.webp",
+    coverSize: { width: 1536, height: 1024 },
+    coverAlt: "Get Found Locally illustrated as a folded print with a neighbourhood high street and an enlarged detail crop",
     content: [
       {
         type: "paragraph",
@@ -1623,6 +1697,14 @@ export function AppIcon({
           "Frequently asked questions",
           "Quote form and contact options",
         ],
+      },
+      {
+        type: "image",
+        src: "/blog/placements/bedrooms-example.webp",
+        alt: "A moving quote form with two bedrooms selected from four options.",
+        caption: "For a house move, a customer can select the number of bedrooms in one tap.",
+        width: 3840,
+        height: 2560,
       },
       {
         type: "paragraph",
@@ -2016,12 +2098,13 @@ export function AppIcon({
     title: "How to Talk to a Client About Building Their App (Restaurant Example)",
     excerpt:
       "A real-style discovery conversation between Sameer and a London restaurant owner — what to ask, how to quote, timelines, payments and next steps without sounding pushy.",
-    date: "2026-07-26",
+
     readingTime: "12 min read",
     category: "App Development",
     authorSlug: "sameer-ahmad-basra",
-    cover:
-      "https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=1600&q=80",
+    cover: "/blog/restaurant-dinner-tonight-cover.webp",
+    coverSize: { width: 1536, height: 1024 },
+    coverAlt: "A Dinner Tonight pasta advertisement beside a phone showing two table reservation times",
     content: [
       {
         type: "paragraph",
@@ -2042,6 +2125,13 @@ export function AppIcon({
       {
         type: "paragraph",
         text: "Client: Ahmed — restaurant owner, London. Agency: Sameer (Jadeed Solutions). Goal: Android + iOS restaurant app with menu, ordering, Stripe and table booking.",
+      },
+      {
+        type: "image",
+        src: "/blog/restaurant-guests-first.webp",
+        alt: "Illustrated restaurant discovery conversation asking what guests should do first. The answer is to see the menu and book.",
+        width: 1536,
+        height: 1024,
       },
       {
         type: "dialogue",
@@ -2079,6 +2169,23 @@ export function AppIcon({
         items: [
           "Don’t dump a long price list first — greet, ask who they are, then share a starting range.",
           "A starting price sets expectations; always say final cost depends on scope.",
+        ],
+      },
+      {
+        type: "image-pair",
+        images: [
+          {
+            src: "/blog/restaurant-hospitality.webp",
+            alt: "A dinner menu, a sponsored restaurant promotion and a choice of reservation times on lavender",
+            width: 1536,
+            height: 1024,
+          },
+          {
+            src: "/blog/restaurant-campaign.webp",
+            alt: "A sponsored pizza advertisement alongside a form for choosing an indoor or outdoor table",
+            width: 1536,
+            height: 1024,
+          },
         ],
       },
       {
@@ -2366,6 +2473,13 @@ export function AppIcon({
       },
       { type: "heading", text: "Quick checklist you can reuse" },
       {
+        type: "image",
+        src: "/blog/restaurant-todays-menu.webp",
+        alt: "Today’s menu shown on a phone with food photography and an indoor or outdoor table selector",
+        width: 1536,
+        height: 1024,
+      },
+      {
         type: "numbered",
         items: [
           "Greet → ask name, business, city.",
@@ -2410,6 +2524,7 @@ export function AppIcon({
   seoChecklist2026,
   whyNextjsForMarketingSites,
   googleAdsRoiFundamentals,
+  beyondCapitalismSocialismAbundance,
 ];
 
 function blockText(value: unknown): string {
@@ -2434,7 +2549,7 @@ function estimateReadingTime(post: Post): string {
 }
 
 /** Posts rendered from data get a computed reading time; hand-built article routes keep their own. */
-export const posts: Post[] = postData.map((post) =>
+export const posts: Post[] = schedulePosts(postData).map((post) =>
   post.content.length > 3 ? { ...post, readingTime: estimateReadingTime(post) } : post,
 );
 
@@ -2489,6 +2604,7 @@ export function getToc(post: Post): TocItem[] {
 
 export function formatDate(date: string): string {
   return new Date(date).toLocaleDateString("en-US", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",

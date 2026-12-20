@@ -13,7 +13,7 @@ import {
 } from "@/lib/blog";
 import { getAuthor } from "@/lib/authors";
 import { siteConfig } from "@/lib/site";
-import { CategoryTile } from "@/components/blog/CategoryTile";
+import { BlogCover } from "@/components/blog/BlogCover";
 import { HugeiconsIcon, ArrowRightIcon, ArrowDownIcon } from "@/components/icons";
 
 export function generateStaticParams() {
@@ -114,17 +114,18 @@ export default async function BlogMonthArchivePage(props: { params: Promise<{ ye
             return (
               <article
                 key={p.slug}
-                className={`overflow-hidden rounded-3xl bg-white/[0.05] ${
-                  i === 0 ? "md:grid md:grid-cols-[1.1fr_1fr]" : ""
-                }`}
+                className="grid items-center overflow-hidden rounded-3xl bg-white/[0.05] md:grid-cols-[1.1fr_1fr]"
               >
                 <Link
                   href={`/blog/${p.slug}`}
-                  className={`relative block overflow-hidden bg-transparent ${
-                    i === 0 ? "aspect-[16/10] md:aspect-auto md:min-h-[280px]" : "aspect-[21/9]"
-                  }`}
+                  aria-label={p.title}
+                  className="block overflow-hidden rounded-2xl"
                 >
-                  <CategoryTile category={p.category} readingTime={p.readingTime} fill />
+                  <BlogCover
+                    post={{ ...p, cover: p.archiveCovers?.month ?? p.cover }}
+                    sizes="(max-width: 767px) 94vw, (max-width: 1023px) 49vw, 510px"
+                    priority={i === 0}
+                  />
                 </Link>
                 <div className="flex flex-col justify-center p-6 sm:p-8">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#BEF70A]">

@@ -1,7 +1,11 @@
+import { blogDate } from "@/lib/blog-calendar";
+import { instagramFruitCover as cover } from "@/lib/blog-cover-art";
+import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 import React from "react";
 
+const published = blogDate("download-public-instagram-photos-without-login");
 const SITE = siteConfig.url.replace(/\/$/, "");
 
 export const metadata: Metadata = {
@@ -23,20 +27,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: `${SITE}/jadeed-growth-landscape.png`,
-        width: 1897,
-        height: 829,
-        alt: "Workflow for turning public Instagram media into SEO-ready website images",
+        url: SITE + cover.src,
+        width: cover.width,
+        height: cover.height,
+        alt: cover.alt,
       },
     ],
-    publishedTime: "2026-08-28T08:00:00.000Z",
+    publishedTime: published + "T08:00:00.000Z",
   },
   twitter: {
     card: "summary_large_image",
     title: "How to Bulk Download Public Instagram Photos Without Login: 2026 Guide",
     description:
       "A complete guide to retrieving publicly accessible Instagram media in bulk, organizing it with AI agents, converting to WebP, and preparing it for website image SEO.",
-    images: [`${SITE}/jadeed-growth-landscape.png`],
+    images: [SITE + cover.src],
   },
   robots: {
     index: true,
@@ -77,8 +81,8 @@ const jsonLd = {
       "description": "Learn how to bulk download photos and videos from a public Instagram profile without logging in using Python and Instaloader, then organize, convert and optimize the images for website SEO.",
       "inLanguage": "en-US",
       "mainEntityOfPage": `${SITE}/blog/download-public-instagram-photos-without-login`,
-      "datePublished": "2026-08-28T08:00:00.000Z",
-      "dateModified": "2026-08-28T08:00:00.000Z",
+      "datePublished": published + "T08:00:00.000Z",
+      "dateModified": published + "T08:00:00.000Z",
       "publisher": {
         "@id": `${SITE}/#organization`,
       },
@@ -89,7 +93,7 @@ const jsonLd = {
         "jobTitle": "Founder & Technical Lead",
       },
       "articleSection": "Development & SEO",
-      "image": `${SITE}/jadeed-growth-landscape.png`,
+      "image": SITE + cover.src,
     },
     {
       "@type": "BreadcrumbList",
@@ -204,6 +208,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {children}
+      <RelatedPosts slug="download-public-instagram-photos-without-login" />
     </>
   );
 }
