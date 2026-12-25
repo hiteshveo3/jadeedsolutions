@@ -1,47 +1,52 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition, type CSSProperties } from "react";
 import { deleteResult, saveResult } from "@/app/app/(dash)/portal-actions";
 import { Icon } from "@/components/system/Icon";
-import { Kpi } from "@/components/system/Page";
-import { ErrorText, Select, card, field, iconButton, primaryButton, secondaryButton } from "@/components/system/ui";
+import { DateField } from "@/components/system/DateField";
+import { PageHeader } from "@/components/system/Page";
+import { Sheet } from "@/components/system/Sheet";
+import { ErrorText, Select, field, primaryButton } from "@/components/system/ui";
 import { currencySymbol, money } from "@/lib/money";
+import { HOW_FOUND, proofFromCents, QUALIFICATION_LABEL, type HowFound } from "@/lib/partnership";
 import { RESULT_STATUS_LABEL, type ResultEntry, type ResultStatus } from "@/lib/system/types";
-import { cn, pkToday, shortDate } from "@/lib/utils";
+import { cn, initials, pkToday, shortDate } from "@/lib/utils";
+import { RESULT_STEPS } from "./resultSteps";
 
 /* The shared record of customers Jadeed brought in (from Jadeed Marketing): lead → contacted
    → booked → quoted → completed → paid. Both sides add and update it; a fee is worked out
    only when a job is paid. This is the "trust" reporting from the partnership terms: no bank
-   statements, just this record. Design Lab idea 094 A: a table with status filters. */
+   statements, just this record. */
 
 const STATUSES = Object.keys(RESULT_STATUS_LABEL) as ResultStatus[];
 const CHANNELS = ["Website form", "Phone call", "Google Business Profile", "Jadeed AI chat", "Text or WhatsApp", "Other"];
 const asAmount = (cents?: number) => (cents === undefined ? "" : String(cents / 100));
 
-type Draft = { id: string; customer: string; service: string; channel: string; firstContact: string; status: ResultStatus; jobValue: string; paid: string; paidOn: string; notes: string };
+type Draft = { id: string; customer: string; service: string; channel: string; firstContact: string; status: ResultStatus; jobValue: string; paid: string; paidOn: string; howFound: string; proofRef: string; notes: string };
 
-const blank = (): Draft => ({ id: "", customer: "", service: "", channel: "Website form", firstContact: pkToday(), status: "lead", jobValue: "", paid: "", paidOn: "", notes: "" });
+const blank = (): Draft => ({ id: "", customer: "", service: "", channel: "Website form", firstContact: pkToday(), status: "lead", jobValue: "", paid: "", paidOn: "", howFound: "", proofRef: "", notes: "" });
 
-export function ResultStatusPill({ status }: { status: ResultStatus }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold",
-        status === "paid" ? "bg-[#BEF70A] text-[#0B1F12]" : status === "lost" ? "bg-white/[0.05] text-white/45" : status === "completed" ? "bg-[#BEF70A]/[0.14] text-[#BEF70A]" : "bg-white/[0.08] text-white/80"
-      )}
-    >
-      {RESULT_STATUS_LABEL[status]}
-    </span>
-  );
+/** Whether a paid customer will be billed. Nothing shows until the job is paid. */
+export function QualificationPill({ result }: { result: ResultEntry }) {
+  if (result.status !== "paid") return null;
+  const q = result.qualification ?? "qualified";
+  if (q === "qualified" && !result.disputed) return null;
+  return <span title={result.qualificationNote || undefined} className="jd-pill grey">{result.disputed ? "Disputed" : QUALIFICATION_LABEL[q]}</span>;
 }
 
-function ResultForm({ draft, onDone, clientId, feePercent, canSeeMoney, currency }: { draft: Draft; onDone: () => void; clientId?: string; feePercent: number; canSeeMoney: boolean; currency: string }) {
+export function ResultStatusPill({ status }: { status: ResultStatus }) {
+  return <span className={cn("jd-pill", status === "paid" ? "full" : status === "lost" && "grey")}>{RESULT_STATUS_LABEL[status]}</span>;
+}
+
+function ResultForm({ draft, onDone, clientId, feePercent, canSeeMoney, currency, onDelete }: { draft: Draft; onDone: () => void; clientId?: string; feePercent: number; canSeeMoney: boolean; currency: string; onDelete?: () => Promise<{ ok: boolean; error?: string }> }) {
   const [form, setForm] = useState(draft);
   const [error, setError] = useState("");
+  const [sure, setSure] = useState(false);
   const [pending, start] = useTransition();
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setForm((current) => ({ ...current, [key]: value }));
   const fee = form.status === "paid" && Number(form.paid) > 0 ? money(Math.round(Number(form.paid) * feePercent), currency) : null;
   const symbol = currencySymbol(currency);
+  const needsProof = Math.round(Number(form.paid) * 100) >= proofFromCents(currency);
 
   return (
     <form
@@ -49,68 +54,67 @@ function ResultForm({ draft, onDone, clientId, feePercent, canSeeMoney, currency
         event.preventDefault();
         setError("");
         start(async () => {
-          const result = await saveResult(clientId, { ...form, paidOn: form.status === "paid" ? form.paidOn : "" });
+          const result = await saveResult(clientId, { ...form, howFound: form.howFound as HowFound | "", paidOn: form.status === "paid" ? form.paidOn : "" });
           if (result.ok) onDone();
           else setError(result.error);
         });
       }}
-      className="space-y-3 rounded-[18px] bg-[#06301D]/60 p-4 sm:p-5"
+      className="jd-stack"
     >
-      <p className="font-display text-base font-extrabold text-white">{form.id ? `Update ${draft.customer}` : "Add a customer"}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-sm font-semibold text-white">
+      <div className="jd-stack">
+        <label className="block text-sm text-[#4a544a]">
           Customer (name or your reference)
-          <input value={form.customer} onChange={(e) => set("customer", e.target.value)} maxLength={120} className={cn(field, "mt-1.5 font-normal")} />
+          <input value={form.customer} onChange={(e) => set("customer", e.target.value)} maxLength={120} className={cn(field, "mt-1.5")} />
         </label>
-        <label className="block text-sm font-semibold text-white">
+        <label className="block text-sm text-[#4a544a]">
           Service
-          <input value={form.service} onChange={(e) => set("service", e.target.value)} maxLength={120} placeholder="e.g. Boiler repair" className={cn(field, "mt-1.5 font-normal")} />
+          <input value={form.service} onChange={(e) => set("service", e.target.value)} maxLength={120} placeholder="e.g. Boiler repair" className={cn(field, "mt-1.5")} />
         </label>
         <Select label="How they came in" value={form.channel} options={CHANNELS.map((c) => ({ value: c, label: c }))} onChange={(v) => set("channel", v)} />
-        <label className="block text-sm font-semibold text-white">
-          First contact
-          <input type="date" value={form.firstContact} max={pkToday()} onChange={(e) => set("firstContact", e.target.value)} className={cn(field, "mt-1.5 font-normal [color-scheme:dark]")} />
-        </label>
+        <DateField label="First contact" value={form.firstContact} max={pkToday()} onChange={(day) => set("firstContact", day)} />
         <Select label="Where it stands" value={form.status} options={STATUSES.map((s) => ({ value: s, label: RESULT_STATUS_LABEL[s] }))} onChange={(v) => set("status", v)} />
-        <label className="block text-sm font-semibold text-white">
+        <label className="block text-sm text-[#4a544a]">
           Job value (estimate, {symbol})
-          <input inputMode="decimal" value={form.jobValue} onChange={(e) => set("jobValue", e.target.value)} placeholder="e.g. 900" className={cn(field, "mt-1.5 font-normal")} />
+          <input inputMode="decimal" value={form.jobValue} onChange={(e) => set("jobValue", e.target.value)} placeholder="e.g. 900" className={cn(field, "mt-1.5")} />
         </label>
         {form.status === "paid" ? (
           <>
-            <label className="block text-sm font-semibold text-white">
+            <label className="block text-sm text-[#4a544a]">
               Amount the customer paid ({symbol})
-              <input inputMode="decimal" value={form.paid} onChange={(e) => set("paid", e.target.value)} placeholder="e.g. 850" className={cn(field, "mt-1.5 font-normal")} />
+              <input inputMode="decimal" value={form.paid} onChange={(e) => set("paid", e.target.value)} placeholder="e.g. 850" className={cn(field, "mt-1.5")} />
             </label>
-            <label className="block text-sm font-semibold text-white">
-              Paid on
-              <input type="date" value={form.paidOn} max={pkToday()} onChange={(e) => set("paidOn", e.target.value)} className={cn(field, "mt-1.5 font-normal [color-scheme:dark]")} />
+            <DateField label="Paid on" value={form.paidOn} max={pkToday()} onChange={(day) => set("paidOn", day)} />
+            <Select label="How did this customer find you?" value={form.howFound} options={[{ value: "", label: "Choose one…" }, ...HOW_FOUND.map((o) => ({ value: o.value, label: o.label }))]} onChange={(v) => set("howFound", v)} />
+            <label className="block text-sm text-[#4a544a]">
+              Your invoice or quotation number{needsProof ? "" : " (optional)"}
+              <input value={form.proofRef} onChange={(e) => set("proofRef", e.target.value)} maxLength={60} placeholder="e.g. QT-1042" className={cn(field, "mt-1.5")} />
+              {needsProof ? <span className="mt-1.5 block text-[14px]">Needed for a job this size, so we both know the payment is real.</span> : null}
             </label>
           </>
         ) : null}
       </div>
-      <label className="block text-sm font-semibold text-white">
+      <label className="block text-sm text-[#4a544a]">
         Notes
-        <textarea value={form.notes} onChange={(e) => set("notes", e.target.value)} rows={2} maxLength={1000} className={cn(field, "mt-1.5 font-normal")} />
+        <textarea value={form.notes} onChange={(e) => set("notes", e.target.value)} rows={2} maxLength={1000} className={cn(field, "mt-1.5")} />
       </label>
       {fee && canSeeMoney ? (
-        <p className="text-sm text-white/85">
-          Fee on this job: <strong className="text-[#BEF70A]">{fee}</strong> ({feePercent}% of the amount paid). It goes on the next invoice.
+        <p className="jd-say">
+          Fee on this job: <strong>{fee}</strong> ({feePercent}% of the amount paid). It goes on the next invoice.
         </p>
       ) : null}
       <ErrorText error={error} />
-      <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={pending} className={primaryButton}>
-          {pending ? "Saving…" : form.id ? "Save changes" : "Add customer"}
+      <button type="submit" disabled={pending} className="jd-btn l">{pending ? "Saving…" : form.id ? "Save changes" : "Add customer"}</button>
+      {onDelete ? (
+        <button type="button" disabled={pending} className="jd-link justify-center !text-[#a32d2d]" onClick={() => (sure ? start(async () => { const result = await onDelete(); if (result.ok) onDone(); else setError(result.error ?? "Couldn't delete this."); }) : setSure(true))}>
+          {sure ? "Tap again to delete for both sides" : "Delete this customer"}
         </button>
-        <button type="button" onClick={onDone} className={secondaryButton}>
-          Cancel
-        </button>
-      </div>
+      ) : null}
     </form>
   );
 }
 
+/** The shared record: four steps with counts, one step's customers at a time, and one sheet to add or
+    update. Both sides use the same screen. */
 export function ResultsRecord({
   results,
   clientId,
@@ -118,6 +122,8 @@ export function ResultsRecord({
   canSeeMoney,
   isAdmin = false,
   currency = "GBP",
+  heading,
+  start: startStep,
 }: {
   results: ResultEntry[];
   clientId?: string;
@@ -125,15 +131,18 @@ export function ResultsRecord({
   canSeeMoney: boolean;
   isAdmin?: boolean;
   currency?: string;
+  /** The page title, when this is the whole screen. */
+  heading?: string;
+  /** The step to open on (?step=). */
+  start?: string;
 }) {
   const [editing, setEditing] = useState<Draft | null>(null);
-  const [filter, setFilter] = useState<ResultStatus | "">("");
-  const [, start] = useTransition();
-  const shown = useMemo(() => (filter ? results.filter((r) => r.status === filter) : results), [results, filter]);
-  const counts = (status: ResultStatus) => results.filter((r) => r.status === status).length;
-  const paid = results.filter((r) => r.status === "paid");
-  const used = STATUSES.filter((s) => counts(s) > 0);
-  const paidShown = shown.filter((r) => r.status === "paid").reduce((s, r) => s + (r.paidCents ?? 0), 0);
+  const [filter, setFilter] = useState(RESULT_STEPS.some((s) => s.key === startStep) ? startStep! : "all");
+  const lost = results.filter((r) => r.status === "lost").length;
+  const inStep = (key: string) => (key === "all" ? results : key === "lost" ? results.filter((r) => r.status === "lost") : results.filter((r) => RESULT_STEPS.find((s) => s.key === key)?.statuses.includes(r.status)));
+  const shown = inStep(filter);
+  const paid = shown.filter((r) => r.status === "paid");
+  const sum = (key: "paidCents" | "feeCents") => paid.reduce((total, r) => total + (r[key] ?? 0), 0);
 
   const edit = (r: ResultEntry) =>
     setEditing({
@@ -146,177 +155,96 @@ export function ResultsRecord({
       jobValue: asAmount(r.jobValueCents),
       paid: asAmount(r.paidCents),
       paidOn: r.paidOn ?? "",
+      howFound: r.howFound ?? "",
+      proofRef: r.proofRef ?? "",
       notes: r.notes ?? "",
     });
+  const add = (
+    <button type="button" onClick={() => setEditing(blank())} aria-haspopup="dialog" className={primaryButton}>
+      <Icon name="plus" size={18} />
+      Add customer
+    </button>
+  );
+  const editingRow = editing?.id ? results.find((r) => r.id === editing.id) : undefined;
 
   return (
-    <div className="space-y-4">
-      <div className={cn("grid grid-cols-2 gap-3", canSeeMoney ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
-        <Kpi label="Customers brought in" value={results.length} icon="people" />
-        <Kpi label="Paid jobs" value={paid.length} icon="checkCircle" />
-        <Kpi label="Paid by customers" value={money(paid.reduce((s, r) => s + (r.paidCents ?? 0), 0), currency)} icon="money" lime />
-        {canSeeMoney ? <Kpi label="Fees on paid jobs" value={money(paid.reduce((s, r) => s + (r.feeCents ?? 0), 0), currency)} icon="receipt" note={`${feePercent}% of paid jobs only`} /> : null}
+    <>
+      {heading ? <PageHeader title={heading} actions={add} /> : <div className="mb-4 flex justify-end">{add}</div>}
+      <div role="group" aria-label="Steps" className="jd-steps" style={{ "--n": 4 } as CSSProperties}>
+        {RESULT_STEPS.map((step) => (
+          <button key={step.key} type="button" aria-pressed={filter === step.key} onClick={() => setFilter(filter === step.key ? "all" : step.key)}>
+            <i>{inStep(step.key).length}</i>
+            {step.label}
+          </button>
+        ))}
       </div>
-
-      <section className={card}>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5 sm:px-5">
-          <h2 className="text-[15px] text-white">Customers brought in</h2>
-          <div className="flex flex-wrap items-center gap-2">
-            <div role="group" aria-label="Filter by status" className="flex flex-wrap gap-1.5">
-              {(["", ...used] as (ResultStatus | "")[]).map((status) => (
-                <button
-                  key={status || "all"}
-                  type="button"
-                  aria-pressed={filter === status}
-                  onClick={() => setFilter(status)}
-                  className={cn("min-h-9 rounded-full px-3 text-xs font-semibold transition-colors sm:min-h-8", filter === status ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.07] text-white/75 hover:bg-white/[0.11]")}
-                >
-                  {status ? RESULT_STATUS_LABEL[status] : "All"} <span className="opacity-60">{status ? counts(status) : results.length}</span>
-                </button>
-              ))}
-            </div>
-            {!editing ? (
-              <button type="button" onClick={() => setEditing(blank())} className={cn(primaryButton, "min-h-9")}>
-                <Icon name="plus" size={16} />
-                Add customer
-              </button>
-            ) : null}
-          </div>
+      {results.length ? (
+        <div className="jd-chips mb-3">
+          <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All <em>{results.length}</em></button>
+          {lost ? <button type="button" aria-pressed={filter === "lost"} onClick={() => setFilter("lost")}>Lost <em>{lost}</em></button> : null}
         </div>
+      ) : null}
 
-        {editing && !editing.id ? (
-          <div className="p-4 sm:p-5">
-            <ResultForm draft={editing} clientId={clientId} feePercent={feePercent} canSeeMoney={canSeeMoney} currency={currency} onDone={() => setEditing(null)} />
-          </div>
-        ) : null}
-
+      <section className="jd-card jd-list" aria-label="Customers">
         {shown.length ? (
-          <>
-          {/* Phones: one card per customer, nothing to scroll sideways. */}
-          <ul className="divide-y divide-white/[0.06] sm:hidden">
-            {shown.map((r) =>
-              editing?.id === r.id ? (
-                <li key={r.id} className="p-3">
-                  <ResultForm draft={editing} clientId={clientId} feePercent={feePercent} canSeeMoney={canSeeMoney} currency={currency} onDone={() => setEditing(null)} />
-                </li>
-              ) : (
-                <li key={r.id} className="px-4 py-3.5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-white">{r.customer}</p>
-                      <p className="text-xs text-white/55">{[r.service, r.channel].filter(Boolean).join(" · ") || "—"}</p>
-                      <p className="text-xs text-white/40">
-                        First contact {shortDate(r.firstContact)}
-                        {r.invoiceId ? " · on an invoice" : ""}
-                      </p>
-                    </div>
+          <ul className="jd-rows">
+            {shown.map((r) => {
+              const locked = Boolean(r.invoiceId) && !isAdmin;
+              const inner = (
+                <>
+                  <span className="jd-tile" aria-hidden="true">{initials(r.customer)}</span>
+                  <span className="g">
+                    <span>{r.customer}</span>
+                    <small>{[r.service, r.channel, shortDate(r.firstContact)].filter(Boolean).join(" · ")}</small>
+                    {r.status === "paid" && r.qualification && r.qualification !== "qualified" && r.qualificationNote ? <small className="wrap">{r.qualificationNote}</small> : null}
+                    {r.notes ? <small className="hidden lg:block">{r.notes}</small> : null}
+                  </span>
+                  <span className="flex shrink-0 flex-col items-end gap-1 py-1 sm:flex-row sm:items-center sm:gap-3">
+                    <span className="text-right text-[15px]">
+                      {r.status === "paid" ? money(r.paidCents, currency) : r.jobValueCents ? <small>about {money(r.jobValueCents, currency)}</small> : null}
+                      {r.status === "paid" && canSeeMoney ? <small className="hidden sm:block">fee {money(r.feeCents, currency)}{r.invoiceId ? ", invoiced" : ""}</small> : null}
+                    </span>
+                    <QualificationPill result={r} />
                     <ResultStatusPill status={r.status} />
-                  </div>
-                  {r.notes ? <p className="mt-1.5 text-xs text-white/55">{r.notes}</p> : null}
-                  <div className="mt-2.5 flex items-center justify-between gap-3">
-                    <div className="tabular-nums">
-                      {r.status === "paid" ? (
-                        <p className="text-sm">
-                          <b className="font-semibold text-white">{money(r.paidCents, currency)}</b>
-                          {canSeeMoney ? <span className="text-xs text-white/45"> · fee {money(r.feeCents, currency)}</span> : null}
-                        </p>
-                      ) : r.jobValueCents ? (
-                        <p className="text-xs text-white/45">est. {money(r.jobValueCents, currency)}</p>
-                      ) : null}
-                    </div>
-                    <div className="flex shrink-0 items-center gap-1">
-                      {!r.invoiceId || isAdmin ? (
-                        <button type="button" onClick={() => edit(r)} className={cn(secondaryButton, "min-h-9 px-3.5 text-xs")}>
-                          Update
-                        </button>
-                      ) : null}
-                      {isAdmin && !r.invoiceId && clientId ? (
-                        <button type="button" aria-label={`Delete ${r.customer}`} onClick={() => start(async () => void (await deleteResult(clientId, r.id)))} className={iconButton}>
-                          <Icon name="trash" size={16} />
-                        </button>
-                      ) : null}
-                    </div>
-                  </div>
-                </li>
-              )
-            )}
-          </ul>
-          {/* Wider screens: the table (Design Lab idea 094 A). */}
-          <div className="hidden overflow-x-auto px-1 custom-scrollbar sm:block sm:px-2">
-            <table className="jt min-w-[640px]">
-              <thead>
-                <tr>
-                  <th>Customer</th>
-                  <th>How they came in</th>
-                  <th>Where it stands</th>
-                  <th className="text-right">Paid</th>
-                  <th>
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {shown.map((r) =>
-                  editing?.id === r.id ? (
-                    <tr key={r.id}>
-                      <td colSpan={5} className="!p-3">
-                        <ResultForm draft={editing} clientId={clientId} feePercent={feePercent} canSeeMoney={canSeeMoney} currency={currency} onDone={() => setEditing(null)} />
-                      </td>
-                    </tr>
+                  </span>
+                  <Icon name={locked ? "lock" : "chevronRight"} size={18} className="end" />
+                </>
+              );
+              return (
+                <li key={r.id}>
+                  {locked ? (
+                    <div className="jd-row" title="On an invoice, so it can’t be changed">{inner}</div>
                   ) : (
-                    <tr key={r.id}>
-                      <td>
-                        <span className="block !text-white">{r.customer}</span>
-                        <span className="block text-xs font-normal text-white/45">
-                          {[r.service, `first contact ${shortDate(r.firstContact)}`].filter(Boolean).join(" · ")}
-                          {r.invoiceId ? " · on an invoice" : ""}
-                        </span>
-                        {r.notes ? <span className="mt-0.5 block text-xs font-normal text-white/55">{r.notes}</span> : null}
-                      </td>
-                      <td>{r.channel ?? "—"}</td>
-                      <td>
-                        <ResultStatusPill status={r.status} />
-                      </td>
-                      <td className="text-right tabular-nums">
-                        {r.status === "paid" ? (
-                          <>
-                            <span className="block font-semibold text-white">{money(r.paidCents, currency)}</span>
-                            {canSeeMoney ? <span className="block text-xs text-white/45">fee {money(r.feeCents, currency)}</span> : null}
-                          </>
-                        ) : r.jobValueCents ? (
-                          <span className="text-xs text-white/45">est. {money(r.jobValueCents, currency)}</span>
-                        ) : (
-                          "—"
-                        )}
-                      </td>
-                      <td className="whitespace-nowrap text-right">
-                        {!r.invoiceId || isAdmin ? (
-                          <button type="button" onClick={() => edit(r)} className={cn(secondaryButton, "min-h-8 px-3 text-xs")}>
-                            Update
-                          </button>
-                        ) : null}
-                        {isAdmin && !r.invoiceId && clientId ? (
-                          <button type="button" aria-label={`Delete ${r.customer}`} onClick={() => start(async () => void (await deleteResult(clientId, r.id)))} className={cn(iconButton, "ml-1 inline-flex")}>
-                            <Icon name="trash" size={16} />
-                          </button>
-                        ) : null}
-                      </td>
-                    </tr>
-                  )
-                )}
-              </tbody>
-            </table>
-          </div>
-          </>
+                    <button type="button" className="jd-row" aria-haspopup="dialog" onClick={() => edit(r)}>{inner}</button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         ) : (
-          <p className="p-8 text-center text-sm text-white/55">{results.length ? "Nothing with this status." : "No customers recorded yet. Add each new customer Jadeed brings in, then update them as the job moves on."}</p>
+          <p className="jd-empty">{results.length ? RESULT_STEPS.find((s) => s.key === filter)?.empty ?? "Nothing here." : "No customers yet. Add each new customer Jadeed brings in, then update them as the job moves on."}</p>
         )}
-        {shown.length && paidShown ? (
-          <p className="border-t border-white/[0.08] px-4 py-3 text-xs text-white/55 sm:px-5">
-            Paid by customers{filter ? ` (${RESULT_STATUS_LABEL[filter].toLowerCase()})` : ""}: <b className="text-[#BEF70A]">{money(paidShown, currency)}</b>
-          </p>
-        ) : null}
       </section>
-    </div>
+      {paid.length ? (
+        <p className="jd-note mt-3">
+          Your customers paid {money(sum("paidCents"), currency)}
+          {canSeeMoney ? `. Fees, on paid jobs only at ${feePercent}%: ${money(sum("feeCents"), currency)}` : ""}.
+        </p>
+      ) : null}
+
+      {editing ? (
+        <Sheet title={editing.id ? editing.customer : "Add a customer"} onClose={() => setEditing(null)}>
+          <ResultForm
+            draft={editing}
+            clientId={clientId}
+            feePercent={feePercent}
+            canSeeMoney={canSeeMoney}
+            currency={currency}
+            onDone={() => setEditing(null)}
+            onDelete={isAdmin && clientId && editingRow && !editingRow.invoiceId ? () => deleteResult(clientId, editingRow.id) : undefined}
+          />
+        </Sheet>
+      ) : null}
+    </>
   );
 }

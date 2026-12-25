@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">Human Support</title><g fill="#f4f6ef" stroke="#0b1f10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 37h57q12 0 12 12v30H34l6-8V49q0-12 12-12Z"/>
+<path d="M77 61h79q14 0 14 14v29q0 12-14 12H58l7-8V75q0-14 12-14Z"/>
+<path fill="#2e7d3c" d="M88 91c-12-16-23 2 0 16 23-14 12-32 0-16Z"/>
+<path fill="#0b1f10" d="M121 130c4-53 25-69 52-51 24 16 26 47 22 72l-10 1c2-22 1-45-18-57-16-10-29 3-36 37Z"/>
+<path fill="#2e7d3c" d="M139 97c15-23 32-24 48-12 19 14 23 38 20 66l-14 4c4-23 2-48-12-61-13-12-28-13-42 3Z"/>
+<path d="M113 134c8-28 20-45 40-51 19-6 35 10 38 29 2 10 2 22 0 34l6 3c4-32-3-58-23-67-28-13-48 6-61 52Z"/>
+<path fill="#2e7d3c" d="M113 129c-15-2-25 16-28 36-4 22 3 34 16 34l14-2 8-63Z"/>
+<ellipse cx="117" cy="166" rx="23" ry="38" transform="rotate(10 117 166)"/>
+<ellipse fill="#0b1f10" cx="118" cy="165" rx="8" ry="19" transform="rotate(10 118 165)"/>
+<path fill="#0b1f10" d="M193 184c-4 26-32 42-76 44l-1-4c43-3 68-18 72-41Z"/>
+<path d="M185 129c-16-1-18 61-8 66l13 3 11-65Z"/>
+<path fill="#2e7d3c" d="M200 128c20 2 20 21 16 44-4 22-10 28-23 25-17-3-16-14-12-35 3-21 4-36 19-34Z"/>
+<rect fill="#0b1f10" x="98" y="220" width="26" height="14" rx="7"/>
+</g></svg>

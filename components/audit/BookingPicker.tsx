@@ -91,9 +91,9 @@ export function BookingPicker({ token, booked: initial }: { token: string; booke
   if (booked) return <BookedSummary call={booked} />;
 
   return (
-    <div className="rounded-[24px] border border-white/[0.08] bg-white/[0.05] p-5 sm:p-7">
+    <div className="rounded-[16px] border border-white/[0.08] bg-white/[0.05] p-5 sm:p-7">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#BEF70A] text-[#0B1F12]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e6ecdc] text-[#0b1f10]">
           <Icon name="calendar" size={19} />
         </span>
         <div>
@@ -108,14 +108,14 @@ export function BookingPicker({ token, booked: initial }: { token: string; booke
         <p className="mt-5 text-sm text-white/60">Loading times…</p>
       ) : (
         <>
-          <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-white/45">Suggested for you</p>
+          <p className="mt-6 text-[11px] font-semibold tracking-[0.14em] text-[#5a6156]">Suggested for you</p>
           <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
             {suggestions.map((slot) => (
               <SlotButton key={slot.start} slot={slot} zone={zone} selected={selected?.start === slot.start} onSelect={setSelected} />
             ))}
           </div>
 
-          <button type="button" onClick={() => setShowAll((open) => !open)} aria-expanded={showAll} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white underline decoration-[#BEF70A] decoration-2 underline-offset-4">
+          <button type="button" onClick={() => setShowAll((open) => !open)} aria-expanded={showAll} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white underline decoration-[#0b1f10] decoration-2 underline-offset-4">
             {showAll ? "Hide other days" : `See all ${BOOKING.daysAhead} days`}
             <Icon name="chevronDown" size={16} className={cn("transition-transform", showAll && "rotate-180")} />
           </button>
@@ -133,11 +133,11 @@ export function BookingPicker({ token, booked: initial }: { token: string; booke
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveDate(date)}
-                      className={cn("flex min-w-[60px] shrink-0 flex-col items-center rounded-[14px] px-2.5 py-2 transition-colors", active ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.06] text-white hover:bg-white/[0.1]")}
+                      className={cn("flex min-w-[60px] shrink-0 flex-col items-center rounded-[10px] px-2.5 py-2 transition-colors", active ? "bg-[#e6ecdc] text-[#0b1f10]" : "bg-white/[0.06] text-white hover:bg-white/[0.1]")}
                     >
-                      <span className="text-xs font-semibold">{new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: zone }).format(new Date(first))}</span>
-                      <span className="text-lg font-extrabold leading-tight">{new Intl.DateTimeFormat("en-GB", { day: "numeric", timeZone: zone }).format(new Date(first))}</span>
-                      <span className={cn("text-[11px]", active ? "text-[#0B1F12]/70" : "text-white/50")}>{new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: zone }).format(new Date(first))}</span>
+                      <span className="text-xs font-medium">{new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: zone }).format(new Date(first))}</span>
+                      <span className="text-lg font-medium leading-tight">{new Intl.DateTimeFormat("en-GB", { day: "numeric", timeZone: zone }).format(new Date(first))}</span>
+                      <span className={cn("text-[11px]", active ? "text-[#0b1f10]/70" : "text-[#5a6156]")}>{new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: zone }).format(new Date(first))}</span>
                     </button>
                   );
                 })}
@@ -153,10 +153,10 @@ export function BookingPicker({ token, booked: initial }: { token: string; booke
           ) : null}
 
           <fieldset className="mt-6">
-            <legend className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/45">How should Sameer call?</legend>
-            <div className="mt-2.5 flex w-fit flex-wrap rounded-full bg-white/[0.06] p-1" role="radiogroup">
+            <legend className="text-[11px] font-medium tracking-[0.14em] text-[#5a6156]">How should Sameer call?</legend>
+            <div className="mt-2.5 flex w-fit flex-wrap rounded-[10px] bg-white/[0.06] p-1" role="radiogroup">
               {(Object.keys(CALL_METHOD_LABEL) as CallMethod[]).map((value) => (
-                <button key={value} type="button" role="radio" aria-checked={method === value} onClick={() => setMethod(value)} className={cn("h-10 rounded-full px-4 text-sm font-semibold transition-colors", method === value ? "bg-[#BEF70A] text-[#0B1F12]" : "text-white/70 hover:text-white")}>
+                <button key={value} type="button" role="radio" aria-checked={method === value} onClick={() => setMethod(value)} className={cn("h-10 rounded-[10px] px-4 text-sm font-medium transition-colors", method === value ? "bg-[#e6ecdc] text-[#0b1f10]" : "text-white/70 hover:text-white")}>
                   {CALL_METHOD_LABEL[value]}
                 </button>
               ))}
@@ -164,7 +164,7 @@ export function BookingPicker({ token, booked: initial }: { token: string; booke
           </fieldset>
 
           {error ? (
-            <p role="alert" className="mt-4 rounded-[14px] bg-white/[0.06] p-3 text-sm text-[#ffb4a8]">
+            <p role="alert" className="mt-4 rounded-[10px] bg-white/[0.06] p-3 text-sm text-[#ffb4a8]">
               {error}
             </p>
           ) : null}
@@ -173,7 +173,7 @@ export function BookingPicker({ token, booked: initial }: { token: string; booke
             type="button"
             onClick={book}
             disabled={!selected || busy}
-            className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#BEF70A] px-5 text-base font-bold text-[#0B1F12] transition-colors hover:bg-[#ABDE09] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#a6e22e] px-5 text-base font-medium text-[#0b1f10] transition-colors hover:bg-[#98d420] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy ? "Booking…" : selected ? `Book ${formatSlot(selected.start, zone)}` : "Pick a time above"}
           </button>
@@ -189,11 +189,11 @@ function SlotButton({ slot, zone, selected, compact = false, onSelect }: { slot:
       type="button"
       aria-pressed={selected}
       onClick={() => onSelect(slot)}
-      className={cn("flex flex-col items-start rounded-[16px] text-left transition-colors", compact ? "min-h-11 px-3 py-2" : "px-4 py-3", selected ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.06] text-white hover:bg-white/[0.1]")}
+      className={cn("flex flex-col items-start rounded-[16px] text-left transition-colors", compact ? "min-h-11 px-3 py-2" : "px-4 py-3", selected ? "bg-[#e6ecdc] text-[#0b1f10]" : "bg-white/[0.06] text-white hover:bg-white/[0.1]")}
     >
-      {compact ? null : <span className={cn("text-xs font-semibold", selected ? "text-[#0B1F12]/70" : "text-white/55")}>{formatSlot(slot.start, zone).split(",").slice(0, 1).join(",")}</span>}
-      <span className={cn("font-extrabold", compact ? "text-sm" : "text-lg leading-tight")}>{formatSlot(slot.start, zone, { weekday: false, date: false })}</span>
-      {samePakistanTime(slot.start, zone) ? null : <span className={cn("text-[11px]", selected ? "text-[#0B1F12]/70" : "text-white/45")}>{formatSlot(slot.start, BOOKING.timeZone, { date: false })} in Pakistan</span>}
+      {compact ? null : <span className={cn("text-xs font-semibold", selected ? "text-[#0b1f10]/70" : "text-[#5a6156]")}>{formatSlot(slot.start, zone).split(",").slice(0, 1).join(",")}</span>}
+      <span className={cn("font-semibold", compact ? "text-sm" : "text-lg leading-tight")}>{formatSlot(slot.start, zone, { weekday: false, date: false })}</span>
+      {samePakistanTime(slot.start, zone) ? null : <span className={cn("text-[11px]", selected ? "text-[#0b1f10]/70" : "text-[#5a6156]")}>{formatSlot(slot.start, BOOKING.timeZone, { date: false })} in Pakistan</span>}
     </button>
   );
 }
@@ -202,9 +202,9 @@ export function BookedSummary({ call }: { call: BookedCall }) {
   const [zone, setZone] = useState(call.timeZone ?? BOOKING.fallbackZone);
   useEffect(() => setZone(visitorZone()), []);
   return (
-    <div role="status" className="rounded-[24px] bg-[#BEF70A]/[0.08] p-5 sm:p-7">
+    <div role="status" className="rounded-[16px] bg-[#f4f6ef] p-5 sm:p-7">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#BEF70A] text-[#0B1F12]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e6ecdc] text-[#0b1f10]">
           <Icon name="check" size={18} />
         </span>
         <div>
@@ -222,7 +222,7 @@ export function BookedSummary({ call }: { call: BookedCall }) {
               : "Sameer will call your phone on WhatsApp. A reminder comes by email an hour before."}
           </p>
           {call.meetUrl ? (
-            <a href={call.meetUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#BEF70A] px-5 text-sm font-bold text-[#0B1F12] hover:bg-[#ABDE09]">
+            <a href={call.meetUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-[#a6e22e] px-5 text-sm font-medium text-[#0b1f10] hover:bg-[#98d420]">
               <Icon name="monitor" size={16} />
               Join Google Meet
             </a>

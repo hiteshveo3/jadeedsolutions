@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { addAnswer, draftAnswer, markTicket, saveAnswer, setAnswerStatus } from "@/app/app/(dash)/actions";
 import { Icon } from "@/components/system/Icon";
-import { Chip, card, field, primaryButton, secondaryButton, textLink } from "@/components/system/ui";
+import { Sheet } from "@/components/system/Sheet";
+import { Chip, field, primaryButton, secondaryButton, textLink } from "@/components/system/ui";
 import type { KnowledgeEntry } from "@/lib/system/types";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,7 @@ import { cn } from "@/lib/utils";
 export function AnswerCard({ entry, isAdmin, chatHref }: { entry: KnowledgeEntry; isAdmin: boolean; chatHref?: string }) {
   const [question, setQuestion] = useState(entry.question);
   const [answer, setAnswer] = useState(entry.answer);
+  const [sure, setSure] = useState(false);
   const [message, setMessage] = useState("");
   const [pending, start] = useTransition();
   const run = (work: () => Promise<{ ok: boolean; error?: string }>, done: string) => {
@@ -22,12 +24,22 @@ export function AnswerCard({ entry, isAdmin, chatHref }: { entry: KnowledgeEntry
       setMessage(result.ok ? done : (result.error ?? "Something went wrong."));
     });
   };
+  const [open, setOpen] = useState(false);
   const approved = entry.status === "approved";
 
   return (
-    <li className={cn(card, "p-4 sm:p-5")}>
-      <div className="flex flex-wrap items-center gap-2 text-xs text-white/50">
-        {entry.count ? <Chip on>Asked {entry.count}×</Chip> : null}
+    <li>
+      <button type="button" className="jd-row" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="g">
+          <span className="wrap">{entry.question}</span>
+          {entry.answer ? <small className={open ? "wrap" : undefined}>{entry.answer}</small> : null}
+        </span>
+        {(entry.count ?? 0) > 1 ? <Chip on>Asked {entry.count}×</Chip> : null}
+        <Icon name="chevronDown" size={18} className={cn("end transition-transform", open && "rotate-180")} />
+      </button>
+      {open ? (
+      <div className="pb-5">
+      <div className="flex flex-wrap items-center gap-2 text-[14px] text-[#5a6156]">
         <span>{entry.createdBy === "chat" ? "From a chat" : `Added by ${entry.createdBy}`}</span>
         {entry.answeredBy ? <span>· answered by {entry.answeredBy}</span> : null}
         {chatHref ? (
@@ -36,11 +48,11 @@ export function AnswerCard({ entry, isAdmin, chatHref }: { entry: KnowledgeEntry
           </a>
         ) : null}
       </div>
-      <label className="mt-3 block text-xs font-semibold text-white/60" htmlFor={`q-${entry.id}`}>
+      <label className="mt-3 block text-[14px] text-[#4a544a]" htmlFor={`q-${entry.id}`}>
         Question
       </label>
-      <input id={`q-${entry.id}`} value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={300} className={cn(field, "mt-1.5 font-semibold")} />
-      <label className="mt-3 block text-xs font-semibold text-white/60" htmlFor={`a-${entry.id}`}>
+      <input id={`q-${entry.id}`} value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={300} className={cn(field, "mt-1.5")} />
+      <label className="mt-3 block text-[14px] text-[#4a544a]" htmlFor={`a-${entry.id}`}>
         Answer Jadeed AI should give
       </label>
       <textarea id={`a-${entry.id}`} value={answer} onChange={(e) => setAnswer(e.target.value)} rows={4} maxLength={2000} placeholder="Write the answer in plain words. Facts only." className={cn(field, "mt-1.5")} />
@@ -75,22 +87,23 @@ export function AnswerCard({ entry, isAdmin, chatHref }: { entry: KnowledgeEntry
           </button>
         ) : null}
         {isAdmin ? (
-          <button type="button" disabled={pending} onClick={() => run(() => setAnswerStatus(entry.id, "deleted"), "Deleted.")} className={cn(secondaryButton, "ml-auto")}>
-            <Icon name="trash" size={16} />
-            Delete
+          <button type="button" disabled={pending} onClick={() => (sure ? run(() => setAnswerStatus(entry.id, "deleted"), "Deleted.") : setSure(true))} className="jd-btn s grey ml-auto">
+            {sure ? "Yes, delete" : "Delete"}
           </button>
         ) : null}
       </div>
       {message ? (
-        <p role="status" className="mt-2 text-sm text-white/80">
+        <p role="status" className="mt-2 text-sm text-[#4a544a]">
           {message}
         </p>
+      ) : null}
+      </div>
       ) : null}
     </li>
   );
 }
 
-export function AddAnswerForm({ isAdmin }: { isAdmin: boolean }) {
+function AddAnswerForm({ isAdmin }: { isAdmin: boolean }) {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
@@ -141,7 +154,7 @@ export function AddAnswerForm({ isAdmin }: { isAdmin: boolean }) {
         </button>
       </div>
       {message ? (
-        <p role="status" className="text-sm text-white/80">
+        <p role="status" className="text-sm text-[#4a544a]">
           {message}
         </p>
       ) : null}
@@ -156,5 +169,37 @@ export function TicketButton({ ticketId, answered }: { ticketId: string; answere
       <Icon name="check" size={16} />
       {answered ? "Reopen" : "Mark answered"}
     </button>
+  );
+}
+
+export function AddAnswerButton({ isAdmin }: { isAdmin: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className={primaryButton} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <Icon name="plus" size={18} />
+        Add
+      </button>
+      {open ? <Sheet title="Add a question and answer" onClose={() => setOpen(false)}><AddAnswerForm isAdmin={isAdmin} /></Sheet> : null}
+    </>
+  );
+}
+
+type Tab = "ask" | "wait" | "live";
+
+export function TeachTabs({ tabs, lists }: { tabs: { key: Tab; label: string; count: number; empty: string }[]; lists: Record<Tab, ReactNode[]> }) {
+  const [on, setOn] = useState<Tab>((tabs.find((t) => t.count) ?? tabs[0]).key);
+  const tab = tabs.find((t) => t.key === on)!;
+  return (
+    <div className="jd-stack">
+      <div role="group" aria-label="Show" className="jd-seg">
+        {tabs.map((t) => (
+          <button key={t.key} type="button" aria-pressed={on === t.key} onClick={() => setOn(t.key)}>{t.label} <em>{t.count}</em></button>
+        ))}
+      </div>
+      <section className="jd-card jd-list" aria-label={tab.label}>
+        {tab.count ? <ul className="jd-rows">{lists[on]}</ul> : <p className="jd-empty">{tab.empty}</p>}
+      </section>
+    </div>
   );
 }

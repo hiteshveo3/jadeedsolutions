@@ -9,8 +9,8 @@ import { LABEL } from "./ui";
 export function PlanCards() {
   return (
     <div className="grid gap-3">
-      <div className="flex flex-col gap-3 rounded-[22px] bg-white/[0.05] p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-6">
-        <p className={`${LABEL} shrink-0 text-[#BEF70A]`}>All three include</p>
+      <div className="flex flex-col gap-3 rounded-[16px] bg-white/[0.05] p-5 sm:p-6 lg:flex-row lg:items-center lg:gap-6">
+        <p className={`${LABEL} shrink-0 text-[#0b1f10]`}>All three include</p>
         <ul className="flex flex-wrap gap-2">
           {[`${TERM_MONTHS}-month partnership`, ...PLAN_INCLUDES].map((f) => (
             <li key={f} className="rounded-full bg-white/[0.07] px-3.5 py-1.5 text-sm font-semibold text-white/85">
@@ -24,11 +24,11 @@ export function PlanCards() {
         {PLANS.map((p) => (
           <li
             key={p.id}
-            className={`relative flex flex-col rounded-[24px] border p-6 md:p-7 ${p.recommended ? "border-[#BEF70A] bg-white/[0.07]" : "border-white/[0.08] bg-white/[0.05]"}`}
+            className={`relative flex flex-col rounded-[16px] border p-6 md:p-7 ${p.recommended ? "border-[#0b1f10] bg-white/[0.07]" : "border-white/[0.08] bg-white/[0.05]"}`}
           >
             <div className="flex min-h-[26px] items-center">
               {p.recommended ? (
-                <span className="w-fit rounded-full bg-[#BEF70A] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B1F12]">Recommended · predictable budget</span>
+                <span className="w-fit rounded-full bg-[#e6ecdc] px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#0b1f10]">Recommended · predictable budget</span>
               ) : (
                 <span className="text-sm text-white/60">{p.id === "balanced" ? "Lower base, modest success bonus" : "Lowest fixed commitment"}</span>
               )}
@@ -38,7 +38,7 @@ export function PlanCards() {
             <div className="mt-5 grid grid-cols-2 gap-2">
               <div className="rounded-2xl bg-white/[0.06] px-4 py-3.5">
                 <p className="text-xs text-white/60">Monthly base fee</p>
-                <p className="vc-num mt-1 text-[34px] font-semibold leading-none tracking-[-.04em] text-[#BEF70A]">{gbp(p.base)}</p>
+                <p className="vc-num mt-1 text-[34px] font-semibold leading-none tracking-[-.04em] text-[#0b1f10]">{gbp(p.base)}</p>
                 <p className="mt-1 text-xs text-white/55">paid in advance</p>
               </div>
               <div className="rounded-2xl bg-white/[0.06] px-4 py-3.5">
@@ -60,9 +60,9 @@ export function PlanCards() {
 const MAX_BOOKINGS = 40;
 // Lines differ by dash pattern as well as tone, so colour is never the only cue.
 const STYLE = {
-  fixed: { stroke: "#BEF70A", dash: undefined, label: "Fixed" },
-  balanced: { stroke: "rgba(238,242,231,0.85)", dash: "7 5", label: "Balanced" },
-  performance: { stroke: "rgba(238,242,231,0.5)", dash: "2 4", label: "Performance" },
+  fixed: { stroke: "#2e7d3c", dash: undefined, label: "Fixed" },
+  balanced: { stroke: "rgba(11, 31, 16, 0.85)", dash: "7 5", label: "Balanced" },
+  performance: { stroke: "rgba(11, 31, 16, 0.5)", dash: "2 4", label: "Performance" },
 } as const;
 
 export function Calculator() {
@@ -80,10 +80,10 @@ export function Calculator() {
   const y = (v: number) => H - pad.b - (v / scaleMax) * (H - pad.t - pad.b);
 
   return (
-    <div className="rounded-[26px] border border-white/[0.08] bg-white/[0.05] p-5 sm:p-8 lg:p-10">
+    <div className="rounded-[16px] border border-white/[0.08] bg-white/[0.05] p-5 sm:p-8 lg:p-10">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
         <div>
-          <label htmlFor={sliderId} className={`${LABEL} text-[#BEF70A]`}>
+          <label htmlFor={sliderId} className={`${LABEL} text-[#0b1f10]`}>
             Eligible completed bookings in a month
           </label>
           <div className="mt-3 flex items-baseline gap-3">
@@ -118,7 +118,7 @@ export function Calculator() {
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="text-[15px] font-semibold">
                       {STYLE[f.id].label}
-                      {best && <span className="ml-2 rounded-full bg-[#BEF70A]/[0.13] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[.1em] text-[#BEF70A]">{lowest.length > 1 ? "Joint lowest" : "Lowest"}</span>}
+                      {best && <span className="ml-2 rounded-full bg-[#e6ecdc] px-2 py-0.5 text-[11px] font-semibold tracking-[.1em] text-[#0b1f10]">{lowest.length > 1 ? "Joint lowest" : "Lowest"}</span>}
                     </span>
                     <span className="vc-num text-xl font-semibold">
                       {gbp(f.total)}
@@ -127,7 +127,7 @@ export function Calculator() {
                   </div>
                   <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/[0.08]" aria-hidden="true">
                     <div
-                      className={`h-full rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none ${best ? "bg-[#BEF70A]" : "bg-white/[0.28]"}`}
+                      className={`h-full rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none ${best ? "bg-[#e6ecdc]" : "bg-white/[0.28]"}`}
                       style={{ width: `${(f.total / scaleMax) * 100}%` }}
                     />
                   </div>
@@ -143,18 +143,18 @@ export function Calculator() {
           <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full max-w-[520px]" role="img" aria-label="Line chart: Fixed stays at £300. Balanced and Performance rise with bookings. All three equal £300 at 10 bookings.">
             {[0, 300, 600, 900].map((v) => (
               <g key={v}>
-                <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="rgba(238,242,231,0.08)" />
-                <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(238,242,231,0.6)" className="vc-num">
+                <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="rgba(11, 31, 16, 0.08)" />
+                <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="rgba(11, 31, 16, 0.6)" className="vc-num">
                   £{v}
                 </text>
               </g>
             ))}
             {[0, 10, 20, 30, 40].map((b) => (
-              <text key={b} x={x(b)} y={H - pad.b + 18} textAnchor="middle" fontSize="11" fill="rgba(238,242,231,0.6)" className="vc-num">
+              <text key={b} x={x(b)} y={H - pad.b + 18} textAnchor="middle" fontSize="11" fill="rgba(11, 31, 16, 0.6)" className="vc-num">
                 {b}
               </text>
             ))}
-            <line x1={x(n)} x2={x(n)} y1={pad.t} y2={H - pad.b} stroke="rgba(190,247,10,0.45)" strokeWidth="1.5" />
+            <line x1={x(n)} x2={x(n)} y1={pad.t} y2={H - pad.b} stroke="rgba(46, 125, 60, 0.45)" strokeWidth="1.5" />
             {PLANS.map((p) => (
               <line
                 key={p.id}
@@ -168,7 +168,7 @@ export function Calculator() {
                 strokeLinecap="round"
               />
             ))}
-            <circle cx={x(10)} cy={y(300)} r="4.5" fill="#06301D" stroke="#BEF70A" strokeWidth="2" />
+            <circle cx={x(10)} cy={y(300)} r="4.5" fill="#ffffff" stroke="#2e7d3c" strokeWidth="2" />
             {PLANS.map((p) => (
               <circle key={p.id} cx={x(n)} cy={y(fee(p.base, p.bonus, n))} r="4" fill={STYLE[p.id].stroke} />
             ))}
@@ -183,8 +183,8 @@ export function Calculator() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 rounded-[20px] bg-[#BEF70A]/[0.08] p-5">
-            <p className="text-base font-bold">All three cost exactly £300 at 10 bookings a month.</p>
+          <div className="mt-6 surface rounded-[16px] p-5">
+            <p className="text-base font-semibold">All three cost exactly £300 at 10 bookings a month.</p>
             <p className="mt-2 text-[15px] leading-6 text-white/[0.72]">Below 10, Performance has the lowest fee. Above 10, Fixed does. Fee = monthly base + (bonus × eligible completed bookings).</p>
           </div>
         </div>

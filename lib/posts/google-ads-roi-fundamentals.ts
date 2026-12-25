@@ -237,7 +237,7 @@ export const googleAdsRoiFundamentals: Omit<Post, "date"> = {
     { type: "heading", text: "How we manage Google Ads" },
     {
       type: "paragraph",
-      text: "The ad account is created in your business’s name and billed to your card; we are added as users. You pay Google or Meta directly, with no markup on spend, and campaign management is part of the plan you choose — performance, tiered or flat fee. See [pricing](/pricing) for how each model works, and pair ads with [SEO](/services/seo) so you are not renting all of your demand.",
+      text: "The ad account is created in your business’s name and billed to your card; we are added as users. You pay Google or Meta directly, with no markup on spend, and campaign management is part of your Growth Partnership, or quoted as a fixed-price service. See [pricing](/pricing) for the terms, and pair ads with [SEO](/services/seo) so you are not renting all of your demand.",
     },
     {
       type: "cta",

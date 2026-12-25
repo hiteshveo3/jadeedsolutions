@@ -1,10 +1,11 @@
+import { CardSection } from "@/components/cards/CardSection";
 import { JustShineProof } from "@/components/site/ClientEvidence";
 import { IndustryPhotos } from "@/components/site/IndustryPhotos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ApplyForm } from "@/components/home/ApplyForm";
 import { notFound } from "next/navigation";
-import { WhatsappIcon } from "@/components/icons";
 import { getIntentPage, intentPages, type IntentPage } from "@/lib/intent-pages";
 import { getNiche, niches, nicheCities, type Niche } from "@/lib/niches";
 import { getAuthor } from "@/lib/authors";
@@ -13,7 +14,7 @@ import { getGuide, guides } from "@/lib/guides";
 import { industryPlaybooks } from "@/lib/industry-playbooks";
 import { getIndustry } from "@/lib/industries";
 import { LongformMarkdown } from "@/components/longform/Markdown";
-import { siteConfig } from "@/lib/site";
+import { defaultOgImage, siteConfig } from "@/lib/site";
 import { AlphaProof } from "@/components/site/AlphaProof";
 import {
   ButtonLink,
@@ -48,9 +49,15 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     title: entry.seoTitle,
     description: entry.seoDescription,
     alternates: { canonical: url },
-    openGraph: { title: entry.seoTitle, description: entry.seoDescription, url },
+    openGraph: { title: entry.seoTitle, description: entry.seoDescription, url, images: [defaultOgImage] },
   };
 }
+
+/* Which application example a trade page starts on (brief F16). */
+const tradeFor = (slug: string) => {
+  const id = /plumb/.test(slug) ? "plumbing" : /clean/.test(slug) ? "cleaning" : /removal/.test(slug) ? "removals" : "";
+  return id ? `&example=${id}` : "";
+};
 
 export default async function IndustrySlugPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
@@ -76,7 +83,7 @@ function Playbook({ slug }: { slug: string }) {
             <ol className="border-t border-white/[0.08] text-sm">
               {sections.map((section, index) => (
                 <li key={section.title} className="border-b border-white/[0.08]">
-                  <a href={`#playbook-${index + 1}`} className="block py-3 font-medium text-white/78 transition-colors hover:text-[#BEF70A]">{section.title}</a>
+                  <a href={`#playbook-${index + 1}`} className="block py-3 font-medium text-white/78 transition-colors hover:text-[#0b1f10]">{section.title}</a>
                 </li>
               ))}
             </ol>
@@ -103,7 +110,7 @@ function FurtherReading({ slug, serviceSlug }: { slug: string; serviceSlug: stri
     ...(guide ? [{ href: `/guides/${guide.slug}`, label: guide.title, meta: "Guide" }] : []),
     ...(service ? [{ href: `/services/${service.slug}`, label: service.h1, meta: "Service" }] : []),
     { href: "/profit-share-handbook", label: "Profit-share partnerships: what we need before we take a percentage", meta: "Handbook" },
-    { href: "/pricing", label: "Pricing: fixed, tiered or pay per paid job", meta: "Pricing" },
+    { href: "/pricing", label: "Pricing: a share of paid jobs, or a fixed quote", meta: "Pricing" },
   ];
   return (
     <Section tone="white" labelledBy="reading-heading">
@@ -115,20 +122,17 @@ function FurtherReading({ slug, serviceSlug }: { slug: string; serviceSlug: stri
   );
 }
 
-function CtaBand({ note, serviceSlug, title }: { note: string; serviceSlug: string; title: string }) {
-  const service = getService(serviceSlug);
+/* Area-page band with the one site form inline (contact-flow decision B, 20 Dec 2026). */
+function CtaBand({ note, title }: { note: string; title: string }) {
   return (
-    <Section tone="mint" labelledBy="industry-cta-heading">
-      <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr] lg:items-end lg:gap-16">
+    <Section tone="mint" id="apply" labelledBy="industry-cta-heading">
+      <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-start lg:gap-16 [&>*]:min-w-0">
         <div>
-          <Eyebrow tone="mint">Free plan</Eyebrow>
+          <Eyebrow tone="mint">Apply</Eyebrow>
           <h2 id="industry-cta-heading" className="mt-3 font-sans text-[32px] font-semibold leading-[1.05] tracking-[-.045em] [text-wrap:balance] sm:text-5xl">{title}</h2>
           <p className="mt-5 max-w-xl leading-7 text-white/83">{note}</p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-          <ButtonLink href={siteConfig.whatsappHref} variant="green" icon={WhatsappIcon}>WhatsApp us</ButtonLink>
-          {service && <ButtonLink href={`/services/${service.slug}`} variant="outlineDark">{service.title}</ButtonLink>}
-        </div>
+        <ApplyForm placement="area" />
       </div>
     </Section>
   );
@@ -151,14 +155,13 @@ function NicheView({ niche }: { niche: Niche }) {
         title={niche.h1}
         lead={niche.intro}
         actions={
-          <>
-            <ButtonLink href="/contact">Get a free plan</ButtonLink>
-            <ButtonLink href={siteConfig.whatsappHref} variant="outlineLight" icon={WhatsappIcon}>WhatsApp us</ButtonLink>
-          </>
+          <ButtonLink href={niche.slug === "seo-for-cleaners" ? "/apply?from=area&service=partnership&example=cleaning"
+            : niche.slug === "seo-for-plumbers" ? "/apply?from=area&service=partnership&example=plumbing"
+            : "/apply?from=area&service=partnership"}>Apply for a partnership</ButtonLink>
         }
         aside={
           <div>
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A]">Why owners trust us</p>
+            <p className="mb-3 text-xs font-medium text-[#0b1f10]">Why owners trust us</p>
             <CheckList tone="green" items={niche.trustSignals} />
           </div>
         }
@@ -166,7 +169,7 @@ function NicheView({ niche }: { niche: Niche }) {
         <Link href={`/author/${author.slug}`} className="mt-10 flex w-fit items-center gap-3 border-t border-white/[0.08] pt-6 transition-opacity hover:opacity-85">
           <Image src={author.avatar} alt={author.name} width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
           <span className="text-sm leading-5">
-            <span className="block font-bold">Reviewed by {author.name}</span>
+            <span className="block font-semibold">Reviewed by {author.name}</span>
             <span className="block text-white/60">Updated {reviewed}</span>
           </span>
         </Link>
@@ -200,17 +203,17 @@ function NicheView({ niche }: { niche: Niche }) {
         <SectionHeader id="fit-heading" eyebrow="Is it a fit?" title="Who it's for, and what you get" />
         <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
           <div>
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[.15em] text-white/53">Built for</p>
+            <p className="mb-3 text-xs font-medium text-white/53">Built for</p>
             <CheckList items={niche.whoFor} />
           </div>
           <div>
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[.15em] text-white/53">Outcomes</p>
+            <p className="mb-3 text-xs font-medium text-white/53">Outcomes</p>
             <CheckList items={niche.outcomes} />
           </div>
         </div>
       </Section>
 
-      {niche.relatedCaseStudy === "alpha-movers" && <AlphaProof />}
+      {niche.relatedCaseStudy === "alpha-movers" && <AlphaProof note={niche.slug.includes("removals") ? undefined : `An example from another trade: a London removals company, not a ${niche.tradeLabel} client.`} />}
       {niche.relatedCaseStudy === "just-shine" && <JustShineProof />}
 
       <Section tone="white" labelledBy="cities-heading">
@@ -218,11 +221,11 @@ function NicheView({ niche }: { niche: Niche }) {
         <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-16">
           {groups.map((group) => (
             <div key={group.label}>
-              <p className="mb-4 text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A]">{group.label}</p>
+              <p className="mb-4 text-xs font-medium text-[#0b1f10]">{group.label}</p>
               <ul className="columns-2 gap-x-6 border-t border-white/[0.08] text-sm sm:columns-3">
                 {group.list.map((city) => (
                   <li key={city.slug} className="break-inside-avoid border-b border-white/[0.08]">
-                    <Link href={`/industries/${niche.slug}/${city.slug}`} className="block py-2.5 font-medium transition-colors hover:text-[#BEF70A]">{city.name}</Link>
+                    <Link href={`/industries/${niche.slug}/${city.slug}`} className="block py-2.5 font-medium transition-colors hover:text-[#0b1f10]">{city.name}</Link>
                   </li>
                 ))}
               </ul>
@@ -231,11 +234,13 @@ function NicheView({ niche }: { niche: Niche }) {
         </div>
       </Section>
 
+      {/* brief F16: the "Continue to application" card starts on this page's trade */}
+      <CardSection tone="sage" kicker="Getting started" title="See if we are a fit." cards={[3, { n: 40, href: `/apply?service=partnership${tradeFor(niche.slug)}` }, 27]} />
       <FaqSection items={niche.faqs} />
 
       <FurtherReading slug={niche.slug} serviceSlug={niche.relatedService} />
 
-      <CtaBand title={`Get a free plan for your ${niche.tradeLabel} business`} note={niche.ctaNote} serviceSlug={niche.relatedService} />
+      <CtaBand title={`Grow your ${niche.tradeLabel} business with us`} note={niche.ctaNote} />
     </>
   );
 }
@@ -249,14 +254,13 @@ function IntentView({ page }: { page: IntentPage }) {
         title={page.h1}
         lead={page.intro}
         actions={
-          <>
-            <ButtonLink href="/contact">Get a free plan</ButtonLink>
-            <ButtonLink href={siteConfig.whatsappHref} variant="outlineLight" icon={WhatsappIcon}>WhatsApp us</ButtonLink>
-          </>
+          <ButtonLink href={page.slug === "seo-for-uk-removals"
+            ? "/apply?from=area&service=partnership&example=removals&market=UK"
+            : "/apply?from=area&service=partnership"}>Apply for a partnership</ButtonLink>
         }
         aside={
           <div>
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A]">What you get</p>
+            <p className="mb-3 text-xs font-medium text-[#0b1f10]">What you get</p>
             <CheckList tone="green" items={page.outcomes} />
           </div>
         }
@@ -285,7 +289,7 @@ function IntentView({ page }: { page: IntentPage }) {
 
       <FurtherReading slug={page.slug} serviceSlug={page.relatedService} />
 
-      <CtaBand title="Get your free plan" note={page.ctaNote} serviceSlug={page.relatedService} />
+      <CtaBand title="Tell us about your business" note={page.ctaNote} />
     </>
   );
 }

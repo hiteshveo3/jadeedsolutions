@@ -4,9 +4,9 @@ import { siteConfig } from "@/lib/site";
 import { LinkRows, PageHero, Section } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "Free Growth Check — Website, Google, App & 10% Partnership",
+  title: "Free Growth Check for service businesses",
   description:
-    "Free 5-question Growth Check for local service businesses. See whether you need a website, SEO, an app, ads — or Jadeed’s 10% Growth Partnership.",
+    "Free 5-question Growth Check for local service businesses. See whether you need a website, SEO, an app, ads or Jadeed's Growth Partnership.",
   alternates: { canonical: `${siteConfig.url}/tools/growth-check` },
 };
 
@@ -18,7 +18,7 @@ export default function GrowthCheckPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Tools", href: "/tools" }, { label: "Growth Check" }]}
         eyebrow="Free tool · 2 minutes"
         title="Growth Check"
-        lead="Five quick questions. Get a recommended focus across your website, Google visibility, apps, ads or the 10% Growth Partnership."
+        lead="Five quick questions. Get a recommended focus across your website, Google visibility, apps, ads or the Growth Partnership."
       />
 
       <Section tone="cream" narrow labelledBy="growth-check">
@@ -27,7 +27,7 @@ export default function GrowthCheckPage() {
         <div className="mt-12">
           <LinkRows
             items={[
-              { href: "/pricing#partnership-calculator", label: "10% pricing calculator", description: "See what you keep versus our fee." },
+              { href: "/pricing", label: "partnership terms", description: "See what you keep versus our fee." },
               { href: "/guides", label: "Growth guides", description: "Website, SEO, app or 10% — how to choose." },
               { href: "/compare", label: "Compare Jadeed", description: "Us vs freelancers, DIY builders and agencies." },
             ]}

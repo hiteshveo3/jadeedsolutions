@@ -17,7 +17,7 @@ import {
   LayersIcon,
   GlobeIcon,
   ArrowRightIcon,
-  BriefcaseIcon,
+  ShopIcon,
 } from "@/components/icons";
 import { siteConfig } from "@/lib/site";
 
@@ -63,12 +63,12 @@ export default function SameerFounderStoryPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white/[0.05] text-[#FAF9F6] selection:bg-[#BEF70A] selection:text-[#0B1F12]">
+    <main className="min-h-screen bg-[#ffffff] text-[#0b1f10] selection:bg-[#d9e3cc] selection:text-[#0b1f10]">
       
       {/* SKIP LINK FOR ACCESSIBILITY */}
       <a
         href="#main-story-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[#ABDE09] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-[#98d420] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold"
       >
         Skip to main content
       </a>
@@ -76,9 +76,9 @@ export default function SameerFounderStoryPage() {
       {/* FLOATING INTERACTIVE TIMELINE SPINE (Desktop / Tablet) */}
       <aside
         aria-label="Story Timeline Navigation"
-        className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col items-start gap-4 p-3 rounded-2xl bg-white/[0.05]/85 backdrop-blur-md border border-white/[0.08]"
+        className="hidden 2xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col items-start gap-4 p-3 rounded-2xl bg-[#ffffff] border border-[#e3e7dc]"
       >
-        <span className="text-[10px] font-mono tracking-widest text-[#BEF70A] uppercase px-2">Story Arc</span>
+        <span className="text-[10px] text-[#0b1f10] px-2">Story Arc</span>
         <div className="flex flex-col gap-2 relative">
           <div className="absolute left-[15px] top-3 bottom-3 w-[2px] bg-white/10 pointer-events-none" />
           {acts.map((act) => {
@@ -88,24 +88,24 @@ export default function SameerFounderStoryPage() {
                 key={act.id}
                 onClick={() => scrollToSection(act.id)}
                 aria-label={`Jump to ${act.name}`}
-                className="group relative flex items-center gap-3 px-2 py-1.5 rounded-xl transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BEF70A]"
+                className="group relative flex items-center gap-3 px-2 py-1.5 rounded-xl transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b1f10]"
               >
                 <span
-                  className={`relative z-10 flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold font-mono transition-all duration-300 ${
+                  className={`relative z-10 flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-semibold transition-all duration-300 ${
                     isActive
-                      ? "bg-[#BEF70A] text-[#0B1F12] scale-110"
-                      : "bg-white/[0.05] text-white/50 group-hover:text-white group-hover:bg-white/20"
+                      ? "bg-[#e6ecdc] text-[#0b1f10] scale-110"
+                      : "bg-white/[0.05] text-[#5a6156] group-hover:text-white group-hover:bg-white/20"
                   }`}
                 >
                   {act.number}
                 </span>
                 <span
                   className={`text-xs font-semibold tracking-wide transition-colors ${
-                    isActive ? "text-white" : "text-white/40 group-hover:text-white/80"
+                    isActive ? "text-white" : "text-[#5a6156] group-hover:text-white/80"
                   }`}
                 >
                   {act.name}
-                  <span className="block text-[10px] text-white/30 font-normal">{act.label}</span>
+                  <span className="block text-[10px] text-[#5a6156] font-normal">{act.label}</span>
                 </span>
               </button>
             );
@@ -114,14 +114,14 @@ export default function SameerFounderStoryPage() {
       </aside>
 
       {/* MOBILE HORIZONTAL TIMELINE BAR (Sticky at Top) */}
-      <div className="lg:hidden sticky top-[68px] z-30 w-full bg-white/[0.05]/95 backdrop-blur-md border-b border-white/[0.08] px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <div className="2xl:hidden sticky top-[68px] z-30 w-full bg-[#ffffff]/95 backdrop-blur-md border-b border-white/[0.08] px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
         {acts.map((act) => (
           <button
             key={act.id}
             onClick={() => scrollToSection(act.id)}
-            className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold transition-colors shrink-0 ${
+            className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold transition-colors shrink-0 ${
               activeAct === act.id
-                ? "bg-[#BEF70A] text-[#0B1F12]"
+                ? "bg-[#e6ecdc] text-[#0b1f10]"
                 : "bg-white/10 text-white/70 hover:bg-white/15"
             }`}
           >
@@ -139,29 +139,21 @@ export default function SameerFounderStoryPage() {
           id="act-1"
           className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-transparent px-6 pt-[140px] pb-24 border-b border-white/[0.08]"
         >
-          {/* Noise Texture Overlay */}
-          <div
-            className="absolute inset-0 z-0 pointer-events-none opacity-35 mix-blend-overlay"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-              backgroundRepeat: "repeat",
-            }}
-          />
+          
 
           <div className="relative z-10 max-w-[1100px] mx-auto w-full flex flex-col items-center text-center">
 
             {/* Act Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#BEF70A]/40 bg-[#06301D]/80 px-4 py-1 text-xs font-mono font-bold tracking-widest text-[#BEF70A] uppercase mb-8">
-              <span className="w-2 h-2 rounded-full bg-[#BEF70A] animate-pulse" />
+            <div className="inline-flex items-center gap-2 rounded-[10px] border border-[#c9d4c5] bg-[#ffffff]/80 px-4 py-1 text-xs font-medium text-[#0b1f10] mb-8">
+              <span className="w-2 h-2 rounded-[10px] bg-[#2e7d3c]" />
               Act I · Positioning &amp; Authority
             </div>
 
             {/* Founder Portrait Visual */}
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-white/[0.08] mb-8 bg-[#c6e962] ring-8 ring-[#BEF70A]/20"
+              className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-[10px] overflow-hidden border-4 border-white/[0.08] mb-8 bg-[#e6ecdc] ring-8 ring-[#2e7d3c]/20"
             >
               <Image
                 src="/team/sameer-ahmad-basra-2026.jpg"
@@ -174,77 +166,72 @@ export default function SameerFounderStoryPage() {
 
             {/* Main Name Headline */}
             <motion.h1
-              initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="font-sans text-[42px] sm:text-[60px] lg:text-[72px] font-semibold tracking-[-.05em] text-white leading-[1.08] mb-6"
+              className="font-sans text-[42px] sm:text-[60px] lg:text-[72px] font-medium tracking-[-.05em] text-white leading-[1.08] mb-6"
             >
-              Sameer Ahmad Basra
+              Sameer Ahmad Basra, founder of Jadeed Solutions
             </motion.h1>
 
             {/* Subtitle / Core Positioning (Refined conversational lead) */}
             <motion.p
-              initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-[20px] sm:text-[24px] lg:text-[26px] font-medium text-[#BEF70A] max-w-[850px] leading-snug mb-6"
+              className="text-[20px] sm:text-[24px] lg:text-[26px] font-medium text-[#0b1f10] max-w-[850px] leading-snug mb-6"
             >
               I help local service businesses get booked when they get found.
             </motion.p>
 
             <motion.p
-              initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-[16px] sm:text-[18px] text-white/80 max-w-[760px] leading-relaxed font-normal mb-10"
             >
-              Through high-performing websites, technical SEO, AI-assisted automation, and a commercial model where Jadeed Solutions only charges when you get an actual booking.
+              Through high-performing websites, technical SEO, AI-assisted automation, and a partnership where Jadeed Solutions is paid a share of the eligible revenue we help bring in, with no setup fee.
             </motion.p>
 
             {/* Proof Metric Strip */}
             <motion.div
-              initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="w-full max-w-[820px] grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 p-4 rounded-2xl bg-[#06301D]/90 border border-white/[0.08] backdrop-blur-md"
+              className="w-full max-w-[820px] grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 p-4 surface rounded-[14px]"
             >
               <div className="flex flex-col items-center text-center p-2 border-b sm:border-b-0 sm:border-r border-white/[0.08]">
-                <span className="text-2xl sm:text-3xl font-extrabold text-[#BEF70A] font-mono">90+</span>
-                <span className="text-xs text-white/70 font-medium">Booked Jobs for One Client in 3 Months</span>
+                <span className="text-2xl sm:text-3xl font-medium text-[#0b1f10]">986</span>
+                <span className="text-xs text-white/70 font-medium">Google clicks for Alpha Movers in 3 months</span>
               </div>
               <div className="flex flex-col items-center text-center p-2 border-b sm:border-b-0 sm:border-r border-white/[0.08]">
-                <span className="text-2xl sm:text-3xl font-extrabold text-white font-mono">Dec 2024</span>
+                <span className="text-2xl sm:text-3xl font-medium text-white">Dec 2024</span>
                 <span className="text-xs text-white/70 font-medium">Founded in Narowal, Pakistan</span>
               </div>
               <div className="flex flex-col items-center text-center p-2">
-                <span className="text-2xl sm:text-3xl font-extrabold text-[#BEF70A] font-mono">10%</span>
-                <span className="text-xs text-white/70 font-medium">Pay-After-Booking Option</span>
+                <span className="text-2xl sm:text-3xl font-medium text-[#0b1f10]">Up to 10%</span>
+                <span className="text-xs text-white/70 font-medium">Of eligible revenue, no setup fee</span>
               </div>
             </motion.div>
 
             {/* Direct Action Buttons */}
             <motion.div
-              initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.6 }}
               className="flex flex-wrap items-center justify-center gap-4"
             >
               <Link
-                href="/contact"
-                className="group bg-[#BEF70A] text-[#0B1F12] font-bold text-base h-14 pl-7 pr-2 rounded-full flex items-center justify-center gap-3 transition-colors hover:bg-[#ABDE09]"
+                href="/apply"
+                className="group bg-[#a6e22e] text-[#0b1f10] font-medium text-base h-14 px-7 rounded-[10px] flex items-center justify-center gap-3 transition-colors hover:bg-[#98d420]"
               >
-                Book a Growth Consultation
+                Apply for a Growth Partnership
                 <HugeiconsIcon
                   icon={ArrowRightIcon}
                   size={18}
-                  className="grid h-10 w-10 place-items-center rounded-full bg-[#0B1F12] p-[11px] text-[#BEF70A] transition-transform duration-300 group-hover:-rotate-45"
+                  className="text-[#0b1f10]"
                 />
               </Link>
               <a
                 href="https://wa.me/923167669343"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white/[0.08] hover:bg-white/[0.14] text-white font-semibold text-base h-14 px-7 rounded-xl flex items-center justify-center gap-2 transition-colors"
+                className="border border-[#c9d0c2] bg-[#ffffff] hover:border-[#0b1f10] text-[#0b1f10] font-medium text-base h-14 px-7 rounded-[10px] flex items-center justify-center gap-2 transition-colors"
               >
                 WhatsApp Directly
               </a>
@@ -258,20 +245,20 @@ export default function SameerFounderStoryPage() {
         {/* ========================================================================= */}
         <section
           id="act-2"
-          className="relative py-28 px-6 bg-white/[0.05] text-[#e0e0e0] border-b border-white/[0.08] overflow-hidden"
+          className="relative py-28 px-6 bg-white/[0.05] text-[#0b1f10] border-b border-white/[0.08] overflow-hidden"
         >
           <div className="max-w-[800px] mx-auto">
 
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-[#d0d0d0]/60 uppercase tracking-widest mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#ff5252]" />
+            <div className="inline-flex items-center gap-2 text-xs text-[#5a6156] mb-4">
+              <span className="w-2 h-2 rounded-[10px] bg-[#b42318]" />
               Act II · The Struggle &amp; Market Realities
             </div>
 
-            <h2 className="font-sans text-[28px] sm:text-[36px] font-semibold tracking-[-.03em] text-white leading-tight mb-8">
+            <h2 className="font-sans text-[28px] sm:text-[36px] font-medium tracking-[-.03em] text-white leading-tight mb-8">
               From Marketplace Dependencies to Direct Ownership
             </h2>
 
-            <div className="space-y-6 text-[16px] sm:text-[17px] leading-[1.65] text-[#d0d0d0] font-normal">
+            <div className="space-y-6 text-[16px] sm:text-[17px] leading-[1.65] text-[#4a544a] font-normal">
               <p>
                 My professional journey originally started with <strong>WordPress website development</strong>, working through platforms such as Fiverr to gain client experience, understand requirements, and deliver technical solutions.
               </p>
@@ -281,11 +268,11 @@ export default function SameerFounderStoryPage() {
               </p>
 
               {/* The Tension Pull Quote */}
-              <div className="my-10 p-6 sm:p-8 rounded-2xl bg-[#ff5252]/[0.08] relative">
+              <div className="my-10 p-6 sm:p-8 rounded-[10px] bg-[#b42318]/[0.08] relative">
                 <p className="text-[19px] sm:text-[22px] font-medium text-white leading-snug">
                   &ldquo;Between platform commissions and payment-withdrawal fees, 20–25% of every project&apos;s value effectively disappeared before it reached me.&rdquo;
                 </p>
-                <span className="block mt-3 text-xs font-mono text-[#ff5252] uppercase tracking-wider font-bold">
+                <span className="block mt-3 text-xs text-[#b42318] font-medium">
                   The Breaking Point · Why Marketplace Mediocrity Had to End
                 </span>
               </div>
@@ -303,7 +290,7 @@ export default function SameerFounderStoryPage() {
         {/* ========================================================================= */}
         <section
           id="act-3"
-          className="relative py-32 px-6 bg-gradient-to-b from-[#1a1e1c] via-[#06301D] to-[#06301D] text-white border-b border-white/[0.08] overflow-hidden"
+          className="relative py-32 px-6 bg-[#ffffff] text-white border-b border-white/[0.08] overflow-hidden"
         >
           <div
             className="absolute inset-0 z-0 pointer-events-none opacity-25 mix-blend-overlay"
@@ -315,23 +302,21 @@ export default function SameerFounderStoryPage() {
 
           <div className="relative z-10 max-w-[960px] mx-auto text-center flex flex-col items-center">
             
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#BEF70A]/50 bg-[#BEF70A]/10 px-5 py-1.5 text-xs font-mono font-bold tracking-widest text-[#BEF70A] uppercase mb-8">
-              <HugeiconsIcon icon={SparklesIcon} size={14} className="text-[#BEF70A]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#c9d4c5] bg-[#f4f6ef] px-5 py-1.5 text-xs font-semibold text-[#0b1f10] mb-8">
+              <HugeiconsIcon icon={SparklesIcon} size={14} className="text-[#0b1f10]" />
               Act III · The Climax
             </div>
 
             {/* Giant Title: I Continued */}
             <motion.h2
-              initial={{ scale: 0.95, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="font-sans text-[48px] sm:text-[68px] lg:text-[84px] font-bold tracking-[-.04em] text-white leading-none mb-8"
+              className="font-sans text-[48px] sm:text-[68px] lg:text-[84px] font-semibold tracking-[-.04em] text-white leading-none mb-8"
             >
-              I Continued<span className="text-[#BEF70A]">.</span>
+              I Continued<span className="text-[#0b1f10]">.</span>
             </motion.h2>
 
-            <div className="w-24 h-1.5 bg-[#BEF70A] rounded-full mb-12" />
+            <div className="w-24 h-1.5 bg-[#2e7d3c] rounded-full mb-12" />
 
             {/* 3 Punchy Narrative Paragraphs */}
             <div className="space-y-8 text-[18px] sm:text-[21px] leading-[1.7] text-white/90 font-normal max-w-[820px] text-left sm:text-center">
@@ -343,17 +328,17 @@ export default function SameerFounderStoryPage() {
                 At first, several friends joined the conversation. We created a group and talked about building something together. Some stayed briefly, but gradually their interest faded. They moved on. The momentum evaporated.
               </p>
 
-              <p className="text-white font-medium text-[20px] sm:text-[23px] bg-black/40 p-6 sm:p-8 rounded-2xl border border-white/[0.08]">
+              <p className="text-white font-medium text-[20px] sm:text-[23px] bg-[#0b1f10]/[0.06] p-6 sm:p-8 rounded-2xl border border-white/[0.08]">
                 <strong>I continued.</strong> That single decision became the defining moment. Not because everything was easy, but because I chose consistency over comfort. Ideas are common. Everyone has them. Showing up when others quit — that is what creates the difference.
               </p>
             </div>
 
             {/* Standalone Memorable Quote Callout */}
-            <div className="mt-14 inline-block p-6 sm:p-8 rounded-3xl bg-[#06301D]/90 border-2 border-[#BEF70A]/40">
-              <blockquote className="text-[22px] sm:text-[28px] font-bold text-[#BEF70A] tracking-tight">
+            <div className="mt-14 inline-block p-6 sm:p-8 surface rounded-[18px]">
+              <blockquote className="text-[22px] sm:text-[28px] font-semibold text-[#0b1f10] tracking-tight">
                 &ldquo;Consistency is what creates the difference.&rdquo;
               </blockquote>
-              <span className="block mt-2 text-xs font-mono text-white/60 uppercase tracking-widest">
+              <span className="block mt-2 text-xs text-white/60">
                 — Sameer Ahmad Basra · Founded December 2024
               </span>
             </div>
@@ -371,7 +356,7 @@ export default function SameerFounderStoryPage() {
           <div className="max-w-[1140px] mx-auto">
             
             <div className="flex flex-col items-center text-center mb-16">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#BEF70A] uppercase tracking-widest mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0b1f10] mb-3">
                 <HugeiconsIcon icon={RocketIcon} size={16} />
                 Act IV · Vision Realized &amp; Proof Systems
               </div>
@@ -387,19 +372,19 @@ export default function SameerFounderStoryPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
               
               {/* CARD 1: Just Shine Cleaning Services */}
-              <div className="bg-white/[0.05] border border-white/[0.08] rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+              <div className="bg-white/[0.05] border border-white/[0.08] rounded-[18px] p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
                     <div>
-                      <span className="text-[11px] font-mono uppercase tracking-widest text-[#BEF70A] font-extrabold block">
+                      <span className="text-[11px] text-[#0b1f10] font-semibold block">
                         Abu Dhabi, UAE · Cleaning Industry
                       </span>
-                      <h3 className="text-[22px] sm:text-[24px] font-bold text-white">
+                      <h3 className="text-[22px] sm:text-[24px] font-semibold text-white">
                         Just Shine Cleaning Services
                       </h3>
                     </div>
                     {/* Toggle Button */}
-                    <div className="flex items-center rounded-xl bg-black/25 p-1 text-xs font-bold">
+                    <div className="flex items-center rounded-xl bg-[#0b1f10]/[0.06] p-1 text-xs font-semibold">
                       <button
                         onClick={() => setJustShineTab("before")}
                         className={`px-3 py-1.5 rounded-lg transition-all ${
@@ -423,13 +408,12 @@ export default function SameerFounderStoryPage() {
                     {justShineTab === "before" ? (
                       <motion.div
                         key="before-js"
-                        initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         className="space-y-4 text-sm text-white/83"
                       >
                         <div className="p-4 rounded-xl bg-rose-50/80 border border-rose-200">
-                          <span className="font-bold text-rose-900 block mb-1">The Challenge:</span>
+                          <span className="font-semibold text-rose-900 block mb-1">The Challenge:</span>
                           Basic WordPress site with zero search engine visibility in a hyper-competitive Abu Dhabi territory.
                         </div>
                         <p className="leading-relaxed">
@@ -439,22 +423,21 @@ export default function SameerFounderStoryPage() {
                     ) : (
                       <motion.div
                         key="after-js"
-                        initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         className="space-y-4 text-sm text-white/83"
                       >
                         <div className="p-4 rounded-xl bg-white/[0.06] border border-white/[0.08]">
-                          <span className="font-bold text-[#BEF70A] block mb-1">The Breakthrough:</span>
+                          <span className="font-semibold text-[#0b1f10] block mb-1">The Breakthrough:</span>
                           Deep technical audit, local service-area architecture, and commercial keyword alignment.
                         </div>
                         <div className="grid grid-cols-2 gap-3 pt-2">
-                          <div className="p-3 rounded-xl bg-[#06301D]/5 border border-[#BEF70A]/10 text-center">
-                            <div className="text-xl font-bold text-[#BEF70A] font-mono">Page 1</div>
+                          <div className="p-3 surface rounded-xl text-center">
+                            <div className="text-xl font-semibold text-[#0b1f10]">Page 1</div>
                             <div className="text-[11px] text-white/68 font-medium">Abu Dhabi Google results (client’s Trustpilot review)</div>
                           </div>
-                          <div className="p-3 rounded-xl bg-[#06301D]/5 border border-[#BEF70A]/10 text-center">
-                            <div className="text-xl font-bold text-[#BEF70A] font-mono">Web + SEO + Social</div>
+                          <div className="p-3 surface rounded-xl text-center">
+                            <div className="text-xl font-semibold text-[#0b1f10]">Web + SEO + Social</div>
                             <div className="text-[11px] text-white/68 font-medium">Delivered as one package</div>
                           </div>
                         </div>
@@ -465,7 +448,7 @@ export default function SameerFounderStoryPage() {
 
                 <div className="mt-8 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/58 font-medium">
                   <span>Verified 5.0 Trustpilot Review</span>
-                  <Link href="/blog/local-seo-google-ads-service-business" className="group inline-flex items-center gap-1.5 text-[#BEF70A] font-bold">
+                  <Link href="/blog/local-seo-google-ads-service-business" className="group inline-flex items-center gap-1.5 text-[#0b1f10] font-semibold">
                     Read strategy
                     <HugeiconsIcon icon={ArrowRightIcon} size={14} className="transition-transform group-hover:translate-x-1" />
                   </Link>
@@ -473,19 +456,19 @@ export default function SameerFounderStoryPage() {
               </div>
 
               {/* CARD 2: Alpha Movers */}
-              <div className="bg-white/[0.05] border border-white/[0.08] rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+              <div className="bg-white/[0.05] border border-white/[0.08] rounded-[18px] p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
                     <div>
-                      <span className="text-[11px] font-mono uppercase tracking-widest text-[#BEF70A] font-extrabold block">
+                      <span className="text-[11px] text-[#0b1f10] font-semibold block">
                         London, UK · Moving &amp; Removals
                       </span>
-                      <h3 className="text-[22px] sm:text-[24px] font-bold text-white">
+                      <h3 className="text-[22px] sm:text-[24px] font-semibold text-white">
                         Alpha Movers London
                       </h3>
                     </div>
                     {/* Toggle Button */}
-                    <div className="flex items-center rounded-xl bg-black/25 p-1 text-xs font-bold">
+                    <div className="flex items-center rounded-xl bg-[#0b1f10]/[0.06] p-1 text-xs font-semibold">
                       <button
                         onClick={() => setAlphaMoversTab("before")}
                         className={`px-3 py-1.5 rounded-lg transition-all ${
@@ -509,13 +492,12 @@ export default function SameerFounderStoryPage() {
                     {alphaMoversTab === "before" ? (
                       <motion.div
                         key="before-am"
-                        initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         className="space-y-4 text-sm text-white/83"
                       >
                         <div className="p-4 rounded-xl bg-rose-50/80 border border-rose-200">
-                          <span className="font-bold text-rose-900 block mb-1">The Bottleneck:</span>
+                          <span className="font-semibold text-rose-900 block mb-1">The Bottleneck:</span>
                           Original WordPress build struggled with slow mobile page speed and disconnected quote journeys.
                         </div>
                         <p className="leading-relaxed">
@@ -525,23 +507,22 @@ export default function SameerFounderStoryPage() {
                     ) : (
                       <motion.div
                         key="after-am"
-                        initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         className="space-y-4 text-sm text-white/83"
                       >
                         <div className="p-4 rounded-xl bg-white/[0.06] border border-white/[0.08]">
-                          <span className="font-bold text-[#BEF70A] block mb-1">Next.js &amp; AI Overhaul:</span>
+                          <span className="font-semibold text-[#0b1f10] block mb-1">Next.js &amp; AI Overhaul:</span>
                           Rebuilt from the ground up in Next.js with an AI-assisted content pipeline and fast Core Web Vitals.
                         </div>
                         <div className="grid grid-cols-2 gap-3 pt-2">
-                          <div className="p-3 rounded-xl bg-[#06301D]/5 border border-[#BEF70A]/10 text-center">
-                            <div className="text-xl font-bold text-[#BEF70A] font-mono">273K</div>
+                          <div className="p-3 surface rounded-xl text-center">
+                            <div className="text-xl font-semibold text-[#0b1f10]">215K</div>
                             <div className="text-[11px] text-white/68 font-medium">Search Impressions (GSC, 3 mo)</div>
                           </div>
-                          <div className="p-3 rounded-xl bg-[#06301D]/5 border border-[#BEF70A]/10 text-center">
-                            <div className="text-xl font-bold text-[#BEF70A] font-mono">90+</div>
-                            <div className="text-[11px] text-white/68 font-medium">Booked Jobs (3 mo)</div>
+                          <div className="p-3 surface rounded-xl text-center">
+                            <div className="text-xl font-semibold text-[#0b1f10]">986</div>
+                            <div className="text-[11px] text-white/68 font-medium">Google Clicks (GSC, 3 mo)</div>
                           </div>
                         </div>
                       </motion.div>
@@ -551,7 +532,7 @@ export default function SameerFounderStoryPage() {
 
                 <div className="mt-8 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/58 font-medium">
                   <span>Google Search Console Verified</span>
-                  <Link href="/portfolio" className="group inline-flex items-center gap-1.5 text-[#BEF70A] font-bold">
+                  <Link href="/portfolio" className="group inline-flex items-center gap-1.5 text-[#0b1f10] font-semibold">
                     View full case study
                     <HugeiconsIcon icon={ArrowRightIcon} size={14} className="transition-transform group-hover:translate-x-1" />
                   </Link>
@@ -561,10 +542,10 @@ export default function SameerFounderStoryPage() {
             </div>
 
             {/* SKILLS & CAPABILITY TREE */}
-            <div className="bg-white/[0.05] border border-white/[0.08] rounded-3xl p-8 sm:p-12">
+            <div className="bg-white/[0.05] border border-white/[0.08] rounded-[18px] p-8 sm:p-12">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10 pb-6 border-b border-white/[0.08]">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-widest text-[#BEF70A] font-extrabold block mb-1">
+                  <span className="text-xs text-[#0b1f10] font-semibold block mb-1">
                     System Architecture
                   </span>
                   <h3 className="font-sans text-[24px] sm:text-[28px] font-semibold tracking-[-.03em] text-white">
@@ -573,12 +554,12 @@ export default function SameerFounderStoryPage() {
                 </div>
 
                 {/* Category Filter Pills */}
-                <div className="flex items-center gap-2 bg-black/25 p-1 rounded-xl self-start sm:self-auto">
+                <div className="flex items-center gap-2 bg-[#0b1f10]/[0.06] p-1 rounded-xl self-start sm:self-auto">
                   <button
                     onClick={() => setActiveSkillCategory("frameworks")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                       activeSkillCategory === "frameworks"
-                        ? "bg-[#BEF70A] text-[#0B1F12]"
+                        ? "bg-[#e6ecdc] text-[#0b1f10]"
                         : "text-white/68 hover:text-white"
                     }`}
                   >
@@ -586,9 +567,9 @@ export default function SameerFounderStoryPage() {
                   </button>
                   <button
                     onClick={() => setActiveSkillCategory("ai")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                       activeSkillCategory === "ai"
-                        ? "bg-[#BEF70A] text-[#0B1F12]"
+                        ? "bg-[#e6ecdc] text-[#0b1f10]"
                         : "text-white/68 hover:text-white"
                     }`}
                   >
@@ -596,9 +577,9 @@ export default function SameerFounderStoryPage() {
                   </button>
                   <button
                     onClick={() => setActiveSkillCategory("growth")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                       activeSkillCategory === "growth"
-                        ? "bg-[#BEF70A] text-[#0B1F12]"
+                        ? "bg-[#e6ecdc] text-[#0b1f10]"
                         : "text-white/68 hover:text-white"
                     }`}
                   >
@@ -644,7 +625,7 @@ export default function SameerFounderStoryPage() {
                     cat: "ai",
                     title: "Lead Capture & Instant Dispatch",
                     desc: "One-tap calling engines, automated WhatsApp confirmations, and CRM sync.",
-                    icon: BriefcaseIcon,
+                    icon: ShopIcon,
                   },
                   {
                     cat: "growth",
@@ -669,23 +650,22 @@ export default function SameerFounderStoryPage() {
                   .map((skill, idx) => (
                     <motion.div
                       key={idx}
-                      initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.2 }}
                       className="p-5 rounded-2xl bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.09] transition-all group"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-[#06301D]/10 text-[#BEF70A] flex items-center justify-center mb-4 group-hover:bg-white/10 group-hover:text-white transition-colors">
+                      <div className="w-10 h-10 surface rounded-xl text-[#0b1f10] flex items-center justify-center mb-4 group-hover:bg-white/10 group-hover:text-white transition-colors">
                         <HugeiconsIcon icon={skill.icon} size={20} />
                       </div>
-                      <h4 className="text-[17px] font-bold text-white mb-2">{skill.title}</h4>
+                      <h4 className="text-[17px] font-semibold text-white mb-2">{skill.title}</h4>
                       <p className="text-xs text-white/73 leading-relaxed">{skill.desc}</p>
                     </motion.div>
                   ))}
               </div>
 
               {/* Meta Commentary Box */}
-              <div className="mt-10 p-6 rounded-2xl bg-[#06301D]/5 border border-[#BEF70A]/15 text-center">
-                <p className="text-[16px] sm:text-[17px] font-medium text-[#BEF70A] italic leading-relaxed">
+              <div className="mt-10 p-6 surface rounded-2xl text-center">
+                <p className="text-[16px] sm:text-[17px] font-medium text-[#0b1f10] italic leading-relaxed">
                   &ldquo;This is where I learned that SEO isn&apos;t marketing — it&apos;s engineering. And engineering without business outcomes is just code.&rdquo;
                 </p>
               </div>
@@ -699,22 +679,22 @@ export default function SameerFounderStoryPage() {
         {/* ========================================================================= */}
         <section
           id="act-5"
-          className="relative py-32 px-6 bg-gradient-to-br from-[#06301D] via-[#06301D] to-[#111614] text-white border-b border-white/[0.08] overflow-hidden"
+          className="relative py-32 px-6 bg-[#ffffff] text-white border-b border-white/[0.08] overflow-hidden"
         >
           <div className="max-w-[920px] mx-auto text-center flex flex-col items-center">
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#BEF70A]/40 bg-[#BEF70A]/10 px-4 py-1.5 text-xs font-mono font-bold tracking-widest text-[#BEF70A] uppercase mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#c9d4c5] bg-[#f4f6ef] px-4 py-1.5 text-xs font-semibold text-[#0b1f10] mb-8">
               Act V · Future &amp; Commercial Alignment
             </div>
 
             <h2 className="font-sans text-[36px] sm:text-[50px] lg:text-[58px] font-semibold tracking-[-.04em] text-white leading-[1.12] mb-6">
               We Don&apos;t Charge for Activity.<br />
-              <span className="text-[#BEF70A]">We Charge for Results.</span>
+              <span className="text-[#0b1f10]">We Charge for Results.</span>
             </h2>
 
             <div className="space-y-6 text-[17px] sm:text-[19px] leading-relaxed text-white/90 max-w-[780px] font-normal mb-12">
               <p>
-                Performance-aligned pricing (such as 5% to 10% of each paid job, with £0 upfront) means I only win when you win. No retainers. No vague promises. Just real bookings and measurable business growth.
+                Performance-aligned pricing (such as up to 10% of eligible revenue, or 5% for larger businesses) means I only win when you win. No retainers. No vague promises. Just real bookings and measurable business growth.
               </p>
               <p className="text-white/70 text-base">
                 I am not interested in agencies that operate at a distant, detached level. I remain hands-on, directly invested in your growth because my commercial model connects our outcomes.
@@ -724,10 +704,10 @@ export default function SameerFounderStoryPage() {
             {/* Team Integration Badge */}
             <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-white/10 border border-white/[0.08] backdrop-blur-md mb-14 text-sm text-white/90">
               <div className="flex -space-x-2">
-                <div className="w-8 h-8 rounded-full bg-[#BEF70A] text-[#0B1F12] font-bold text-xs flex items-center justify-center border-2 border-[#BEF70A]">
+                <div className="w-8 h-8 rounded-full bg-[#e6ecdc] text-[#0b1f10] font-semibold text-xs flex items-center justify-center border-2 border-[#0b1f10]">
                   SB
                 </div>
-                <div className="w-8 h-8 rounded-full bg-white text-[#0B1F12] font-bold text-xs flex items-center justify-center border-2 border-[#BEF70A]">
+                <div className="w-8 h-8 rounded-full bg-[#ffffff] text-[#0b1f10] font-semibold text-xs flex items-center justify-center border-2 border-[#0b1f10]">
                   AW
                 </div>
               </div>
@@ -737,23 +717,23 @@ export default function SameerFounderStoryPage() {
             </div>
 
             {/* Final Emotional Call to Action */}
-            <div className="w-full bg-white/[0.05]/90 border border-white/[0.08] rounded-3xl p-8 sm:p-12 flex flex-col items-center">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#BEF70A] font-bold mb-3">
+            <div className="w-full bg-[#f4f6ef] border border-white/[0.08] rounded-[18px] p-8 sm:p-12 flex flex-col items-center">
+              <span className="text-xs text-[#0b1f10] font-semibold mb-3">
                 Your Next Chapter
               </span>
               <h3 className="font-sans text-[28px] sm:text-[36px] font-semibold tracking-[-.03em] text-white mb-4">
                 Your Story Starts Here
               </h3>
               <p className="text-white/70 text-base max-w-[560px] mb-8">
-                Let&apos;s build a measurable growth engine for your local service business. Book a free consultation or message directly.
+                Let&apos;s build a measurable growth engine for your local service business. Send a short application or email me directly.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-4 w-full sm:w-auto">
                 <Link
-                  href="/contact"
-                  className="group bg-[#BEF70A] text-[#0B1F12] font-bold text-base h-14 px-8 rounded-xl flex items-center justify-center gap-3 transition-transform hover:scale-[1.02] w-full sm:w-auto"
+                  href="/apply"
+                  className="group bg-[#a6e22e] text-[#0b1f10] font-medium text-base h-14 px-8 rounded-[10px] flex items-center justify-center gap-3 transition-transform hover:scale-[1.02] w-full sm:w-auto"
                 >
-                  Book a Consultation
+                  Apply for a Growth Partnership
                   <HugeiconsIcon
                     icon={ArrowRightIcon}
                     size={18}

@@ -1,0 +1,17 @@
+.wrap { display: flex; margin-top: 18px; text-align: left; }
+a + .wrap { margin-top: 0; } /* in a row of buttons it lines up with them */
+.info { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 20px 6px 6px; border: 1px solid #cfe0b8; border-radius: 16px; background: #f4f7ee; color: #0b1f10; font: inherit; cursor: pointer; }
+.info:hover { border-color: #5c8a2e; }
+.info:focus-visible, .close:focus-visible { outline: 2px solid #6fae1c; outline-offset: 2px; }
+.info i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #e4f5c4; color: #143c1f; }
+.info i svg { transform: rotate(180deg); } /* Iconsax InfoCircle turned upside down reads as "i" */
+.info span { display: grid; line-height: 1.3; }
+.info b { font-size: 15px; font-weight: 600; }
+.info small { font-size: 13px; color: #4b5b4f; }
+.box { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100dvh; overflow: visible; }
+.box::backdrop { background: rgba(8, 36, 18, .86); }
+.in { --r: 16 / 9; position: relative; padding-top: 52px; width: min(94vw, calc((100dvh - 84px) * var(--r))); }
+.in[data-shape="4x5"] { --r: 4 / 5; }
+.in[data-shape="9x16"] { --r: 9 / 16; }
+.in video { display: block; width: 100%; aspect-ratio: var(--r); border-radius: 16px; background: #10381f; }
+.close { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #f4f7ee; color: #0b1f10; cursor: pointer; }

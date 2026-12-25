@@ -3,9 +3,9 @@ import type { Guide } from "@/lib/guides";
 export const plumbersGuide: Guide = {
   slug: "how-plumbers-get-more-jobs-online",
   title: "How plumbers get more jobs online (without wasting ad spend)",
-  seoTitle: "How Plumbers Get More Jobs Online — Website, Google, Ads & Apps",
+  seoTitle: "How plumbers get more jobs online",
   seoDescription:
-    "A practical playbook for plumbing and heating businesses: choosing the jobs you want, Google Business Profile, a website that converts emergencies, reviews, Google Ads, call handling and a 90-day plan.",
+    "A practical playbook for plumbing and heating firms: the jobs you want, Google Business Profile, a website for emergencies, reviews, ads and a 90-day plan.",
   eyebrow: "Plumbers",
   relatedIndustry: "seo-for-plumbers",
   published: "2026-07-26",
@@ -212,11 +212,10 @@ Track a small number of things every month:
       body: `
 There is no single right way to pay for marketing. It depends on your cash flow and how predictable you want costs to be.
 
-- **Fixed-fee plans** give you a defined scope and a predictable monthly cost — SEO plans start from £300 a month with a six-month minimum, and websites start from £199.
-- **Performance deals** tie fees to the paid jobs the work generates — typically 10% of the paid invoice for standard-ticket jobs, £0 upfront, on a 6-month initial term, then month to month.
-- **Tiered deals** charge a fixed fee per completed job, which often suits high-value installs better than a percentage.
+- We work through one Growth Partnership: up to 10% of eligible collected revenue for small and new businesses, 5% for larger ones, with no upfront or fixed monthly fee for selected partners and a 12-month initial term. The [pricing page](/pricing) sets out the terms.
+- **Fixed-price quotes** cover a single service, such as a website or local SEO, with no ongoing share.
 
-If a percentage deal interests you, read our [Profit-Share Handbook](/profit-share-handbook) first — it explains exactly what we need from you and why. Otherwise, see [pricing](/pricing) or the [plumbing industry page](/industries/seo-for-plumbers).
+If a partnership interests you, read our [Profit-Share Handbook](/profit-share-handbook) first — it explains exactly what we need from you and why. Otherwise, see [pricing](/pricing) or the [plumbing industry page](/industries/seo-for-plumbers).
 `,
     },
   ],

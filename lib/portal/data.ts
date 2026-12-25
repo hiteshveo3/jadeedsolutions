@@ -1,6 +1,6 @@
 import { adminDb } from "@/lib/firebase/admin";
 import { plain } from "@/lib/system/data";
-import type { BillingSettings, Client, ClientMessage, Invoice, Proposal, ResultEntry, WorkUpdate } from "@/lib/system/types";
+import type { BillingSettings, Client, ClientMessage, Invoice, Proposal, ResultEntry, Statement, WorkUpdate } from "@/lib/system/types";
 
 /* Reads for the client portal and the team's client workspace (server only, from Jadeed
    Marketing). Callers check access with viewer() first; these trust the clientId given. */
@@ -47,6 +47,12 @@ export async function listInvoices(clientId?: string): Promise<Invoice[]> {
   const base = db().collection("invoices");
   const snap = clientId ? await base.where("clientId", "==", clientId).get() : await base.orderBy("createdAt", "desc").limit(300).get();
   return snap.docs.map((d) => ({ ...plain<Invoice>(d.data()), id: d.id })).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function listStatements(clientId?: string): Promise<Statement[]> {
+  const base = db().collection("statements");
+  const snap = clientId ? await base.where("clientId", "==", clientId).get() : await base.orderBy("createdAt", "desc").limit(300).get();
+  return snap.docs.map((d) => ({ ...plain<Statement>(d.data()), id: d.id })).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export async function getInvoice(id: string): Promise<Invoice | null> {

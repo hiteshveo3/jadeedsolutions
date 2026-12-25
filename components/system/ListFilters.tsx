@@ -36,69 +36,52 @@ export function ListFilters({ search, chips = [], menus = [] }: { search?: strin
 
   return (
     <div className={cn("space-y-3", pending && "opacity-70")}>
-      {search ? (
-        <div className="relative max-w-md">
-          <label className="sr-only" htmlFor="list-search">
-            {search}
-          </label>
-          <Icon name="search" size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/50" />
-          <input
-            id="list-search"
-            type="text"
-            value={query}
-            onChange={(event) => {
-              const value = event.target.value;
-              setQuery(value);
-              window.clearTimeout(timer.current);
-              timer.current = window.setTimeout(() => update({ q: value.trim() }), 300);
-            }}
-            placeholder={search}
-            className={cn(field, "h-10 rounded-full py-0 pl-10 pr-10")}
-          />
-          {query ? (
-            <button
-              type="button"
-              aria-label="Clear search"
-              onClick={() => {
-                setQuery("");
-                update({ q: "" });
-              }}
-              className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-white/55 hover:bg-white/[0.08] hover:text-white"
-            >
-              <Icon name="x" size={16} />
-            </button>
+      {search || menus.length ? (
+        <div className="flex flex-wrap gap-2.5">
+          {search ? (
+            <div className="relative min-w-[240px] flex-1">
+              <label className="sr-only" htmlFor="list-search">{search}</label>
+              <Icon name="search" size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#5a6156]" />
+              <input
+                id="list-search"
+                type="text"
+                value={query}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setQuery(value);
+                  window.clearTimeout(timer.current);
+                  timer.current = window.setTimeout(() => update({ q: value.trim() }), 300);
+                }}
+                placeholder={search}
+                className={cn(field, "!pl-11 !pr-12")}
+              />
+              {query ? (
+                <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); update({ q: "" }); }} className="jd-x absolute right-0.5 top-0.5">
+                  <Icon name="x" size={18} />
+                </button>
+              ) : null}
+            </div>
           ) : null}
+          {menus.map((menu) => (
+            <div key={menu.param} className="min-w-[150px] flex-1 sm:max-w-[200px]">
+              <Select label={menu.label} hideLabel value={params.get(menu.param) ?? ""} options={[{ value: "", label: `${menu.label}: all` }, ...menu.options]} onChange={(value) => update({ [menu.param]: value })} />
+            </div>
+          ))}
         </div>
       ) : null}
-      <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
-        {chips.map((group) => {
-          const current = params.get(group.param) ?? "";
-          return (
-            <div key={group.param} role="group" aria-label={group.label} className="flex flex-wrap gap-1.5">
-              {[{ value: "", label: "All" }, ...group.options].map((option) => {
-                const on = current === option.value;
-                return (
-                  <button
-                    key={option.value || "all"}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => update({ [group.param]: option.value })}
-                    className={cn("inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold transition-colors", on ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.07] text-white/75 hover:bg-white/[0.11] hover:text-white")}
-                  >
-                    {option.label}
-                    {"count" in option && typeof option.count === "number" ? <span className={cn("text-xs font-medium", on ? "text-[#0B1F12]/70" : "text-white/45")}>{option.count}</span> : null}
-                  </button>
-                );
-              })}
-            </div>
-          );
-        })}
-        {menus.map((menu) => (
-          <div key={menu.param} className="w-48">
-            <Select label={menu.label} hideLabel value={params.get(menu.param) ?? ""} options={[{ value: "", label: `${menu.label}: all` }, ...menu.options]} onChange={(value) => update({ [menu.param]: value })} />
+      {chips.map((group) => {
+        const current = params.get(group.param) ?? "";
+        return (
+          <div key={group.param} role="group" aria-label={group.label} className="jd-chips">
+            {[{ value: "", label: "All" }, ...group.options].map((option) => (
+              <button key={option.value || "all"} type="button" aria-pressed={current === option.value} onClick={() => update({ [group.param]: option.value })}>
+                {option.label}
+                {"count" in option && typeof option.count === "number" ? <em>{option.count}</em> : null}
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
+        );
+      })}
     </div>
   );
 }

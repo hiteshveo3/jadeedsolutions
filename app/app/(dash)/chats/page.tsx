@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ChatReport } from "@/components/system/ChatActions";
+import { Icon } from "@/components/system/Icon";
 import { ListFilters } from "@/components/system/ListFilters";
-import { EmptyState, Kpi, PageHeader, Panel } from "@/components/system/Page";
+import { EmptyState, PageHeader, Panel, RING, Ring } from "@/components/system/Page";
 import { Chip } from "@/components/system/ui";
 import { getAiReport, listChats, listKnowledge } from "@/lib/system/data";
 import { appBase, isStaff, requireUser } from "@/lib/system/session";
 import { CHAT_OUTCOME_LABEL, type ChatOutcome, type ChatSession } from "@/lib/system/types";
-import { ago, pkMonth } from "@/lib/utils";
+import { ago, initials, pkMonth } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Chats" };
 
-const tagLabel = (tag: string) => tag.replace(/_/g, " ");
+const tagLabel = (tag: string) => (tag.charAt(0).toUpperCase() + tag.slice(1)).replace(/_/g, " ");
 
 type Params = { q?: string; tag?: string; outcome?: string };
 
@@ -41,60 +42,84 @@ export default async function ChatsPage({ searchParams }: { searchParams: Promis
   const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
   const unanswered = knowledge.filter((entry) => entry.status === "pending" && !entry.answer).length;
 
+  const monthName = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" }).format(new Date(`${month}-01T00:00:00Z`));
+  const became = thisMonth.filter((chat) => chat.leadId).length;
+  const sent = thisMonth.filter((chat) => chat.ticketId && !chat.leadId).length;
+  const parts = [
+    { label: "Became leads", value: became, color: RING[0] },
+    { label: "Sent to Sameer", value: sent, color: RING[1] },
+    { label: "Answered or left", value: thisMonth.length - became - sent, color: RING[3] },
+  ];
+
   return (
     <>
-      <PageHeader title="Chats" description="Every Jadeed AI conversation on the website, with its AI summary and tags." />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi label="Chats this month" value={thisMonth.length} icon="chat" lime />
-        <Kpi label="Sent to Sameer" value={thisMonth.filter((chat) => chat.ticketId).length} icon="mail" />
-        <Kpi label="Became leads" value={thisMonth.filter((chat) => chat.leadId).length} icon="people" />
-        <Kpi label="Questions to teach" value={unanswered} icon="sparkles" note="Waiting in Teach Jadeed AI" />
+      <PageHeader title="Chats" />
+      {/* Phones: the ring, then the chats; the report comes last. */}
+      <div className="flex flex-col gap-3.5 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-5">
+        <div className="contents lg:flex lg:flex-col lg:gap-[18px]">
+          <section className="jd-card jd-sum" aria-label={`Chats in ${monthName}`}>
+            <Ring small value={thisMonth.length} label={`in ${monthName}`} parts={parts} />
+            <ul className="jd-legend">
+              {parts.map((part) => (
+                <li key={part.label}><div><i style={{ background: part.color }} /><span>{part.label}</span><em>{part.value}</em></div></li>
+              ))}
+            </ul>
+          </section>
+          {unanswered ? (
+            <Link href={`${base}/teach`} className="jd-card jd-row !px-4 lg:!px-6">
+              <span className="jd-tile"><Icon name="sparkles" size={20} /></span>
+              <span className="g"><span>{unanswered} {unanswered === 1 ? "question" : "questions"} to teach</span><small>Jadeed AI couldn’t answer</small></span>
+              <Icon name="chevronRight" size={18} className="end" />
+            </Link>
+          ) : null}
+          <div className="order-last lg:order-none">
+            <Panel title={`What people ask, ${monthName}`}>
+              <ChatReport saved={report} month={monthName} />
+            </Panel>
+          </div>
+        </div>
+
+        <div className="jd-stack">
+          <Suspense>
+            <ListFilters
+              search="Name, email or words in a chat"
+              chips={topTags.length ? [{ param: "tag", label: "Topic", options: topTags.map(([tag, count]) => ({ value: tag, label: tagLabel(tag), count })) }] : []}
+              menus={[{ param: "outcome", label: "Outcome", options: (Object.keys(CHAT_OUTCOME_LABEL) as ChatOutcome[]).map((o) => ({ value: o, label: CHAT_OUTCOME_LABEL[o] })) }]}
+            />
+          </Suspense>
+          <section className="jd-card jd-list" aria-label="Chats">
+            {chats.length ? (
+              <ul className="jd-rows">
+                {chats.map((chat) => {
+                  const name = chat.contact?.name || chat.contact?.email;
+                  return (
+                    <li key={chat.id}>
+                      <Link href={`${base}/chats/${chat.id}`} className="jd-row !items-start !py-3.5">
+                        <span className="jd-tile !rounded-full" aria-hidden="true">{name ? initials(name) : <Icon name="message" size={20} />}</span>
+                        <span className="g">
+                          <span className="!flex items-baseline justify-between gap-3">
+                            <span className="truncate">{name || "Visitor"}</span>
+                            <time dateTime={chat.updatedAt}>{ago(chat.updatedAt)}</time>
+                          </span>
+                          <small className="line-clamp-2 !whitespace-normal">{chat.aiSummary || `“${chat.messages.find((m) => m.role === "user")?.text ?? ""}”`}</small>
+                          {chat.outcome || chat.tags?.length ? (
+                            <span className="!flex flex-wrap gap-1.5 pt-2">
+                              {chat.outcome ? <Chip on={chat.outcome === "handoff" || chat.outcome === "lead" || chat.outcome === "booked"}>{CHAT_OUTCOME_LABEL[chat.outcome]}</Chip> : null}
+                              {(chat.tags ?? []).slice(0, 2).map((tag) => <Chip key={tag}>{tagLabel(tag)}</Chip>)}
+                            </span>
+                          ) : null}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="jd-empty">{all.length ? "No chats match. Try fewer filters." : "No chats yet. Conversations with Jadeed AI on the website appear here."}</p>
+            )}
+          </section>
+        </div>
       </div>
-
-      <Panel title={`What people ask · ${month}`} className="mt-4">
-        <ChatReport saved={report} month={month} />
-      </Panel>
-
-      <div className="mt-6">
-        <Suspense>
-          <ListFilters
-            search="Search names, emails, summaries and messages…"
-            chips={topTags.length ? [{ param: "tag", label: "Tag", options: topTags.map(([tag, count]) => ({ value: tag, label: tagLabel(tag), count })) }] : []}
-            menus={[{ param: "outcome", label: "Outcome", options: (Object.keys(CHAT_OUTCOME_LABEL) as ChatOutcome[]).map((o) => ({ value: o, label: CHAT_OUTCOME_LABEL[o] })) }]}
-          />
-        </Suspense>
-      </div>
-
-      <Panel className="mt-4">
-        {chats.length ? (
-          <ul className="-my-2 divide-y divide-white/[0.06]">
-            {chats.map((chat) => {
-              const first = chat.messages.find((m) => m.role === "user")?.text ?? "";
-              return (
-                <li key={chat.id}>
-                  <Link href={`${base}/chats/${chat.id}`} className="-mx-2 block rounded-[14px] px-2 py-3.5 transition-colors hover:bg-white/[0.04]">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="truncate text-sm font-semibold text-white">{chat.contact?.name || chat.contact?.email || "Visitor"}</p>
-                      <span className="shrink-0 text-xs text-white/45">
-                        {chat.userMessageCount} {chat.userMessageCount === 1 ? "question" : "questions"} · {ago(chat.updatedAt)}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 line-clamp-2 text-sm text-white/65">{chat.aiSummary || `“${first}”`}</p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {chat.outcome ? <Chip on={chat.outcome === "handoff" || chat.outcome === "lead"}>{CHAT_OUTCOME_LABEL[chat.outcome]}</Chip> : null}
-                      {(chat.tags ?? []).map((tag) => (
-                        <Chip key={tag}>{tagLabel(tag)}</Chip>
-                      ))}
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <EmptyState icon="chat" title={all.length ? "No chats match" : "No chats yet"} body={all.length ? "Try clearing a filter or the search." : "Conversations with Jadeed AI on the website appear here."} />
-        )}
-      </Panel>
     </>
   );
 }

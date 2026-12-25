@@ -8,29 +8,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const gbp = (n: number) => `£${Math.round(n).toLocaleString("en-GB")}`;
 
-/* ── Count-up numbers (idea 044 B) ─────────────────────────────────── */
+/* ── Key numbers. Shown as they are: the editorial system has no animated statistics (owner, 8 Dec 2026). ── */
 export function CountUp({ value, decimals = 0, prefix = "", suffix = "" }: { value: number; decimals?: number; prefix?: string; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const step = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1200);
-        setShown(value * (1 - Math.pow(1 - k, 3)));
-        if (k < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [value]);
-  return <span ref={ref} className="tabular-nums">{prefix}{shown.toFixed(decimals)}{suffix}</span>;
+  return <span className="tabular-nums">{prefix}{value.toFixed(decimals)}{suffix}</span>;
 }
 
 /* ── Fee calculator: “see what you keep” (idea 025 B) ──────────────── */
@@ -46,8 +26,8 @@ export function FeeCalculator({ rate = 0.1 }: { rate?: number }) {
   return (
     <div className="grid items-center gap-8 md:grid-cols-[1.05fr_.95fr]">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[.14em] text-white/55">On a {gbp(job)} job, you keep</p>
-        <p className="mt-3 text-[64px] font-semibold leading-[0.86] tracking-[-.065em] text-[#BEF70A] tabular-nums sm:text-[88px]">{gbp(job * (1 - rate))}</p>
+        <p className="text-[13px] font-medium text-[#5a6156]">On a {gbp(job)} job, you keep</p>
+        <p className="mt-3 font-display text-[64px] leading-[0.9] text-[#0b1f10] tabular-nums sm:text-[88px]">{gbp(job * (1 - rate))}</p>
         <p className="mt-4 text-sm text-white/70">
           Our fee: <b className="text-white">{gbp(job * rate)}</b> — only on a paid job from a customer we brought in.
         </p>
@@ -74,40 +54,43 @@ export function FeeCalculator({ rate = 0.1 }: { rate?: number }) {
               key={v}
               type="button"
               onClick={() => setJob(v)}
-              className={`h-8 rounded-full px-3.5 text-xs font-semibold transition-colors ${job === v ? "bg-[#BEF70A] text-[#0B1F12]" : "border border-white/[0.08] bg-white/[0.06] text-[#0B1F12] hover:bg-white/[0.09]"}`}
+              className={`h-8 rounded-full px-3.5 text-xs font-semibold transition-colors ${job === v ? "bg-[#e6ecdc] text-[#0b1f10]" : "border border-white/[0.08] bg-white/[0.06] text-[#0b1f10] hover:bg-white/[0.09]"}`}
             >
               {label}
             </button>
           ))}
         </div>
-        <p className="mt-4 text-xs text-white/50">Growth Partnership example at 10%. Your rate is agreed for your trade and job size — not a quote.</p>
+        <p className="mt-4 text-xs text-[#5a6156]">Growth Partnership example at 10%. Your rate is agreed for your trade and job size — not a quote.</p>
       </div>
     </div>
   );
 }
 
-/* ── Four steps on a winding route, tap a pin (idea 053 B) ─────────── */
+/* ── Four steps: numbered tabs and one detail panel (editorial system, no route art) ── */
 export function RouteSteps({ steps }: { steps: readonly { title: string; text: string; when?: string }[] }) {
   const [active, setActive] = useState(0);
-  const points = [[24, 82], [136, 58], [246, 54], [300, 28]] as const;
   const step = steps[active];
   return (
     <div>
-      <svg viewBox="0 0 320 110" className="block h-auto w-full overflow-visible" role="group" aria-label="Steps">
-        <path d="M24 82C70 20 112 24 136 58S214 102 246 54 292 22 300 28" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth={3} strokeDasharray="1 9" strokeLinecap="round" />
-        {points.slice(0, steps.length).map(([x, y], i) => (
-          <g key={i} transform={`translate(${x} ${y})`} onClick={() => setActive(i)} className="cursor-pointer outline-none [&:focus-visible>circle]:[stroke-width:4]" role="button" tabIndex={0} aria-label={`Step ${i + 1}: ${steps[i].title}`} aria-pressed={i === active} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setActive(i)}>
-            <circle r={14} fill={i === active ? "#BEF70A" : "rgba(255,255,255,0.08)"} stroke="#BEF70A" strokeWidth={2} />
-            <text y={4.5} textAnchor="middle" fontSize={12} fontWeight={800} fill={i === active ? "#0B1F12" : "#EEF2E7"} fontFamily="var(--font-sans)">
-              {i + 1}
-            </text>
-          </g>
+      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+        {steps.map((s, i) => (
+          <li key={s.title} className="min-w-0">
+            <button
+              type="button"
+              aria-pressed={i === active}
+              onClick={() => setActive(i)}
+              className={`flex min-h-12 w-full items-center gap-3 rounded-[10px] border px-3 py-2.5 text-left text-sm font-medium transition-colors ${i === active ? "border-[#0b1f10] bg-[#e6ecdc]" : "border-[#e3e7dc] bg-[#ffffff] hover:border-[#c9d0c2]"}`}
+            >
+              <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] ${i === active ? "bg-[#143c1f] text-[#f4f7ee]" : "bg-[#f4f6ef] text-[#0b1f10]"}`}>{i + 1}</span>
+              <span className="min-w-0 leading-5">{s.title}</span>
+            </button>
+          </li>
         ))}
-      </svg>
-      <div key={active} className="mt-4 rounded-[22px] border border-white/[0.08] bg-white/[0.06] p-6 motion-safe:animate-[rise_.45s_ease_both] md:p-7">
-        <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#BEF70A]">{step.when ?? `Step ${active + 1} of ${steps.length}`}</p>
-        <h3 className="mt-2 text-2xl tracking-[-.03em]">{step.title}</h3>
-        <p className="mt-2 max-w-2xl leading-7 text-white/[0.72]">{step.text}</p>
+      </ol>
+      <div className="mt-4 rounded-[14px] border border-[#e3e7dc] bg-[#ffffff] p-6 md:p-7" aria-live="polite">
+        <p className="text-[13px] text-[#5a6156]">{step.when ?? `Step ${active + 1} of ${steps.length}`}</p>
+        <h3 className="mt-2 text-2xl">{step.title}</h3>
+        <p className="mt-2 max-w-2xl leading-7 text-[#4a544a]">{step.text}</p>
       </div>
     </div>
   );
@@ -133,12 +116,12 @@ export function WorldClocks() {
   return (
     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
       {ZONES.map(([city, tz, home]) => (
-        <div key={city} className={`rounded-[18px] border p-4 text-center ${home ? "border-[#BEF70A] bg-[#BEF70A]/[0.06]" : "border-white/[0.08] bg-white/[0.06]"} ${home ? "col-span-2 sm:col-span-1" : ""}`}>
+        <div key={city} className={`rounded-[18px] border p-4 text-center ${home ? "border-[#0b1f10] bg-[#f4f6ef]" : "border-white/[0.08] bg-white/[0.06]"} ${home ? "col-span-2 sm:col-span-1" : ""}`}>
           <p className="font-mono text-[30px] font-semibold leading-none tracking-[-.02em] tabular-nums" suppressHydrationWarning>
             {fmt(tz)}
           </p>
           <p className="mt-2 text-xs text-white/[0.72]">{city}</p>
-          {home && <p className="mt-1 text-xs font-bold text-[#BEF70A]">We're here</p>}
+          {home && <p className="mt-1 text-xs font-semibold text-[#0b1f10]">We're here</p>}
         </div>
       ))}
     </div>
@@ -153,7 +136,7 @@ export function EvidenceTabs({ items }: { items: readonly { label: string; src: 
     <div>
       <div role="tablist" aria-label="Evidence" className="inline-flex flex-wrap gap-1 rounded-full border border-white/[0.08] bg-white/[0.06] p-1">
         {items.map((it, i) => (
-          <button key={it.label} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)} className={`h-9 rounded-full px-4 text-sm font-semibold transition-colors ${i === active ? "bg-[#BEF70A] text-[#0B1F12]" : "text-white/70 hover:text-white"}`}>
+          <button key={it.label} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)} className={`h-9 rounded-full px-4 text-sm font-semibold transition-colors ${i === active ? "bg-[#e6ecdc] text-[#0b1f10]" : "text-white/70 hover:text-white"}`}>
             {it.label}
           </button>
         ))}
@@ -162,7 +145,7 @@ export function EvidenceTabs({ items }: { items: readonly { label: string; src: 
         <a href={item.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-[18px] border border-white/[0.08]">
           <Image key={item.src} src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(min-width: 1200px) 1100px, 100vw" className="h-auto w-full" />
         </a>
-        <figcaption className="mt-3 text-xs text-white/55">{item.caption} — unedited screenshot. Tap to open full size.</figcaption>
+        <figcaption className="mt-3 text-xs text-[#5a6156]">{item.caption} — unedited screenshot. Tap to open full size.</figcaption>
       </figure>
     </div>
   );
@@ -171,12 +154,13 @@ export function EvidenceTabs({ items }: { items: readonly { label: string; src: 
 /* ── “Is a fee due?” — three toggles, a lime answer (ideas 016 B + 023 B) ── */
 const FEE_CHECKS = [
   ["source", "Came through our work?"],
+  ["new", "New to you, not already your customer?"],
   ["done", "Job completed?"],
-  ["paid", "Customer paid?"],
+  ["paid", "Customer paid within 90 days?"],
 ] as const;
 
 export function FeeDueChecker({ invoice = 1200, rate = 0.1 }: { invoice?: number; rate?: number }) {
-  const [state, setState] = useState<Record<string, boolean>>({ source: true, done: true, paid: false });
+  const [state, setState] = useState<Record<string, boolean>>({ source: true, new: true, done: true, paid: false });
   const ok = FEE_CHECKS.every(([k]) => state[k]);
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-start">
@@ -186,19 +170,19 @@ export function FeeDueChecker({ invoice = 1200, rate = 0.1 }: { invoice?: number
             <span className="text-[15px] font-semibold">{q}</span>
             <span className="inline-flex rounded-full bg-white/[0.08] p-0.5" role="group" aria-label={q}>
               {[true, false].map((v) => (
-                <button key={String(v)} type="button" aria-pressed={state[k] === v} onClick={() => setState((s) => ({ ...s, [k]: v }))} className={`h-8 rounded-full px-3.5 text-xs font-bold transition-colors ${state[k] === v ? "bg-[#BEF70A] text-[#0B1F12]" : "text-white/70"}`}>
+                <button key={String(v)} type="button" aria-pressed={state[k] === v} onClick={() => setState((s) => ({ ...s, [k]: v }))} className={`h-8 rounded-full px-3.5 text-xs font-semibold transition-colors ${state[k] === v ? "bg-[#e6ecdc] text-[#0b1f10]" : "text-white/70"}`}>
                   {v ? "Yes" : "No"}
                 </button>
               ))}
             </span>
           </div>
         ))}
-        <p className="pt-1 text-xs text-white/50">Example: a {gbp(invoice)} invoice at {Math.round(rate * 100)}% on the Growth Partnership.</p>
+        <p className="pt-1 text-xs text-[#5a6156]">Example: a {gbp(invoice)} invoice at {Math.round(rate * 100)}% on the Growth Partnership.</p>
       </div>
-      <div className={`rounded-[22px] border p-6 transition-colors ${ok ? "border-[#BEF70A] bg-[#BEF70A]/[0.07]" : "border-white/[0.08] bg-white/[0.06]"}`} aria-live="polite">
-        <p className="text-[11px] font-bold uppercase tracking-[.14em] text-white/55">{ok ? "Fee due" : "No fee"}</p>
-        <p className={`mt-2 text-[56px] font-semibold leading-none tracking-[-.06em] tabular-nums ${ok ? "text-[#BEF70A]" : ""}`}>{ok ? gbp(invoice * rate) : "£0"}</p>
-        <p className="mt-3 text-sm text-white/70">{ok ? `${Math.round(rate * 100)}% of the ${gbp(invoice)} paid invoice.` : "Nothing is due until all three are true."}</p>
+      <div className={`rounded-[16px] border p-6 transition-colors ${ok ? "border-[#0b1f10] bg-[#f4f6ef]" : "border-white/[0.08] bg-white/[0.06]"}`} aria-live="polite">
+        <p className="text-[13px] font-medium text-[#5a6156]">{ok ? "Fee due" : "No fee"}</p>
+        <p className={`mt-2 font-display text-[56px] leading-none tabular-nums ${ok ? "text-[#0b1f10]" : ""}`}>{ok ? gbp(invoice * rate) : "£0"}</p>
+        <p className="mt-3 text-sm text-white/70">{ok ? `${Math.round(rate * 100)}% of the ${gbp(invoice)} paid invoice.` : "Nothing is due until all four are true."}</p>
       </div>
     </div>
   );
@@ -211,7 +195,7 @@ export function SwitchCards({ options }: { options: readonly { key: string; labe
     <div>
       <div role="tablist" className="inline-flex flex-wrap gap-1 rounded-full border border-white/[0.08] bg-white/[0.06] p-1">
         {options.map((o) => (
-          <button key={o.key} type="button" role="tab" aria-selected={o.key === active} onClick={() => setActive(o.key)} className={`h-10 rounded-full px-4 text-sm font-semibold transition-colors ${o.key === active ? "bg-[#BEF70A] text-[#0B1F12]" : "text-white/70 hover:text-white"}`}>
+          <button key={o.key} type="button" role="tab" aria-selected={o.key === active} onClick={() => setActive(o.key)} className={`h-10 rounded-full px-4 text-sm font-semibold transition-colors ${o.key === active ? "bg-[#e6ecdc] text-[#0b1f10]" : "text-white/70 hover:text-white"}`}>
             {o.label}
           </button>
         ))}

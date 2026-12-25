@@ -135,7 +135,7 @@ export async function draftFollowUp(leadId: string, purpose: string): Promise<Ac
     const response = await ai.models.generateContent({
       model: geminiModel(),
       contents: `Write a short follow-up email from ${user.name || "Sameer"} at Jadeed Solutions (local SEO, websites, apps and Google Ads
-for local service businesses, plus the Growth Partnership: £0 upfront, 10% of a paid customer invoice only after the customer
+for local service businesses, plus the Growth Partnership: no setup fee, client covers the Claude subscription we build with (min 3 months), 10% of a paid customer invoice only after the customer
 pays; the small team works remotely from Narowal, Pakistan) to this lead. Plain, warm, professional British English.
 80–150 words. No hype, no emojis, never promise rankings, leads or results, never invent facts. End with one clear next step.
 Sign off with ${user.name || "Sameer"}. Greet them as "Hi ${firstName},". Short paragraphs separated by blank lines.
@@ -463,9 +463,22 @@ export async function inviteMember(email: string, role: "team" | "admin"): Promi
 
 export async function revokeInvite(email: string): Promise<ActionResult> {
   try {
-    await admin();
+    const user = await admin();
     const parsed = z.string().trim().toLowerCase().email().parse(email);
-    await adminDb().collection("invites").doc(parsed).delete();
+    const ref = adminDb().collection("invites").doc(parsed);
+    const invite = await ref.get();
+    /* F4 (security plan, 9 Dec): removing an invite that was already used also removes the
+       role it gave, unless that person's role has since changed. */
+    if (invite.exists && invite.get("acceptedAt")) {
+      const person = await adminAuth().getUserByEmail(parsed).catch(() => null);
+      const claims = person?.customClaims ?? {};
+      if (person && claims.role === invite.get("role") && (claims.clientId ?? null) === (invite.get("clientId") ?? null) && person.uid !== user.uid) {
+        await adminAuth().setCustomUserClaims(person.uid, { role: "visitor" });
+        await adminAuth().revokeRefreshTokens(person.uid);
+        await adminDb().collection("users").doc(person.uid).set({ role: "visitor", clientId: FieldValue.delete() }, { merge: true });
+      }
+    }
+    await ref.delete();
     refresh();
     return { ok: true };
   } catch (error) {
@@ -482,6 +495,12 @@ export async function setMemberRole(uid: string, role: "admin" | "team" | "visit
     await adminAuth().setCustomUserClaims(parsed.uid, { role: parsed.role });
     await adminAuth().revokeRefreshTokens(parsed.uid);
     await adminDb().collection("users").doc(parsed.uid).set({ role: parsed.role }, { merge: true });
+    /* F1 (security plan, 9 Dec): "No access" must last. Their old invite would hand the role
+       back at the next sign-in, so it goes too. */
+    if (parsed.role === "visitor") {
+      const email = (await adminAuth().getUser(parsed.uid)).email?.toLowerCase();
+      if (email) await adminDb().collection("invites").doc(email).delete();
+    }
     refresh();
     return { ok: true };
   } catch (error) {

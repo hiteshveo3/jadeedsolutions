@@ -20,7 +20,7 @@ export function ReadingProgress() {
 
   return (
     <div className="fixed inset-x-0 top-0 z-[60] h-1" aria-hidden="true">
-      <div className="h-full bg-[#BEF70A]" style={{ width: `${progress}%` }} />
+      <div className="h-full bg-[#2e7d3c]" style={{ width: `${progress}%` }} />
     </div>
   );
 }
@@ -45,7 +45,7 @@ export function ContentsNav({ items, title = "Contents" }: { items: ContentsItem
 
   return (
     <nav aria-label={title} className="custom-scrollbar sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 pr-2">
-      <p className="text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A]">{title}</p>
+      <p className="text-xs font-medium text-[#0b1f10]">{title}</p>
       <ol className="mt-4 space-y-0.5">
         {items.map((item, index) => {
           const isActive = active === item.id;
@@ -55,13 +55,13 @@ export function ContentsNav({ items, title = "Contents" }: { items: ContentsItem
                 href={`#${item.id}`}
                 aria-current={isActive ? "location" : undefined}
                 className={`flex gap-2.5 rounded-[10px] px-3 py-1.5 text-[13px] leading-5 transition-colors ${
-                  isActive ? "bg-[#BEF70A]/10 font-semibold text-[#BEF70A]" : "text-white/68 hover:bg-white/[0.04] hover:text-white"
+                  isActive ? "bg-[#f4f6ef] font-semibold text-[#0b1f10]" : "text-white/68 hover:bg-white/[0.04] hover:text-white"
                 }`}
               >
-                <span className="w-4 shrink-0 tabular-nums text-white/43">{item.number ?? index + 1}</span>
+                <span className="w-4 shrink-0 tabular-nums text-[#5a6156]">{item.number ?? index + 1}</span>
                 <span>
                   {item.label}
-                  {item.badge && <span className="ml-1.5 whitespace-nowrap rounded bg-[#BEF70A]/15 px-1 py-px text-[10px] font-bold uppercase tracking-wide text-[#BEF70A]">{item.badge}</span>}
+                  {item.badge && <span className="ml-1.5 whitespace-nowrap rounded tint-tag px-1 py-px text-[10px] font-semibold">{item.badge}</span>}
                 </span>
               </a>
             </li>

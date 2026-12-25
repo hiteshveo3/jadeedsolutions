@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export function CTASection({
   title = "Ready for more booked jobs?",
-  description = "Tell us your city and what you sell. We’ll outline a free plan — website, Google growth, app or 10% partnership.",
+  description = "Tell us your city and what you sell. We’ll outline a free plan — website, Google growth, app or Growth Partnership.",
   primaryLabel = "WhatsApp us",
   primaryHref = siteConfig.whatsappHref,
   secondaryLabel = "See pricing",
@@ -35,7 +35,7 @@ export function CTASection({
               <LinkButton
                 href={primaryHref}
                 size="lg"
-                className="w-full bg-[#BEF70A] text-[#0B1F12] hover:bg-[#ABDE09] sm:w-auto"
+                className="w-full bg-[#a6e22e] text-[#0b1f10] hover:bg-[#98d420] sm:w-auto"
               >
                 {primaryLabel}
               </LinkButton>
@@ -66,7 +66,7 @@ export function CTASection({
   return (
     <section className="section">
       <div className="container">
-        <Reveal className="relative overflow-hidden rounded-3xl bg-white/[0.05] px-6 py-16 text-center sm:px-12 sm:py-20">
+        <Reveal className="relative overflow-hidden rounded-[18px] bg-white/[0.05] px-6 py-16 text-center sm:px-12 sm:py-20">
           <div className="relative mx-auto max-w-2xl">
             <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               {title}

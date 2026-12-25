@@ -72,14 +72,14 @@ export const niches: Niche[] = [
     tradePlural: "plumbers",
     eyebrow: "Local service businesses",
     h1: "Get more plumbing jobs from Google",
-    seoTitle: "SEO, Websites & Growth for Plumbing Businesses (UK & USA)",
+    seoTitle: "SEO and websites for plumbers",
     seoDescription:
-      "SEO, websites and apps for plumbing companies in the UK & USA. Show up when locals search, turn clicks into calls. From £300/mo (6-month minimum) or 10% of paid jobs.",
+      "SEO, websites and apps for plumbing companies in the UK & USA. Show up when locals search, turn clicks into calls. Delivered as a Growth Partnership.",
     intro:
       "People look for a plumber online first. We help plumbing businesses across the UK and USA get found — with SEO, conversion-focused websites and apps when you need them — so more searches turn into booked work.",
     experience: [
       "We grow local service businesses that live on calls and bookings — not vanity traffic reports.",
-      "Our Alpha Movers case study shows how the 10% after-booking model works for local services — plumbing firms can use the same option.",
+      "Our Alpha Movers case study shows how the revenue-linked model works for local services — plumbing firms can use the same option.",
       "You work with Sameer Ahmad Basra, founder of Jadeed Solutions — whether you’re a solo plumber or a multi-crew company.",
     ],
     expertise: [
@@ -101,10 +101,10 @@ export const niches: Niche[] = [
       },
     ],
     trustSignals: [
-      "5.0 on Google from 35 reviews",
-      "Around 10 active clients — small team, hands-on work",
-      "Clear packages: SEO, website or app — or full growth on 10% of paid jobs",
-      "No setup fee · 6-month minimum on SEO plans",
+      "Public reviews on Trustpilot and Clutch",
+      "Small team, growing client list, hands-on work",
+      "Website, SEO and software as one Growth Partnership",
+      "12-month partnership, reviewed every quarter",
       "Real case study with Google Search Console numbers on site",
     ],
     methodology: [
@@ -122,20 +122,20 @@ export const niches: Niche[] = [
       },
       {
         title: "4. You see results clearly",
-        text: "Reporting on search, enquiries and — on the 10% model — bookings tied to our work.",
+        text: "Reporting on search, enquiries and — on the partnership model — bookings tied to our work.",
       },
     ],
     whoFor: [
       "Solo plumbers who want more phone calls",
       "Small and mid-size firms covering one city or many",
       "Larger plumbing companies expanding into new areas",
-      "Owners who prefer 10% after the job is paid instead of a heavy retainer",
+      "Owners who prefer a share after the job is paid instead of a heavy retainer",
     ],
     outcomes: [
       "More visibility when people search for a plumber",
       "A site (and optional app) built for mobile and conversions",
       "Honest reporting you can understand",
-      "Optional: £0 upfront, pay a share of the paid jobs we generate",
+      "A share of eligible revenue instead of a fixed monthly fee",
     ],
     faqs: [
       {
@@ -146,7 +146,7 @@ export const niches: Niche[] = [
       {
         question: "What’s the minimum commitment?",
         answer:
-          "SEO plans have a 6-month minimum. There’s no setup fee and no big down payment — we need enough time for search results to compound. Growth Partnerships are £0 upfront and 10% of paid jobs, with a 6-month initial term, then month to month.",
+          "The initial term is 12 months with a review every quarter, because search results take time to compound. Small and new businesses pay up to 10% of eligible revenue, larger ones 5%.",
       },
       {
         question: "Do I have to run Google Ads?",
@@ -164,7 +164,7 @@ export const niches: Niche[] = [
     authorSlug: defaultAuthorSlug,
     reviewedAt: "2026-07-24",
     ctaNote:
-      "WhatsApp or call us with your city — we’ll outline a free plan.",
+      "Tell us your city and the jobs you want more of, and we’ll reply if we can help.",
     searchPhrases: [
       "plumber",
       "emergency plumber",
@@ -179,14 +179,14 @@ export const niches: Niche[] = [
     tradePlural: "cleaners",
     eyebrow: "Local service businesses",
     h1: "Get more cleaning bookings from Google",
-    seoTitle: "SEO, Websites & Growth for Cleaning Businesses (UK & USA)",
+    seoTitle: "SEO and websites for cleaning companies",
     seoDescription:
-      "SEO, websites and apps for cleaning companies in the UK & USA. Win end-of-tenancy, deep clean and office jobs online. From £300/mo SEO or 10% of paid jobs.",
+      "SEO, websites and apps for cleaning companies in the UK & USA. Win end-of-tenancy, deep clean and office jobs online. Delivered as a Growth Partnership.",
     intro:
       "People search for cleaners before they book. We help cleaning businesses across the UK and USA get found — with SEO, conversion-focused websites and apps when you need them — so more searches turn into booked cleans.",
     experience: [
       "We grow local service businesses that live on bookings — not vanity traffic.",
-      "Same removals case study proves the 10% model for local services — available to cleaning firms too.",
+      "Same removals case study proves the partnership model for local services — available to cleaning firms too.",
       "You work with Sameer Ahmad Basra and a small hands-on team — solo cleaners through multi-crew companies.",
     ],
     expertise: [
@@ -208,10 +208,10 @@ export const niches: Niche[] = [
       },
     ],
     trustSignals: [
-      "5.0 on Google from 35 reviews",
-      "Around 10 active clients — small team, hands-on work",
-      "SEO, website or app packages — or full growth on 10% of paid jobs",
-      "No setup fee · 6-month minimum on SEO plans",
+      "Public reviews on Trustpilot and Clutch",
+      "Small team, growing client list, hands-on work",
+      "Website, SEO and software as one Growth Partnership",
+      "12-month partnership, reviewed every quarter",
       "Real case study with Google Search Console numbers on site",
     ],
     methodology: [
@@ -229,20 +229,20 @@ export const niches: Niche[] = [
       },
       {
         title: "4. You see results clearly",
-        text: "Reporting on search, enquiries and — on the 10% model — bookings tied to our work.",
+        text: "Reporting on search, enquiries and — on the partnership model — bookings tied to our work.",
       },
     ],
     whoFor: [
       "Solo cleaners who want more phone bookings",
       "Teams covering one city or many",
       "Commercial and residential cleaning companies",
-      "Owners who prefer 10% after the job is paid instead of a heavy retainer",
+      "Owners who prefer a share after the job is paid instead of a heavy retainer",
     ],
     outcomes: [
       "More visibility when people search for a cleaner",
       "A site (and optional app) built for mobile and conversions",
       "Honest reporting you can understand",
-      "Optional: £0 upfront, pay a share of the paid jobs we generate",
+      "A share of eligible revenue instead of a fixed monthly fee",
     ],
     faqs: [
       {
@@ -253,7 +253,7 @@ export const niches: Niche[] = [
       {
         question: "What’s the minimum commitment?",
         answer:
-          "SEO plans have a 6-month minimum. No setup fee — we need time for search results to compound. Growth Partnerships are £0 upfront and 10% of paid jobs, with a 6-month initial term, then month to month.",
+          "The initial term is 12 months with a review every quarter, because search results take time to compound. Small and new businesses pay up to 10% of eligible revenue, larger ones 5%.",
       },
       {
         question: "Do you work in the UK and USA?",
@@ -265,7 +265,7 @@ export const niches: Niche[] = [
     relatedCaseStudy: "just-shine",
     authorSlug: defaultAuthorSlug,
     reviewedAt: "2026-07-24",
-    ctaNote: "WhatsApp or call with your city — we’ll outline a free plan.",
+    ctaNote: "Tell us your city and the jobs you want more of, and we’ll reply if we can help.",
     searchPhrases: [
       "cleaning services",
       "end of tenancy cleaning",

@@ -31,16 +31,16 @@ export const intentPages: IntentPage[] = [
     navLabel: "Trades & contractors",
     eyebrow: "Trades & contractors",
     h1: "Get more jobs for trades and contractors",
-    seoTitle: "Websites, SEO & Google Ads for Trades and Contractors",
+    seoTitle: "Websites, SEO and Google Ads for trades",
     seoDescription:
-      "Websites, local SEO and Google Ads for electricians, roofers, builders, heating engineers, landscapers and other trades in the UK, US, Canada and UAE — with fixed, performance or tiered pricing.",
+      "Websites, local SEO and Google Ads for electricians, roofers, builders, heating engineers and landscapers in the UK, US, Canada and UAE.",
     intro:
       "Whether your work is emergency call-outs or month-long projects, your next customer is searching right now. We help trades and contractors show up on Google, look trustworthy and turn searches into calls and quote requests.",
     whoFor: [
       "Electricians, heating engineers, roofers, builders and renovators",
       "Landscapers, locksmiths, handymen, pest control and similar trades",
       "Single-van operators through multi-crew contractors",
-      "Businesses doing high-ticket projects that suit a tiered fee",
+      "Businesses doing high-ticket projects, at the lower 5% rate for larger firms",
     ],
     outcomes: [
       "More calls and quote requests from Google search and Maps",
@@ -59,7 +59,7 @@ export const intentPages: IntentPage[] = [
       },
       {
         title: "Pricing that fits big jobs",
-        text: "Fixed plans, a performance model, or a tiered fee per completed job for high-ticket work.",
+        text: "Up to 10% of eligible collected revenue, or 5% for larger, established firms with big jobs. Single services can be quoted at a fixed price.",
       },
     ],
     faqs: [
@@ -76,7 +76,7 @@ export const intentPages: IntentPage[] = [
       {
         question: "How long until SEO starts bringing jobs?",
         answer:
-          "Google Business Profile fixes and new reviews can help within weeks. Organic search usually takes six to twelve months to compound, which is why SEO plans have a six-month minimum.",
+          "Google Business Profile fixes and new reviews can help within weeks. Organic search usually takes six to twelve months to compound, which is why the partnership runs for an initial 12 months.",
       },
       {
         question: "Can you show my accreditations and licences?",
@@ -86,7 +86,7 @@ export const intentPages: IntentPage[] = [
     ],
     relatedService: "seo",
     relatedCaseStudy: "alpha-movers",
-    ctaNote: "Tell us your trade and area — we will outline a free growth plan.",
+    ctaNote: "Tell us your trade and area, and we’ll reply if we can help.",
   },
   {
     slug: "seo-for-uk-removals",
@@ -121,7 +121,7 @@ export const intentPages: IntentPage[] = [
       },
       {
         title: "Proven on a live UK mover",
-        text: "We run end-to-end growth for Alpha Movers (London) — website, app, SEO and ads on a 10% model. See the case study for real numbers.",
+        text: "We run end-to-end growth for Alpha Movers (London) — website, app, SEO and ads, on the 10% terms agreed before today's pricing. See the case study for real numbers.",
       },
     ],
     faqs: [
@@ -138,7 +138,7 @@ export const intentPages: IntentPage[] = [
     ],
     relatedService: "seo",
     relatedCaseStudy: "alpha-movers",
-    ctaNote: "Share your coverage area — we’ll map the first keywords free.",
+    ctaNote: "Tell us your coverage area, and we’ll reply if we can help.",
   },
 ];
 

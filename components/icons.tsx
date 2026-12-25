@@ -3,32 +3,39 @@ import {
   Add,
   ArrowDown2,
   ArrowLeft,
+  ArrowLeft2,
   ArrowRight,
   ArrowUp2,
   Book1,
-  Briefcase,
-  Calendar,
+  Shop,
+  Calendar1,
   Call,
   Category,
   Clock,
   Code,
   Copy,
   Danger,
+  Dislike,
+  DocumentDownload,
   DocumentText,
   DocumentText1,
   Element3,
   Facebook,
   Flash,
   Gallery,
+  GalleryAdd,
   Global,
   Heart,
   Home2,
   InfoCircle,
   Instagram,
   Layer,
+  Like1,
   Link2,
   Location,
   MagicStar,
+  Message,
+  MessageQuestion,
   Minus,
   Mobile,
   Monitor,
@@ -38,22 +45,25 @@ import {
   Radar2,
   Refresh2,
   SearchNormal1,
+  Send2,
   Sms,
   Star1,
   StatusUp,
   Tag,
   TickCircle,
+  Trash,
   TrendUp,
   Video,
-  VolumeHigh,
   Whatsapp,
   Youtube,
-} from "iconsax-react";
+  Share,
+  ExportSquare,
+} from "@/components/glyphs";
+import { AppWindow, Megaphone, SearchGrowth, WebsiteCode } from "@/components/jadeed-global/jadeed-icons";
 
 /**
  * Icons: Iconsax (owner's choice, Rounds 3–4), one colour (currentColor).
- * Bulk is the main style; small UI glyphs (arrows, close, plus, search…) use
- * Linear. The old Hugeicons names are kept so every page keeps working.
+ * Linear on the public site (owner, 8 Dec 2026, editorial system). The old Hugeicons names are kept so every page keeps working.
  */
 type Variant = "Linear" | "Outline" | "Broken" | "Bold" | "Bulk" | "TwoTone";
 type GlyphProps = { size?: number | string; color?: string; variant?: Variant; className?: string; style?: CSSProperties };
@@ -73,7 +83,7 @@ const svgProps = (size: number | string = 24, className?: string, style?: CSSPro
 export function CloseIcon({ size, className, style }: GlyphProps) {
   return (
     <svg {...svgProps(size, className, style)}>
-      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -112,7 +122,6 @@ export function TwitterIcon({ size, className, style }: GlyphProps) {
   );
 }
 
-const UI = new Set<IconSvgElement>([ArrowRight, ArrowLeft, ArrowDown2, ArrowUp2, Add, Minus, SearchNormal1, Copy, Link2, Refresh2, CloseIcon, CheckIcon, ArrowUpRightIcon]);
 
 /** Keeps the old Hugeicons call shape: <HugeiconsIcon icon={X} size={20} />. */
 export function HugeiconsIcon({
@@ -132,10 +141,12 @@ export function HugeiconsIcon({
   strokeWidth?: number;
   "aria-label"?: string;
 }) {
-  const v = variant ?? (UI.has(Glyph) ? "Linear" : "Bulk");
+  // Editorial system (owner, 8 Dec 2026): Iconsax Linear on the public site. Only an explicit
+  // variant (e.g. filled rating stars) differs.
+  const v = variant ?? "Linear";
   const label = rest["aria-label"];
   return (
-    <span className={`inline-flex shrink-0 ${className ?? ""}`} style={style} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <span className={`jgw inline-flex shrink-0 items-center justify-center ${className ?? ""}`} style={style} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       <Glyph size={size} color="currentColor" variant={v} />
     </span>
   );
@@ -152,7 +163,7 @@ export {
   Category as MoreIcon,
   Home2 as HomeIcon,
   Element3 as GridIcon,
-  Briefcase as BriefcaseIcon,
+  Shop as ShopIcon,
   DocumentText as NewsIcon,
   InfoCircle as InfoIcon,
   Sms as MailIcon,
@@ -174,14 +185,19 @@ export {
   Instagram as InstagramIcon,
   Facebook as FacebookIcon,
   Youtube as YoutubeIcon,
-  VolumeHigh as MegaphoneIcon,
+  Megaphone as MegaphoneIcon,
+  /* the menu's icons for these services, so one service has one icon everywhere */
+  SearchGrowth as SeoIcon,
+  WebsiteCode as WebsiteIcon,
+  AppWindow as AppIcon,
   Mobile as SmartphoneIcon,
   Monitor as MonitorIcon,
   Code as CodeIcon,
   Whatsapp as WhatsappIcon,
   Copy as CopyIcon,
   Link2 as LinkIcon,
-  Calendar as CalendarIcon,
+  // Not Iconsax "Calendar": owner asked for that glyph to be gone from the site (Dec 2026).
+  Calendar1 as CalendarIcon,
   Book1 as BookIcon,
   Tag as TagIcon,
   Global as GlobeIcon,
@@ -191,4 +207,15 @@ export {
   Profile2User as HandshakeIcon,
   Add as PlusIcon,
   Minus as MinusIcon,
+  Share as ShareIcon,
+  ExportSquare as ExternalLinkIcon,
+  ArrowLeft2 as ChevronLeftIcon,
+  Like1 as ThumbUpIcon,
+  Dislike as ThumbDownIcon,
+  Trash as TrashIcon,
+  DocumentDownload as DownloadIcon,
+  Send2 as SendIcon,
+  GalleryAdd as AddImageIcon,
+  Message as ChatIcon,
+  MessageQuestion as QuestionIcon,
 };

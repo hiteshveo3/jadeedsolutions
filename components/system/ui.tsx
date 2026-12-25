@@ -2,49 +2,30 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/* Shared look for the dashboard and client portal, in the site's own dark system (owner,
-   Oct 2026): the brand gradient behind everything, translucent cards with a faint line,
-   lime only as the accent, pill buttons, no pure white, no white or hover borders. */
+/* Shared look for the dashboard and client portal (owner, 22 Dec 2026): white cards with one
+   hairline on sage, deep green accents, lime only on the one main button. The classes live in
+   app/app/app.css. */
 
-/** Inputs: globals.css gives every input a brighter fill, a firm border and a lime focus ring. */
-export const field = "w-full rounded-[14px] border px-3.5 py-2.5 text-sm text-white outline-none";
+export const field = "jd-field";
+export const primaryButton = "jd-btn s";
+export const secondaryButton = "jd-btn s soft";
+export const iconButton = "jd-x";
+export const card = "jd-card";
 
-export const primaryButton =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#BEF70A] px-4 text-sm font-bold text-[#0B1F12] transition-colors hover:bg-[#ABDE09] disabled:cursor-not-allowed disabled:opacity-50";
-
-export const secondaryButton =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-white/[0.08] px-4 text-sm font-semibold text-white transition-colors hover:bg-white/[0.13] disabled:cursor-not-allowed disabled:opacity-50";
-
-export const iconButton = "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/[0.08] hover:text-white";
-
-export const card = "rounded-[20px] border border-white/[0.08] bg-white/[0.05]";
-
-/** A link styled as underlined text with a lime underline. */
-export const textLink = "font-semibold text-white underline decoration-[#BEF70A] decoration-2 underline-offset-4 hover:text-[#BEF70A]";
+/** A link inside running text. */
+export const textLink = "font-medium text-[#1f5a2c] hover:text-[#0b1f10]";
 
 export function Chip({ children, on = false, className }: { children: ReactNode; on?: boolean; className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold", on ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.08] text-white/80", className)}>
-      {children}
-    </span>
-  );
+  return <span className={cn("jd-pill", !on && "grey", className)}>{children}</span>;
 }
 
 export function Notice({ text, tone = "neutral" }: { text: string; tone?: "neutral" | "good" }) {
   if (!text) return null;
-  return (
-    <p role="status" className={cn("mt-2 rounded-[14px] px-3.5 py-2.5 text-sm text-white", tone === "good" ? "bg-[#BEF70A]/[0.1]" : "bg-white/[0.06]")}>
-      {text}
-    </p>
-  );
+  return <p role="status" className={cn("jd-say mt-2", tone === "neutral" && "!bg-[#f4f6ef]")}>{text}</p>;
 }
 
 export function ErrorText({ error }: { error: string }) {
-  return error ? (
-    <p role="alert" className="mt-2 text-sm text-[#ffb4a8]">
-      {error}
-    </p>
-  ) : null;
+  return error ? <p role="alert" className="jd-err mt-2">{error}</p> : null;
 }
 
 /** The one selector everywhere: a bottom sheet on phones, a list under the field elsewhere. */
@@ -56,7 +37,7 @@ const INLINE = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g;
 
 function inline(text: string, allowExternal: boolean) {
   return text.split(INLINE).map((part, index) => {
-    if (part.startsWith("**") && part.endsWith("**")) return <strong key={index} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={index} className="font-medium text-[#0b1f10]">{part.slice(2, -2)}</strong>;
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
     if (link) {
       const [, label, href] = link;
@@ -83,7 +64,7 @@ export function RichText({ text, allowExternal = false, className }: { text: str
             <ul key={index} className="space-y-1">
               {lines.map((line, i) => (
                 <li key={i} className="flex gap-2">
-                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#BEF70A]" />
+                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#2e7d3c]" />
                   <span>{inline(line.replace(/^\s*[-•*]\s+/, ""), allowExternal)}</span>
                 </li>
               ))}

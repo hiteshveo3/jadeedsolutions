@@ -1,6 +1,7 @@
-// Publication dates are editorial slots. Both days in each row are visible immediately.
+// Publication dates are editorial slots. An article is public from 00:00 on its date, Pakistan time.
 // Keep slugs fixed when editing the copy so that earlier articles never move.
-const weeks = [
+// The newest week may hold one post until its Thursday article is written.
+const weeks: readonly (readonly [tuesday: string, first: string, second?: string])[] = [
   ["2026-08-11", "google-ads-roi-fundamentals", "why-nextjs-for-marketing-sites"],
   ["2026-08-18", "seo-checklist-2026", "modern-local-seo-roadmap-service-business"],
   ["2026-08-25", "local-seo-google-ads-service-business", "download-public-instagram-photos-without-login"],
@@ -22,19 +23,35 @@ const weeks = [
   ["2026-12-15", "beyond-capitalism-socialism-economy-of-abundance", "when-to-ask-for-a-review"],
   ["2026-12-22", "repeat-bookings-app-or-link", "repair-form-photo-uploads"],
   ["2026-12-29", "reschedule-appointments-online", "local-ads-available-appointments"],
-] as const;
+  ["2027-01-05", "startup-mistakes-to-avoid"],
+];
 
 const dates = new Map<string, string>();
 const usedWeeks = new Set<string>();
-for (const [tuesday, first, second] of weeks) {
+for (const [index, [tuesday, first, second]] of weeks.entries()) {
   const day = new Date(tuesday + "T00:00:00Z");
-  if (day.getUTCDay() !== 2 || usedWeeks.has(tuesday) || dates.has(first) || dates.has(second) || String(first) === second) {
+  if (day.getUTCDay() !== 2 || usedWeeks.has(tuesday) || dates.has(first) || (second ? dates.has(second) || first === second : index !== weeks.length - 1)) {
     throw new Error(`Invalid or duplicate blog week starting ${tuesday}`);
   }
   usedWeeks.add(tuesday);
   dates.set(first, tuesday);
+  if (!second) continue;
   day.setUTCDate(day.getUTCDate() + 2);
   dates.set(second, day.toISOString().slice(0, 10));
+}
+
+// These two went public with the 20 December 2026 release, ahead of their slots. They keep that date,
+// so a page people and search engines can already open never disappears again.
+for (const slug of ["reschedule-appointments-online", "local-ads-available-appointments"]) {
+  if (!dates.has(slug)) throw new Error(`Missing publication slot for ${slug}`);
+  dates.set(slug, "2026-12-20");
+}
+
+export const BLOG_TIME_ZONE = "Asia/Karachi";
+
+/** The one publication rule: listings, the article itself, related posts, archives, search and sitemaps. */
+export function isLive(date: string, now: Date = new Date()): boolean {
+  return date <= new Intl.DateTimeFormat("en-CA", { timeZone: BLOG_TIME_ZONE }).format(now);
 }
 
 export function blogDate(slug: string): string {

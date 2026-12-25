@@ -16,13 +16,15 @@ export function sectionId(number: number | string) {
 }
 
 const linkClass =
-  "font-semibold text-[#BEF70A] underline decoration-[#BEF70A]/30 underline-offset-4 transition-colors hover:decoration-[#BEF70A]";
+  // No resting underline: deep green and medium weight mark a link; the underline returns on hover and keyboard focus.
+  "font-medium text-[#2e7d3c] no-underline underline-offset-4 transition-colors hover:text-[#1f5a2c] hover:underline focus-visible:underline focus-visible:outline-none";
 
 function MarkdownLink({ href = "", title, children }: { href?: string; title?: string; children?: ReactNode }) {
-  const source = href.match(/^#ref-(\d+)$/);
-  if (source && title?.includes("||")) {
-    const [name, url] = title.split("||");
-    return <FootnoteRef number={source[1]} name={name} url={url} />;
+  // Footnotes: [[4]](#ref-4 "Source title||https://link") open a source card in place.
+  const footnote = href.match(/^#ref-(\d+)$/);
+  if (footnote) {
+    const [sourceTitle, url] = (title ?? "").split("||");
+    return <FootnoteRef n={footnote[1]} title={sourceTitle || undefined} url={url || undefined} />;
   }
   if (href.startsWith("/")) return <Link href={href} className={linkClass}>{children}</Link>;
   if (href.startsWith("#")) return <a href={href} className={linkClass}>{children}</a>;
@@ -36,20 +38,20 @@ const components: Components = {
   h3: ({ children }) => {
     const text = textOf(children);
     const match = text.match(/^(\d+\.\d+)\s+(.*)$/);
-    if (!match) return <h3 className="mt-12 text-[21px] font-bold leading-snug tracking-[-.02em] text-white">{children}</h3>;
+    if (!match) return <h3 className="mt-12 text-[21px] font-semibold leading-snug tracking-[-.02em] text-white">{children}</h3>;
     return (
-      <h3 id={sectionId(match[1])} className="mt-12 flex scroll-mt-28 gap-3 text-[21px] font-bold leading-snug tracking-[-.02em] text-white">
-        <span className="shrink-0 tabular-nums text-[#BEF70A]">{match[1]}</span>
+      <h3 id={sectionId(match[1])} className="mt-12 flex scroll-mt-28 gap-3 text-[21px] font-semibold leading-snug tracking-[-.02em] text-white">
+        <span className="shrink-0 tabular-nums text-[#0b1f10]">{match[1]}</span>
         <span>{match[2]}</span>
       </h3>
     );
   },
-  h4: ({ children }) => <h4 className="mt-8 text-xs font-extrabold uppercase tracking-[.14em] text-[#BEF70A]">{children}</h4>,
-  ul: ({ children }) => <ul className="mt-5 list-disc space-y-2.5 pl-6 text-[17px] leading-[1.7] text-white/[0.84] marker:text-[#BEF70A]">{children}</ul>,
-  ol: ({ children }) => <ol className="mt-5 list-decimal space-y-2.5 pl-6 text-[17px] leading-[1.7] text-white/[0.84] marker:font-bold marker:text-[#BEF70A]">{children}</ol>,
+  h4: ({ children }) => <h4 className="mt-8 text-xs font-medium text-[#0b1f10]">{children}</h4>,
+  ul: ({ children }) => <ul className="mt-5 list-disc space-y-2.5 pl-6 text-[17px] leading-[1.7] text-white/[0.84] marker:text-[#0b1f10]">{children}</ul>,
+  ol: ({ children }) => <ol className="mt-5 list-decimal space-y-2.5 pl-6 text-[17px] leading-[1.7] text-white/[0.84] marker:font-semibold marker:text-[#0b1f10]">{children}</ol>,
   li: ({ children }) => <li className="pl-1.5">{children}</li>,
   blockquote: ({ children }) => (
-    <blockquote className="mt-7 rounded-[20px] bg-[#BEF70A]/[0.07] px-5 py-5 sm:px-6 [&_p]:text-[16px] [&_p]:leading-7">{children}</blockquote>
+    <blockquote className="mt-7 rounded-[16px] bg-[#f4f6ef] px-5 py-5 sm:px-6 [&_p]:text-[16px] [&_p]:leading-7">{children}</blockquote>
   ),
   table: ({ children }) => (
     <div className="jt-wrap mt-7">

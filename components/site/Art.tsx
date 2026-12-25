@@ -15,18 +15,18 @@ function Pin({ x, y, fill, dot }: { x: number; y: number; fill: string; dot: str
 export function TerritoryRings({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 260 220" className={`block w-full max-w-[300px] ${className}`} aria-hidden="true">
-      <g fill="none" stroke="#BEF70A" strokeWidth={1.8} className="origin-center motion-safe:animate-[ring_3.4s_ease-in-out_infinite]" style={{ transformOrigin: "130px 110px" }}>
-        <circle cx={130} cy={110} r={36} fill="rgba(190,247,10,0.14)" />
+      <g fill="none" stroke="#2e7d3c" strokeWidth={1.8} className="origin-center motion-safe:animate-[ring_3.4s_ease-in-out_infinite]" style={{ transformOrigin: "130px 110px" }}>
+        <circle cx={130} cy={110} r={36} fill="rgba(46, 125, 60, 0.14)" />
         <circle cx={130} cy={110} r={64} />
         <circle cx={130} cy={110} r={94} strokeDasharray="3 7" />
       </g>
-      <Pin x={130} y={116} fill="#BEF70A" dot="#06301D" />
+      <Pin x={130} y={116} fill="#2e7d3c" dot="#ffffff" />
     </svg>
   );
 }
 
 /** Very faint contour lines for one corner of a band. */
-export function Topo({ className = "", stroke = "rgba(190,247,10,0.16)" }: { className?: string; stroke?: string }) {
+export function Topo({ className = "", stroke = "rgba(46, 125, 60, 0.16)" }: { className?: string; stroke?: string }) {
   const paths: string[] = [];
   for (let k = 1; k <= 9; k++) {
     const r = k * 21;
@@ -61,8 +61,8 @@ const OTHERS = [
 export function StreetMap({ me = false, rings = false, pins = true, h = 240, cx = 300, cy, className = "" }: { me?: boolean; rings?: boolean; pins?: boolean; h?: number; cx?: number; cy?: number; className?: string }) {
   const y = cy ?? Math.round(h * 0.47);
   const id = `map-${h}-${cx}`;
-  const line = "rgba(238,242,231,0.075)";
-  const main = "rgba(238,242,231,0.12)";
+  const line = "rgba(11, 31, 16, 0.075)";
+  const main = "rgba(11, 31, 16, 0.12)";
   return (
     <svg viewBox={`0 0 600 ${h}`} preserveAspectRatio="xMidYMid slice" className={`block h-auto w-full ${className}`} aria-hidden="true">
       <defs>
@@ -72,13 +72,13 @@ export function StreetMap({ me = false, rings = false, pins = true, h = 240, cx 
           <stop offset="1" stopColor="#061E18" />
         </radialGradient>
         <radialGradient id={`${id}-glow`}>
-          <stop offset="0" stopColor="#BEF70A" stopOpacity="0.32" />
-          <stop offset="1" stopColor="#BEF70A" stopOpacity="0" />
+          <stop offset="0" stopColor="#2e7d3c" stopOpacity="0.32" />
+          <stop offset="1" stopColor="#2e7d3c" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width={600} height={h} fill={`url(#${id}-bg)`} />
       {/* River: one soft band. */}
-      <path d={`M-20 ${h * 0.78}C140 ${h * 0.62} 250 ${h * 0.98} 410 ${h * 0.8}S560 ${h * 0.58} 620 ${h * 0.66}`} fill="none" stroke="rgba(190,247,10,0.05)" strokeWidth={22} strokeLinecap="round" />
+      <path d={`M-20 ${h * 0.78}C140 ${h * 0.62} 250 ${h * 0.98} 410 ${h * 0.8}S560 ${h * 0.58} 620 ${h * 0.66}`} fill="none" stroke="rgba(46, 125, 60, 0.05)" strokeWidth={22} strokeLinecap="round" />
       {/* Hairline streets. */}
       <g fill="none" stroke={line} strokeWidth={1}>
         {[0.16, 0.33, 0.52, 0.7, 0.9].map((k) => (
@@ -95,12 +95,12 @@ export function StreetMap({ me = false, rings = false, pins = true, h = 240, cx 
       {pins &&
         OTHERS.map(([x, k]) => (
           <g key={x}>
-            <circle cx={x} cy={h * k} r={9} fill="rgba(238,242,231,0.05)" />
-            <circle cx={x} cy={h * k} r={3.5} fill="rgba(238,242,231,0.42)" />
+            <circle cx={x} cy={h * k} r={9} fill="rgba(11, 31, 16, 0.05)" />
+            <circle cx={x} cy={h * k} r={3.5} fill="rgba(11, 31, 16, 0.42)" />
           </g>
         ))}
       {rings && (
-        <g fill="none" stroke="#BEF70A" className="motion-safe:animate-[ring_3.4s_ease-in-out_infinite]" style={{ transformOrigin: `${cx}px ${y}px` }}>
+        <g fill="none" stroke="#2e7d3c" className="motion-safe:animate-[ring_3.4s_ease-in-out_infinite]" style={{ transformOrigin: `${cx}px ${y}px` }}>
           <circle cx={cx} cy={y} r={44} strokeOpacity={0.45} strokeWidth={1.2} />
           <circle cx={cx} cy={y} r={78} strokeOpacity={0.22} strokeWidth={1} strokeDasharray="2 6" />
         </g>
@@ -108,8 +108,8 @@ export function StreetMap({ me = false, rings = false, pins = true, h = 240, cx 
       {me && (
         <g>
           <circle cx={cx} cy={y} r={34} fill={`url(#${id}-glow)`} />
-          <circle cx={cx} cy={y} r={11} fill="#BEF70A" fillOpacity={0.18} />
-          <circle cx={cx} cy={y} r={6} fill="#BEF70A" stroke="#06301D" strokeWidth={2} />
+          <circle cx={cx} cy={y} r={11} fill="#2e7d3c" fillOpacity={0.18} />
+          <circle cx={cx} cy={y} r={6} fill="#2e7d3c" stroke="#ffffff" strokeWidth={2} />
         </g>
       )}
     </svg>

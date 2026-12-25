@@ -94,7 +94,7 @@ export function CustomerAppMock() {
       <div className="m-card">
         <Route />
       </div>
-      <div className="m-card m-row" style={{ boxShadow: "inset 0 0 0 0.1em #BEF70A" }}>
+      <div className="m-card m-row" style={{ boxShadow: "inset 0 0 0 0.1em #2e7d3c" }}>
         <span className="grow">
           <b>Executive saloon</b>
           <span className="mut" style={{ display: "block", fontSize: "0.75em" }}>
@@ -227,11 +227,11 @@ export function HeroComposition() {
         </Scale>
       </div>
       <ol className="relative grid w-full gap-4 pl-5 sm:w-auto" aria-label="What happens when a customer books">
-        <span className="absolute bottom-3 left-[11px] top-3 w-px bg-[#BEF70A]/30" aria-hidden="true" />
+        <span className="absolute bottom-3 left-[11px] top-3 w-px bg-[#e6ecdc]" aria-hidden="true" />
         {steps.map((t, i) => (
           <li key={t} className="relative flex items-start gap-3">
             <span
-              className={`relative z-10 -ml-5 grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full text-[#0B1F12] ${i === 0 ? "bg-[#BEF70A]/50" : "bg-[#BEF70A]"}`}
+              className={`relative z-10 -ml-5 grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full text-[#0b1f10] ${i === 0 ? "bg-[#e6ecdc]" : "bg-[#e6ecdc]"}`}
               aria-hidden="true"
             >
               <HugeiconsIcon icon={CheckIcon} size={11} />

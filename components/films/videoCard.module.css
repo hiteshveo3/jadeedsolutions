@@ -1,0 +1,7 @@
+.pic { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #103a20; aspect-ratio: 16 / 9; cursor: pointer; }
+.pic[data-tall] { aspect-ratio: 4 / 5; }
+.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+.bar { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px 4px 4px; border-radius: 999px; background: #082412; color: #f4f7ee; font-size: 14px; font-weight: 500; }
+.bar i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #a6e22e; color: #0b1f10; transition: background-color .2s ease; }
+.pic:hover .bar i { background: #c3f266; }
+.pic:focus-visible { outline: 2px solid #2e7d3c; outline-offset: 3px; }

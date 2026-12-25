@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SummarizeButton } from "@/components/system/ChatActions";
 import { Icon } from "@/components/system/Icon";
-import { EmptyState, Panel } from "@/components/system/Page";
-import { Chip, card } from "@/components/system/ui";
+import { BackLink, EmptyState, PageHeader } from "@/components/system/Page";
+import { Chip, textLink } from "@/components/system/ui";
 import { getChat } from "@/lib/system/data";
 import { appBase, isStaff, requireUser } from "@/lib/system/session";
 import { CHAT_OUTCOME_LABEL } from "@/lib/system/types";
@@ -12,9 +12,7 @@ import { ago, cn, pkTime } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Chat" };
 
-/* One Jadeed AI chat (from Jadeed Marketing): the transcript on the left (what was shown with
-   each reply as small notes), and on the right the AI summary, tags, outcome, the visitor
-   and the pages they were on. */
+/* One Jadeed AI chat: the conversation, its summary, what came of it and who the visitor was. */
 export default async function ChatPage({ params }: { params: Promise<{ id: string }> }) {
   const [user, base, { id }] = await Promise.all([requireUser(), appBase(), params]);
   if (!isStaff(user.role)) return <EmptyState icon="lock" title="Team only" body="Chats are for the Jadeed team." />;
@@ -25,101 +23,85 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
 
   return (
     <>
-      <Link href={`${base}/chats`} className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-white/60 hover:text-white">
-        <Icon name="arrowLeft" size={16} />
-        All chats
-      </Link>
-      <h1 className="mt-3 text-[28px] leading-tight tracking-[-0.03em] text-white">Chat with {who}</h1>
-      <p className="mt-1 text-sm text-white/55">
-        Started {pkTime(chat.createdAt)} PKT · last message {ago(chat.updatedAt)} · {chat.userMessageCount} {chat.userMessageCount === 1 ? "question" : "questions"}
-      </p>
-
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <Panel title="Conversation">
+      <BackLink href={`${base}/chats`}>Chats</BackLink>
+      <PageHeader title={who === "Visitor" ? "A visitor’s chat" : who} description={`Started ${pkTime(chat.createdAt)} PKT · ${chat.userMessageCount} ${chat.userMessageCount === 1 ? "question" : "questions"} · last ${ago(chat.updatedAt)}`} />
+      <div className="flex flex-col gap-3.5 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-5">
+        <section className="jd-card jd-pad" aria-label="Conversation">
           {messages.length ? (
-            <ol className="space-y-3">
+            <ol className="flex flex-col gap-3">
               {messages.map((message, index) => (
-                <li key={index} className={cn("flex flex-col", message.role === "user" ? "items-end" : "items-start")}>
-                  <div
-                    className={cn(
-                      "max-w-[85%] whitespace-pre-wrap break-words rounded-[18px] px-4 py-2.5 text-sm leading-relaxed",
-                      message.role === "user" ? "rounded-br-[6px] bg-[#BEF70A] text-[#0B1F12]" : "rounded-bl-[6px] bg-white/[0.08] text-white/90",
-                      message.status && "opacity-70"
-                    )}
-                  >
+                <li key={index} className="jd-talk !gap-1">
+                  <div className={cn("jd-bub whitespace-pre-wrap", message.role === "user" && "me")}>
                     {message.text.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)") || (message.status === "stopped" ? "(stopped)" : "(no reply)")}
                   </div>
-                  {message.cards?.length ? (
-                    <ul className="mt-1 max-w-[85%] space-y-0.5">
-                      {message.cards.map((note) => (
-                        <li key={note} className="flex items-start gap-1.5 text-xs text-white/50">
-                          <Icon name="sparkles" size={12} className="mt-0.5 text-[#BEF70A]" />
-                          {note}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  <span className="mt-1 px-1 text-[11px] text-white/40">
+                  {message.cards?.map((note) => (
+                    <p key={note} className="flex items-start gap-1.5 text-[13px] text-[#5a6156]"><Icon name="sparkles" size={14} className="mt-0.5 text-[#2e7d3c]" />{note}</p>
+                  ))}
+                  <p className={cn("px-1 text-[13px] text-[#5a6156]", message.role === "user" && "self-end text-right")}>
                     {message.role === "user" ? who : "Jadeed AI"} · {pkTime(message.at, false)}
                     {message.page && message.role === "user" ? ` · on ${message.page}` : ""}
-                  </span>
+                    {message.vote ? ` · marked ${message.vote === "up" ? "helpful" : "not helpful"}` : ""}
+                  </p>
                 </li>
               ))}
             </ol>
           ) : (
-            <p className="text-sm text-white/55">No messages were saved for this chat.</p>
+            <p className="jd-note">No messages were saved for this chat.</p>
           )}
-        </Panel>
+        </section>
 
-        <div className="space-y-4">
-          <div className="rounded-[20px] bg-[#BEF70A]/[0.07] p-4 sm:p-5">
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#BEF70A]">
-              <Icon name="sparkles" size={14} />
-              Jadeed AI summary
-            </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-white">{chat.aiSummary ?? "Not summarised yet: this happens when the visitor closes the chat or leaves the page."}</p>
+        <div className="jd-stack order-first lg:order-none">
+          <section className="jd-card jd-pad" aria-label="Summary">
+            <h2 className="flex items-center gap-2 text-[16px]"><Icon name="sparkles" size={20} className="text-[#2e7d3c]" />Summary</h2>
+            <p className="mt-2 text-[15px] leading-relaxed">{chat.aiSummary ?? "Not summarised yet. It happens when the visitor closes the chat or leaves the page."}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {chat.outcome ? <Chip on>{CHAT_OUTCOME_LABEL[chat.outcome]}</Chip> : null}
-              {(chat.tags ?? []).map((tag) => (
-                <Chip key={tag}>{tag.replace(/_/g, " ")}</Chip>
-              ))}
+              {(chat.tags ?? []).map((tag) => <Chip key={tag}>{tag.replace(/_/g, " ")}</Chip>)}
               {chat.language && chat.language !== "en" ? <Chip>language: {chat.language}</Chip> : null}
             </div>
-            <div className="mt-4">
-              <SummarizeButton chatId={chat.id} />
-            </div>
-          </div>
+            <div className="mt-4"><SummarizeButton chatId={chat.id} /></div>
+          </section>
 
-          <Panel title="Visitor">
-            <dl className="space-y-3 text-sm">
+          {chat.leadId || chat.ticketId ? (
+            <section className="jd-card jd-list" aria-label="What came of it">
+              <ul className="jd-rows">
+                {chat.leadId ? (
+                  <li>
+                    <Link href={`${base}/leads/${chat.leadId}`} className="jd-row">
+                      <span className="jd-tile"><Icon name="leads" size={20} /></span>
+                      <span className="g"><span>Became a lead</span>{chat.leadScore ? <small>Score {chat.leadScore}</small> : null}</span>
+                      <Icon name="chevronRight" size={18} className="end" />
+                    </Link>
+                  </li>
+                ) : null}
+                {chat.ticketId ? (
+                  <li>
+                    <Link href={`${base}/teach`} className="jd-row">
+                      <span className="jd-tile"><Icon name="mail" size={20} /></span>
+                      <span className="g"><span>Asked for Sameer</span><small className="wrap">Reply, then mark it answered</small></span>
+                      <Icon name="chevronRight" size={18} className="end" />
+                    </Link>
+                  </li>
+                ) : null}
+              </ul>
+            </section>
+          ) : null}
+
+          <section className="jd-card jd-pad !py-3" aria-label="Visitor">
+            <dl>
               {[
                 ["Name", chat.contact?.name],
                 ["Email", chat.contact?.email],
                 ["Phone", chat.contact?.phone],
                 ["Pages", chat.pages?.join(", ") || chat.firstPage],
               ].map(([label, value]) => (
-                <div key={label}>
-                  <dt className="text-white/50">{label}</dt>
-                  <dd className="break-words text-white">
-                    {value ? (label === "Email" ? <a href={`mailto:${value}`} className="underline decoration-white/30 underline-offset-4">{value}</a> : label === "Phone" ? <a href={`tel:${value}`} className="underline decoration-white/30 underline-offset-4">{value}</a> : value) : "Not shared"}
-                  </dd>
+                <div key={label} className="jd-kv">
+                  <dt>{label}</dt>
+                  <dd>{!value ? "Not shared" : label === "Email" ? <a href={`mailto:${value}`} className={textLink}>{value}</a> : label === "Phone" ? <a href={`tel:${value}`} className={textLink}>{value}</a> : value}</dd>
                 </div>
               ))}
             </dl>
-          </Panel>
-
-          {chat.leadId ? (
-            <Link href={`${base}/leads/${chat.leadId}`} className={cn(card, "flex min-h-12 items-center justify-between gap-2 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]")}>
-              <span>Became a lead{chat.leadScore ? ` (score ${chat.leadScore})` : ""}</span>
-              <Icon name="arrowRight" size={16} className="text-[#BEF70A]" />
-            </Link>
-          ) : null}
-          {chat.ticketId ? (
-            <Link href={`${base}/teach`} className={cn(card, "flex items-start gap-2.5 p-4 text-sm text-white transition-colors hover:bg-white/[0.08]")}>
-              <Icon name="mail" size={18} className="text-[#BEF70A]" />
-              <span>They asked to talk to Sameer from this chat. Reply within 24 hours, then mark it answered in Teach Jadeed AI.</span>
-            </Link>
-          ) : null}
+          </section>
         </div>
       </div>
     </>

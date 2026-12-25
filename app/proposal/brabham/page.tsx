@@ -29,12 +29,12 @@ export default function BrabhamProposalPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Section */}
-        <div className="bg-white/[0.05] rounded-3xl shadow-soft overflow-hidden mb-8 border border-white/[0.08]">
-          <div className="bg-gradient-to-r from-[#0B561C] to-[#06301D] px-8 py-12 text-white border-b-4 border-[#BEF70A]">
-            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
+        <div className="bg-white/[0.05] rounded-[18px] shadow-soft overflow-hidden mb-8 border border-white/[0.08]">
+          <div className="bg-[#f4f6ef] px-8 py-12 text-white border-b-4 border-[#0b1f10]">
+            <h1 className="text-3xl md:text-5xl font-semibold tracking-tight mb-4">
               Brabham Quality Heating & Air
             </h1>
-            <p className="text-lg md:text-2xl text-brand-100 font-light mb-8">
+            <p className="text-lg md:text-2xl text-[#2e7d3c] font-light mb-8">
               Digital Acquisition & Growth Proposal
             </p>
             <div className="pt-8 border-t border-white/[0.08] text-sm font-medium flex flex-col md:flex-row justify-between gap-4">
@@ -43,39 +43,39 @@ export default function BrabhamProposalPage() {
               </div>
               <div className="text-left md:text-right">
                 <span className="text-white/52">Prepared by:</span> Sameer Ahmad<br />
-                <a href="https://www.jadeedsolutions.com" className="text-brand-300 underline hover:text-brand-200 transition-colors">www.jadeedsolutions.com</a>
+                <a href="https://www.jadeedsolutions.com" className="text-[#2e7d3c] underline hover:text-[#0b1f10] transition-colors">www.jadeedsolutions.com</a>
               </div>
             </div>
           </div>
           
           <div className="p-8 md:p-10 text-lg leading-relaxed text-white/80">
-            <h2 className="text-2xl font-bold mb-4 text-white">Dear Charles,</h2>
+            <h2 className="text-2xl font-semibold mb-4 text-white">Dear Charles,</h2>
             <p className="mb-4">
               Thank you again for sharing all of the details. I’ve now completed my initial review of Brabham Quality Heating and Air, and I’m genuinely interested in working with you on this.
             </p>
             <p className="mb-4">
               From what I can see, I believe there is a very strong opportunity to build Brabham into a significant source of consistent, high-intent inbound business, particularly because HVAC customers are usually searching when they already have a problem or are actively considering a replacement, installation, or improvement.
             </p>
-            <div className="rounded-[20px] bg-[#BEF70A]/[0.07] p-6 my-6 text-white font-medium">
+            <div className="surface rounded-[16px] p-6 my-6 text-white font-medium">
               My objective would not simply be to bring traffic to the website. The objective would be to bring people who are actually looking for HVAC services and turn that search demand into calls, appointments and booked jobs.
             </div>
           </div>
         </div>
 
         {/* Opportunity Section */}
-        <div className="bg-white/[0.05] rounded-3xl shadow-soft border-t-4 border-[#BEF70A] overflow-hidden mb-8 p-8 md:p-10">
-          <h2 className="text-2xl font-bold mb-6 text-white flex items-center gap-3">
-            <MapPin className="text-[#BEF70A]" />
+        <div className="bg-white/[0.05] rounded-[18px] shadow-soft border-t-4 border-[#0b1f10] overflow-hidden mb-8 p-8 md:p-10">
+          <h2 className="text-2xl font-semibold mb-6 text-white flex items-center gap-3">
+            <MapPin className="text-[#0b1f10]" />
             What I See as the Opportunity
           </h2>
           <p className="mb-4 leading-relaxed">The market territory you mentioned is quite large:</p>
           <ul className="space-y-3 mb-6 font-medium text-white/80">
             <li className="flex items-center gap-2">
-              <CheckCircle2 size={18} className="text-[#BEF70A]" /> 
+              <CheckCircle2 size={18} className="text-[#0b1f10]" /> 
               Beaufort, SC → Midway, GA (North to South)
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 size={18} className="text-[#BEF70A]" /> 
+              <CheckCircle2 size={18} className="text-[#0b1f10]" /> 
               Statesboro, GA → the Coast (East to West)
             </li>
           </ul>
@@ -100,9 +100,9 @@ export default function BrabhamProposalPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           {/* Website Foundation */}
-          <div className="bg-white/[0.05] rounded-3xl shadow-soft border border-white/[0.08] p-8">
-            <h2 className="text-xl font-bold mb-4 text-white flex items-center gap-2">
-              <Settings className="text-[#BEF70A]" />
+          <div className="bg-white/[0.05] rounded-[18px] shadow-soft border border-white/[0.08] p-8">
+            <h2 className="text-xl font-semibold mb-4 text-white flex items-center gap-2">
+              <Settings className="text-[#0b1f10]" />
               The Website Foundation & Next.js
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-white/72">
@@ -114,7 +114,7 @@ export default function BrabhamProposalPage() {
             <p className="mb-4 text-sm leading-relaxed text-white/72">
               I understand that you have already paid for the current website, and <strong>I am not asking you to pay again for this.</strong> I am only recommending this based on my previous experience.
             </p>
-            <div className="rounded-[20px] bg-[#BEF70A]/[0.07] p-4 mb-4">
+            <div className="surface rounded-[16px] p-4 mb-4">
               <p className="text-sm font-semibold text-white">
                 The websites I converted to Next.js have seen up to 5x growth in traffic. I also shared the Excel data with you reflecting this.
               </p>
@@ -125,8 +125,8 @@ export default function BrabhamProposalPage() {
           </div>
 
           {/* Google Opportunity */}
-          <div className="bg-white/[0.05] rounded-3xl shadow-soft border border-white/[0.08] p-8">
-            <h2 className="text-xl font-bold mb-4 text-white flex items-center gap-2">
+          <div className="bg-white/[0.05] rounded-[18px] shadow-soft border border-white/[0.08] p-8">
+            <h2 className="text-xl font-semibold mb-4 text-white flex items-center gap-2">
               <Star className="text-yellow-500" />
               One of the Biggest Opportunities
             </h2>
@@ -143,15 +143,15 @@ export default function BrabhamProposalPage() {
         </div>
 
         {/* Traffic -> Actual Business & Case Study */}
-        <div className="bg-white/[0.05] rounded-3xl shadow-soft border border-white/[0.08] overflow-hidden mb-8 p-8 md:p-10">
-          <h2 className="text-2xl font-bold mb-6 text-white">Website Traffic → Actual Business</h2>
+        <div className="bg-white/[0.05] rounded-[18px] shadow-soft border border-white/[0.08] overflow-hidden mb-8 p-8 md:p-10">
+          <h2 className="text-2xl font-semibold mb-6 text-white">Website Traffic → Actual Business</h2>
           <p className="mb-4 leading-relaxed font-semibold text-white">
             I also want to make one thing very clear: I don't consider traffic itself a success.
           </p>
           <p className="mb-4 leading-relaxed text-white/80">
             For example, if we eventually build the website to several thousand relevant organic visits per month, the important question isn't <em>"How much traffic did we generate?"</em> The important question is:
           </p>
-          <blockquote className="rounded-[20px] bg-[#BEF70A]/[0.07] p-6 text-white mb-6 font-semibold text-lg">
+          <blockquote className="surface rounded-[16px] p-6 text-white mb-6 font-semibold text-lg">
             “How many of those visitors became real customers?”
           </blockquote>
           <p className="mb-4 leading-relaxed text-white/80">
@@ -162,33 +162,33 @@ export default function BrabhamProposalPage() {
           </p>
 
           <div className="border-t border-white/[0.08] pt-8 mt-8">
-            <h3 className="font-bold text-2xl mb-4 text-white flex items-center gap-2">
-              <TrendingUp className="text-[#BEF70A]" />
+            <h3 className="font-semibold text-2xl mb-4 text-white flex items-center gap-2">
+              <TrendingUp className="text-[#0b1f10]" />
               Case Study: Alpha Movers UK
             </h3>
             <p className="mb-6 leading-relaxed text-sm text-white/72">
               I have direct experience with a UK local-service business, Alpha Movers, where we successfully turned organic website traffic into actual booked jobs.
             </p>
             
-            <div className="rounded-[20px] bg-[#BEF70A]/[0.07] p-6 mb-8 text-white">
-              <p className="font-bold text-lg mb-2 text-brand-200">The Result After 6 Months:</p>
-              <p className="text-2xl font-bold mb-2 text-white">15–20 confirmed bookings per month, generated exclusively through SEO.</p>
+            <div className="surface rounded-[16px] p-6 mb-8 text-white">
+              <p className="font-semibold text-lg mb-2 text-[#2e7d3c]">The Result After 6 Months:</p>
+              <p className="text-2xl font-semibold mb-2 text-white">15–20 confirmed bookings per month, generated exclusively through SEO.</p>
               <p className="text-sm text-white/70">
                 Depending on the type of traffic, around 10 website clicks are currently resulting in approximately 1–2 booked jobs in our strongest segments.
               </p>
             </div>
 
-            <p className="mb-4 text-sm font-bold text-white">6-Month SEO Growth Trajectory (Monthly Bookings)</p>
+            <p className="mb-4 text-sm font-semibold text-white">6-Month SEO Growth Trajectory (Monthly Bookings)</p>
             
             {/* Tailwind Bar Chart */}
             <div className="border border-white/[0.08] p-6 mb-8 bg-white/[0.05] rounded-xl">
               <div className="flex items-end h-40 gap-2 mb-2">
-                <div className="w-1/6 bg-white/25 h-[10%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-bold text-white/72">2</span></div>
-                <div className="w-1/6 bg-brand-200 h-[25%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-bold text-white/72">5</span></div>
-                <div className="w-1/6 bg-brand-300 h-[45%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-bold text-white/72">9</span></div>
-                <div className="w-1/6 bg-brand-400 h-[60%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-bold text-white/72">12</span></div>
-                <div className="w-1/6 bg-[#BEF70A] h-[85%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-bold text-white/72">17</span></div>
-                <div className="w-1/6 bg-[#BEF70A] h-[100%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-bold text-white/72">20</span></div>
+                <div className="w-1/6 bg-white/25 h-[10%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-semibold text-white/72">2</span></div>
+                <div className="w-1/6 bg-brand-200 h-[25%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-semibold text-white/72">5</span></div>
+                <div className="w-1/6 bg-brand-300 h-[45%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-semibold text-white/72">9</span></div>
+                <div className="w-1/6 bg-brand-400 h-[60%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-semibold text-white/72">12</span></div>
+                <div className="w-1/6 bg-[#e6ecdc] h-[85%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-semibold text-white/72">17</span></div>
+                <div className="w-1/6 bg-[#e6ecdc] h-[100%] relative rounded-t"><span className="absolute -top-6 w-full text-center text-xs font-semibold text-white/72">20</span></div>
               </div>
               <div className="flex justify-between text-xs font-medium text-white/62 border-t border-white/[0.08] pt-3">
                 <span className="w-1/6 text-center">Month 1</span>
@@ -200,7 +200,7 @@ export default function BrabhamProposalPage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto mb-6 rounded-xl border border-white/[0.08]">
+            <div className="overflow-x-auto mb-6 rounded-xl bg-[#ffffff]">
               <table className="w-full text-sm text-left">
                 <thead className="bg-transparent text-white/80">
                   <tr>
@@ -223,7 +223,7 @@ export default function BrabhamProposalPage() {
                   <tr>
                     <td className="p-4 font-medium">Months 5-6</td>
                     <td className="p-4">Authority scaling, review generation loop, capturing high-intent terms.</td>
-                    <td className="p-4 text-center font-bold text-[#BEF70A]">15 - 20</td>
+                    <td className="p-4 text-center font-semibold text-[#0b1f10]">15 - 20</td>
                   </tr>
                 </tbody>
               </table>
@@ -237,8 +237,8 @@ export default function BrabhamProposalPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
           {/* Opportunities Section */}
-          <div className="bg-white/[0.05] rounded-3xl shadow-soft border border-white/[0.08] p-8">
-            <h2 className="text-xl font-bold mb-4 text-white">About the 30 Opportunities & 20 Booked Jobs</h2>
+          <div className="bg-white/[0.05] rounded-[18px] shadow-soft border border-white/[0.08] p-8">
+            <h2 className="text-xl font-semibold mb-4 text-white">About the 30 Opportunities & 20 Booked Jobs</h2>
             <p className="mb-4 text-sm leading-relaxed text-white/72">
               There is one point I would really like to understand better. You mentioned approximately 30 opportunities per month, with around 20 becoming booked jobs, and an average job value of approximately $10,000.
             </p>
@@ -251,8 +251,8 @@ export default function BrabhamProposalPage() {
           </div>
 
           {/* Pricing Section */}
-          <div className="bg-white/[0.05] rounded-3xl shadow-soft border border-white/[0.08] p-8">
-            <h2 className="text-xl font-bold mb-4 text-white">Pricing and High-Intent Traffic</h2>
+          <div className="bg-white/[0.05] rounded-[18px] shadow-soft border border-white/[0.08] p-8">
+            <h2 className="text-xl font-semibold mb-4 text-white">Pricing and High-Intent Traffic</h2>
             <p className="mb-4 text-sm leading-relaxed text-white/72">
               I would also need your current starting prices/ranges for the major services. There is a reason for this.
             </p>
@@ -269,9 +269,9 @@ export default function BrabhamProposalPage() {
         </div>
 
         {/* Tracking */}
-        <div className="bg-white/[0.05] rounded-3xl shadow-soft overflow-hidden mb-8 p-8 md:p-10">
-          <h2 className="text-2xl font-bold mb-4 text-white flex items-center gap-3">
-            <BarChart3 className="text-[#BEF70A]" />
+        <div className="bg-white/[0.05] rounded-[18px] shadow-soft overflow-hidden mb-8 p-8 md:p-10">
+          <h2 className="text-2xl font-semibold mb-4 text-white flex items-center gap-3">
+            <BarChart3 className="text-[#0b1f10]" />
             Tracking Everything
           </h2>
           <p className="mb-4 leading-relaxed text-white/80">
@@ -282,7 +282,7 @@ export default function BrabhamProposalPage() {
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             {['Website visitors', 'Search traffic', 'Calls', 'Forms', 'Leads', 'Appointments', 'Booked jobs', 'Revenue generated'].map(item => (
-              <div key={item} className="bg-white/[0.07] text-white p-4 rounded-xl text-center text-sm font-semibold border border-[#BEF70A]/30">
+              <div key={item} className="bg-white/[0.07] text-white p-4 rounded-xl text-center text-sm font-semibold border border-[#c9d4c5]">
                 {item}
               </div>
             ))}
@@ -296,9 +296,9 @@ export default function BrabhamProposalPage() {
         </div>
 
         {/* Compensation / Partnership */}
-        <div className="bg-white/[0.05] rounded-3xl shadow-soft overflow-hidden mb-8 p-8 md:p-10 text-white border border-white/[0.08]">
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-3 text-white">
-            <Handshake className="text-[#BEF70A]" />
+        <div className="bg-white/[0.05] rounded-[18px] shadow-soft overflow-hidden mb-8 p-8 md:p-10 text-white border border-white/[0.08]">
+          <h2 className="text-2xl font-semibold mb-6 flex items-center gap-3 text-white">
+            <Handshake className="text-[#0b1f10]" />
             Performance-Based Partnership & Compensation
           </h2>
           <p className="mb-4 leading-relaxed text-white/70">
@@ -309,21 +309,21 @@ export default function BrabhamProposalPage() {
             <p className="text-white/70 mb-4">
               However, you mentioned having a minor concern regarding the compensation structure.
             </p>
-            <div className="rounded-2xl bg-white/[0.06] px-4 py-3">
-              <p className="font-bold text-[#BEF70A] text-xl mb-2">Sir, price is not an issue.</p>
+            <div className="rounded-2xl bg-[#f4f6ef] px-4 py-3">
+              <p className="font-semibold text-[#0b1f10] text-xl mb-2">Sir, price is not an issue.</p>
               <p className="text-white/70">
                 We can work in whatever way you suggest. Just let me know how you want to proceed. My priority is starting the work and delivering results for you.
               </p>
             </div>
           </div>
-          <p className="font-medium text-brand-200">
+          <p className="font-medium text-[#2e7d3c]">
             The most important thing for me is that we agree on a simple, transparent attribution system before we start, so both sides know exactly what counts.
           </p>
         </div>
 
         {/* Timeline Section */}
-        <div className="bg-white/[0.05] rounded-3xl shadow-soft border border-white/[0.08] overflow-hidden mb-8 p-8 md:p-10">
-          <h2 className="text-2xl font-bold mb-6 text-white">Proposed Timeline</h2>
+        <div className="bg-white/[0.05] rounded-[18px] shadow-soft border border-white/[0.08] overflow-hidden mb-8 p-8 md:p-10">
+          <h2 className="text-2xl font-semibold mb-6 text-white">Proposed Timeline</h2>
           <p className="mb-8 leading-relaxed text-white/80">
             I have already identified enough from my initial audit to believe that there is a good opportunity here. My target would be to get the new structure in place and start pushing the website toward meaningful rankings within the first 2–3 months.
           </p>
@@ -331,19 +331,19 @@ export default function BrabhamProposalPage() {
           <div className="space-y-4">
             <div className="flex gap-6 items-start">
               <div className="flex-shrink-0 mt-1">
-                <span className="bg-white/[0.07] text-white font-bold px-4 py-2 rounded-lg text-sm">Month 1</span>
+                <span className="bg-white/[0.07] text-white font-semibold px-4 py-2 rounded-lg text-sm">Month 1</span>
               </div>
               <p className="text-white/80 pt-1">Website foundation, Next.js integration, keyword research, service structure, location strategy, Google presence and tracking.</p>
             </div>
             <div className="flex gap-6 items-start">
               <div className="flex-shrink-0 mt-1">
-                <span className="bg-white/[0.07] text-white font-bold px-4 py-2 rounded-lg text-sm">Months 2–3</span>
+                <span className="bg-white/[0.07] text-white font-semibold px-4 py-2 rounded-lg text-sm">Months 2–3</span>
               </div>
               <p className="text-white/80 pt-1">Expansion of service/location pages, content, local visibility, reviews, citations, relevant authority building and continued optimization.</p>
             </div>
             <div className="flex gap-6 items-start">
               <div className="flex-shrink-0 mt-1">
-                <span className="bg-white/[0.07] text-white font-bold px-4 py-2 rounded-lg text-sm">Months 3–6</span>
+                <span className="bg-white/[0.07] text-white font-semibold px-4 py-2 rounded-lg text-sm">Months 3–6</span>
               </div>
               <p className="text-white/80 pt-1">Scale what is working, strengthen the strongest locations/services and progressively increase qualified organic traffic and booked opportunities.</p>
             </div>
@@ -354,8 +354,8 @@ export default function BrabhamProposalPage() {
         </div>
 
         {/* Needs & CTA */}
-        <div className="bg-white/[0.05] rounded-3xl shadow-soft border-t-4 border-[#BEF70A] overflow-hidden mb-8 p-8 md:p-10">
-          <h2 className="text-2xl font-bold mb-6 text-white">What I Need From You to Start</h2>
+        <div className="bg-white/[0.05] rounded-[18px] shadow-soft border-t-4 border-[#0b1f10] overflow-hidden mb-8 p-8 md:p-10">
+          <h2 className="text-2xl font-semibold mb-6 text-white">What I Need From You to Start</h2>
           <ul className="space-y-3 mb-8 text-white/80 font-medium">
             {[
               'Domain/DNS access for the website.',
@@ -368,7 +368,7 @@ export default function BrabhamProposalPage() {
               'Any additional information about Brabham that you think would help me understand the business better.'
             ].map((req, i) => (
               <li key={i} className="flex items-start gap-3">
-                <CheckCircle2 className="text-[#BEF70A] flex-shrink-0 mt-1" size={18} />
+                <CheckCircle2 className="text-[#0b1f10] flex-shrink-0 mt-1" size={18} />
                 <span>{req}</span>
               </li>
             ))}
@@ -378,7 +378,7 @@ export default function BrabhamProposalPage() {
           </p>
 
           <div className="bg-white/[0.05] border border-white/[0.08] p-8 rounded-2xl">
-            <h3 className="font-bold text-xl mb-4 text-white">Ready to Start</h3>
+            <h3 className="font-semibold text-xl mb-4 text-white">Ready to Start</h3>
             <p className="mb-4 text-white/80 leading-relaxed">
               I am ready to start now. Once I have the necessary access and information, I can begin implementing rather than spending weeks going back and forth.
             </p>
@@ -389,7 +389,7 @@ export default function BrabhamProposalPage() {
               I also want to be transparent that this would be my first US market project, which is one reason I'm particularly interested in making this a genuine long-term collaboration. I already have experience with local-service SEO and lead generation, and I can handle the work myself.
             </p>
             
-            <p className="font-bold text-white text-2xl mb-4">If Brabham grows, I grow with you.</p>
+            <p className="font-semibold text-white text-2xl mb-4">If Brabham grows, I grow with you.</p>
             <p className="text-white/80 leading-relaxed mb-8 border-b border-white/[0.08] pb-8">
               And if we can prove the model with Brabham, I believe there could be opportunities to work together on other projects in the future as well.
             </p>
@@ -399,15 +399,15 @@ export default function BrabhamProposalPage() {
               I'm generally available from 10:00 AM to 12:00 AM Pakistan time, which is approximately 1:00 AM to 3:00 PM Eastern Time (South Carolina) at the moment. If you give me a time that works for you, I'll make myself available.
             </p>
 
-            <h3 className="text-2xl font-bold text-white mb-8">I'm ready when you are.</h3>
+            <h3 className="text-2xl font-semibold text-white mb-8">I'm ready when you are.</h3>
 
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-between border-t border-white/[0.08] pt-8 mt-8">
               <div>
-                <p className="font-bold text-xl text-white">Sameer Ahmad</p>
+                <p className="font-semibold text-xl text-white">Sameer Ahmad</p>
                 <p className="text-white/72 mb-1">Digital Growth Partner</p>
-                <a href="https://www.jadeedsolutions.com" className="text-[#BEF70A] font-medium hover:underline">www.jadeedsolutions.com</a>
+                <a href="https://www.jadeedsolutions.com" className="text-[#0b1f10] font-medium hover:underline">www.jadeedsolutions.com</a>
               </div>
-              <a href="mailto:charles.sells@mail.com" className="bg-[#BEF70A] hover:bg-[#ABDE09] text-[#0B1F12] px-8 py-4 rounded-xl font-bold transition-colors w-full sm:w-auto text-center">
+              <a href="mailto:charles.sells@mail.com" className="bg-[#a6e22e] hover:bg-[#98d420] text-[#0b1f10] px-8 py-4 rounded-[10px] font-medium transition-colors w-full sm:w-auto text-center">
                 Reply to Proposal
               </a>
             </div>

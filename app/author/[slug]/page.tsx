@@ -13,6 +13,7 @@ import { authors, getAuthor, allAuthors } from "@/lib/authors";
 import { getPostsByAuthor, formatDate } from "@/lib/blog";
 import { CategoryTile } from "@/components/blog/CategoryTile";
 import { siteConfig } from "@/lib/site";
+import { Breadcrumbs } from "@/components/site/ui";
 
 export function generateStaticParams() {
   return allAuthors().map((a) => ({ slug: a.slug }));
@@ -22,14 +23,16 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const params = await props.params;
   const author = authors[params.slug];
   if (!author) return {};
+  const title = `${author.name}: articles`;
+  const description = `Articles by ${author.name}, founder of Jadeed Solutions, on SEO, websites, software and growth for service businesses.`;
   return {
-    title: `${author.name} — ${author.role}`,
-    description: author.bio,
+    title,
+    description,
     alternates: { canonical: `${siteConfig.url}/author/${author.slug}` },
     openGraph: {
       type: "profile",
-      title: author.name,
-      description: author.bio,
+      title,
+      description,
       images: [author.avatar],
     },
   };
@@ -63,32 +66,15 @@ export default async function AuthorPage(props: { params: Promise<{ slug: string
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {/* Breadcrumb for Google only; the visible trail was removed (19 Dec 2026). */}
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: author.name }]} />
 
       <div className="bg-transparent pb-20 pt-28 text-white">
         <div className="container py-10 md:py-14">
-          <nav aria-label="Breadcrumb" className="text-xs text-white/58">
-            <ol className="flex items-center gap-1.5">
-              <li>
-                <Link href="/" className="hover:text-[#BEF70A]">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/blog" className="hover:text-[#BEF70A]">
-                  Blog
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white" aria-current="page">
-                {author.name}
-              </li>
-            </ol>
-          </nav>
 
           {/* Profile header */}
-          <div className="mt-6 grid overflow-hidden rounded-[30px] bg-white/[0.05] text-white lg:grid-cols-[.7fr_1.3fr]">
-            <div className="relative min-h-[380px] bg-[#c6e962]">
+          <div className="grid overflow-hidden rounded-[18px] bg-white/[0.05] text-white lg:grid-cols-[.7fr_1.3fr]">
+            <div className="relative min-h-[380px] bg-[#e6ecdc]">
             <Image
               src={author.avatar}
               alt={`${author.name}, Founder and CEO of Jadeed Solutions`}
@@ -99,20 +85,20 @@ export default async function AuthorPage(props: { params: Promise<{ slug: string
             />
             </div>
             <div className="p-7 sm:p-10 lg:p-12">
-              <span className="inline-flex items-center rounded-full bg-[#BEF70A] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0B1F12]">
+              <span className="inline-flex items-center rounded-[10px] tint-tag px-3 py-1 text-xs font-medium">
                 Founder profile
               </span>
-              <h1 className="mt-4 font-sans text-4xl font-semibold tracking-[-.045em] md:text-6xl">
-                {author.name}
+              <h1 className="mt-4 font-sans text-4xl font-medium tracking-[-.045em] md:text-6xl">
+                Articles by {author.name}
               </h1>
-              <p className="mt-2 font-semibold text-[#BEF70A]">{author.role}</p>
+              <p className="mt-2 font-medium text-[#0b1f10]">{author.role}</p>
               <p className="mt-5 max-w-2xl leading-7 text-white/70">{author.longBio}</p>
 
               {author.highlights && author.highlights.length > 0 && (
                 <ul className="mt-6 grid gap-3 text-left text-sm text-white/75 sm:grid-cols-2">
                   {author.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#BEF70A]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-[10px] bg-[#2e7d3c]" />
                       {h}
                     </li>
                   ))}
@@ -122,7 +108,7 @@ export default async function AuthorPage(props: { params: Promise<{ slug: string
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href="/sameer-ahmad-basra"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#BEF70A] px-4 py-2 text-sm font-bold text-[#0B1F12] transition-colors hover:bg-[#ABDE09]"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#a6e22e] px-4 py-2 text-sm font-medium text-[#0b1f10] transition-colors hover:bg-[#98d420]"
                 >
                   Read Full Founder Story →
                 </Link>
@@ -132,7 +118,7 @@ export default async function AuthorPage(props: { params: Promise<{ slug: string
                     href={s.href}
                     target={s.label === "LinkedIn" ? "_blank" : undefined}
                     rel={s.label === "LinkedIn" ? "noreferrer" : undefined}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/10 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/[0.08] hover:text-[#BEF70A]"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/[0.08] bg-white/10 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/[0.08] hover:text-[#0b1f10]"
                   >
                     {s.label === "Email" && (
                       <HugeiconsIcon icon={MailIcon} size={15} />
@@ -147,7 +133,7 @@ export default async function AuthorPage(props: { params: Promise<{ slug: string
           {/* Posts */}
           <section className="mt-12">
             <div className="mb-6 flex items-end justify-between">
-              <h2 className="font-sans text-3xl font-semibold tracking-[-.035em] text-white">
+              <h2 className="font-sans text-3xl font-medium tracking-[-.035em] text-white">
                 Articles by {author.name.split(" ")[0]}
               </h2>
               <span className="text-sm text-white/62">
@@ -156,7 +142,7 @@ export default async function AuthorPage(props: { params: Promise<{ slug: string
             </div>
 
             {posts.length === 0 ? (
-              <p className="rounded-2xl border border-white/[0.08] bg-white/[0.05] p-8 text-center text-white/62">
+              <p className="rounded-[10px] border border-white/[0.08] bg-white/[0.05] p-8 text-center text-white/62">
                 No articles yet — check back soon.
               </p>
             ) : (
@@ -165,16 +151,16 @@ export default async function AuthorPage(props: { params: Promise<{ slug: string
                   <Link
                     key={p.slug}
                     href={`/blog/${p.slug}`}
-                    className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.05] transition-shadow hover:shadow-soft"
+                    className="group overflow-hidden rounded-2xl card-lift surface"
                   >
                     <div className="relative aspect-[16/9] overflow-hidden">
-                      <CategoryTile category={p.category} readingTime={p.readingTime} fill />
+                      <CategoryTile cover={p.cover} category={p.category} readingTime={p.readingTime} fill />
                     </div>
                     <div className="p-5">
-                      <span className="inline-flex rounded-full bg-[#BEF70A] px-2.5 py-0.5 text-xs font-semibold text-[#0B1F12]">
+                      <span className="inline-flex rounded-full tint-tag px-2.5 py-0.5 text-xs font-semibold">
                         {p.category}
                       </span>
-                      <h3 className="mt-3 font-display text-base font-semibold leading-snug text-white group-hover:text-[#BEF70A]">
+                      <h3 className="mt-3 font-display text-base font-semibold leading-snug text-white group-hover:text-[#0b1f10]">
                         {p.title}
                       </h3>
                       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/62">
@@ -187,7 +173,7 @@ export default async function AuthorPage(props: { params: Promise<{ slug: string
                           {p.readingTime}
                         </span>
                       </div>
-                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#BEF70A]">
+                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#0b1f10]">
                         Read article
                         <HugeiconsIcon
                           icon={ArrowRightIcon}

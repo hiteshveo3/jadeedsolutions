@@ -1,0 +1,57 @@
+/* Results occupy normal layout space. No overlay or nested scroll region. */
+.list {
+  margin: 9px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+}
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 13px;
+  color: var(--ink);
+  line-height: 1.27;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  scroll-margin-block: 12px 100px;
+}
+.list strong {
+  font-size: 16px;
+  font-weight: 500;
+  margin-right: auto;
+}
+.list span,
+.match {
+  color: var(--muted);
+  font-size: 15px;
+}
+.list span { text-align: right }
+.list svg { color: var(--dark) }
+.list li[aria-selected=true] { background: #f4faeb }
+.list li[data-active=true] {
+  background: var(--soft);
+  outline: 2px solid var(--dark);
+  outline-offset: -2px;
+}
+.match:not(:empty) { margin-top: 9px }
+@media (hover:hover) {
+  .list li:hover { background: #e6efda }
+}
+@media (max-height:800px) {
+  .list li { min-height: 44px; padding-block: 8px }
+}
+@media (max-width:380px) {
+  .list li { gap: 8px; padding-inline: 9px }
+  .list span { font-size: 14px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .list li { transition: background-color .14s ease }
+}
+@media (forced-colors:active) {
+  .list li[data-active=true] { outline-color: Highlight }
+}

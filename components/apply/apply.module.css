@@ -1,0 +1,101 @@
+/* Embedded service picker. The dedicated application handles the remaining steps. */
+.entry {
+  --ink: #0b1f10;
+  --forest: #143c1f;
+  --support: #4a544a;
+  --dark: var(--forest);
+  --soft: #f4f6ef;
+  --rule: #d4dccf;
+  --muted: var(--support);
+  --ease: cubic-bezier(.2,.85,.25,1);
+  --lime: #a6e22e;
+  container: application-entry / inline-size;
+  min-width: 0;
+  border-radius: 20px;
+  padding: clamp(16px, 2.2vw, 30px);
+  background: var(--card, #f4f6ef);
+  color: var(--ink);
+  font-family: "Satoshi", var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.entry h3 { margin: 0; font-size: clamp(25px, 5cqi, 32px); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; color: var(--ink); }
+.entry p { margin: 7px 0 0; font-size: 16px; color: var(--support); }
+.entry a { scroll-margin-block: 100px; touch-action: manipulation; }
+.entry a:focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+.options { margin: 22px 0 8px; }
+@media (min-width: 851px) {
+  .options { display: grid; gap: 12px; }
+}
+.entry a.choice {
+  display: grid;
+  grid-template-columns: clamp(44px, 14cqi, 80px) minmax(0, 1fr) 23px;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border-radius: 17px;
+  border: 1px solid #bdc9b8;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+}
+.choice img { width: 100%; height: auto; object-fit: contain; }
+.choice strong { display: block; font-size: 20px; font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+.choice strong + span { display: block; margin-top: 5px; color: var(--support); font-size: 15px; line-height: 1.4; }
+.choice svg { color: var(--forest); }
+.entry a.choice:is(:hover, :focus-visible) { border-color: var(--forest); background: #f4faeb; box-shadow: inset 0 0 0 1px var(--forest); }
+.entry a.choice:active { background: #edf8d8; }
+.links, .contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0 20px; font-size: 15px; }
+.contact { margin-top: 5px; border-top: 1px solid #d5ddcf; padding-top: 8px; gap: 0 8px; color: var(--support); }
+.entry :is(.contact, .links) a { display: inline-flex; align-items: center; min-height: 44px; color: var(--forest); font-weight: 500; text-decoration: underline; text-decoration-color: #8aa184; text-underline-offset: 4px; }
+.entry :is(.contact, .links) a:hover { text-decoration-color: currentColor; }
+.sr { position: absolute; width: 1px; height: 1px; white-space: nowrap; clip-path: inset(50%); overflow: hidden; }
+@container application-entry (max-width: 400px) {
+  .entry a.choice { gap: 9px; padding: 13px 10px; grid-template-columns: 46px minmax(0, 1fr) 18px; }
+  .choice strong { font-size: 18px; }
+  .choice strong + span { font-size: 14px; }
+  .choice svg { width: 18px; }
+  .links { gap: 0 13px; font-size: 14px; }
+}
+@container application-entry (max-width: 285px) {
+  .options { margin-top: 16px; }
+  .entry a.choice { grid-template-columns: 1fr 24px; }
+  .choice img { width: 50px; }
+  .choice > span { grid-row: 2; grid-column: 1/-1; }
+  .choice svg { grid-row: 1; grid-column: 2; }
+  .contact { padding-top: 15px; }
+}
+@media (max-width: 850px) {
+  .entry p { margin-bottom: 14px; }
+  .entry a.choice:focus-visible { outline-offset: 2px; }
+  .entry a.choice {
+    position: relative;
+    grid-template-columns: minmax(0,1fr);
+    justify-items: start;
+    align-content: start;
+    padding: 19px 15px 20px;
+    border-radius: 20px;
+    gap: 14px;
+    text-align: left;
+  }
+  .choice img { width: min(61cqi,190px); justify-self: center; }
+  .choice > span { grid-row: 2; grid-column: 1; }
+  .choice svg { position: absolute; top: 17px; right: 15px; grid-area: auto; }
+  .choice strong { font-size: clamp(18px,6.2cqi,22px); }
+  .choice strong + span { font-size: 15px; }
+  .entry [data-all=true] a.choice{
+    display:grid;grid-template-columns:48px minmax(0,1fr) 19px;align-items:center;
+    gap:10px;padding:12px 10px;border-radius:14px
+  }
+  .entry [data-all=true] .choice img{width:100%}
+  .entry [data-all=true] .choice>span{grid-area:auto}
+  .entry [data-all=true] .choice svg{position:static;width:18px}
+  .entry [data-all=true] .choice strong{font-size:16px}
+  .entry [data-all=true] .choice strong+span{font-size:14px;line-height:1.35}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry a.choice { transition: background .18s, border-color .18s, box-shadow .18s; }
+  .choice svg { transition: transform .2s ease; }
+  .choice:is(:hover, :focus-visible) svg { transform: translateX(3px); }
+}

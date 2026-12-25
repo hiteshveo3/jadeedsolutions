@@ -7,8 +7,6 @@ import {
   ArrowRight,
   ArrowRight2,
   AttachCircle,
-  Briefcase,
-  Calendar,
   Call,
   Chart2,
   Clock,
@@ -29,12 +27,15 @@ import {
   Logout,
   MagicStar,
   Message,
-  Messages2,
   Monitor,
   MoneyRecive,
   More,
   Notification,
-  People,
+  Category,
+  ExportSquare,
+  Flash,
+  Key,
+  Wallet2,
   Profile,
   Radar2,
   Receipt21,
@@ -42,7 +43,6 @@ import {
   SearchNormal1,
   Send2,
   Setting2,
-  ShieldTick,
   Shop,
   Sms,
   Star1,
@@ -51,22 +51,26 @@ import {
   Trash,
   Danger,
   Whatsapp,
-} from "iconsax-react";
+} from "@/components/glyphs";
 import { CheckIcon, CloseIcon } from "@/components/icons";
 
 /* Icons for the dashboard and client portal: Iconsax (owner's choice), one colour
-   (currentColor). Bulk for the main icons, Linear for small UI glyphs (Round 3–4). */
+   (currentColor), Linear only. */
 
 type Variant = "Linear" | "Outline" | "Broken" | "Bold" | "Bulk" | "TwoTone";
 type Glyph = ComponentType<{ size?: number | string; color?: string; variant?: Variant; className?: string; style?: CSSProperties }>;
 
 const GLYPHS = {
   home: Home2,
-  people: People,
+  people: Profile, // no group (team) icon, owner's rule
+  leads: Flash,
+  category: Category,
+  external: ExportSquare,
+  key: Key,
+  wallet: Wallet2,
   layers: Layer,
-  chat: Messages2,
-  calendar: Calendar,
-  briefcase: Briefcase,
+  chat: Message, // owner, 9 Dec: the two-bubble Messages2 icon is not used anywhere on the site
+  calendar: Clock, // no calendar icon, owner's rule
   tasks: TaskSquare,
   receipt: Receipt21,
   sparkles: MagicStar,
@@ -105,7 +109,6 @@ const GLYPHS = {
   monitor: Monitor,
   google: Google,
   whatsapp: Whatsapp,
-  shield: ShieldTick,
   plus: Add,
   edit: Edit2,
   clock: Clock,
@@ -118,13 +121,12 @@ const GLYPHS = {
 
 export type IconName = keyof typeof GLYPHS;
 
-const LINEAR = new Set<IconName>(["menu", "chevronRight", "chevronDown", "arrowRight", "arrowLeft", "search", "x", "check", "plus", "more", "copy", "refresh", "send"]);
 
 export function Icon({ name, size = 20, className, variant }: { name: IconName; size?: number; className?: string; variant?: Variant }) {
   const Glyph: Glyph = GLYPHS[name];
   return (
     <span aria-hidden="true" className={`inline-flex shrink-0 ${className ?? ""}`}>
-      <Glyph size={size} color="currentColor" variant={variant ?? (LINEAR.has(name) ? "Linear" : "Bulk")} />
+      <Glyph size={size} color="currentColor" variant={variant ?? "Linear"} />
     </span>
   );
 }

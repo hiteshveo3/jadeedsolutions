@@ -37,3 +37,12 @@ export const shortDate = (day: string) =>
 
 /** True once an instant has passed (server render time). */
 export const isPast = (iso: string) => new Date(iso).getTime() < Date.now();
+
+/** "SB" from "Sameer Basra"; the first letter of an email when there's no name. */
+export const initials = (name: string) =>
+  name
+    .split(/[\s@._-]+/)
+    .filter((part) => /^[\p{L}\p{N}]/u.test(part))
+    .slice(0, name.includes("@") ? 1 : 2)
+    .map((part) => part[0].toUpperCase())
+    .join("") || "J";

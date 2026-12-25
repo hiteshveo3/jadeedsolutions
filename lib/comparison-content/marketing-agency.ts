@@ -6,9 +6,9 @@ export const vsMarketingAgency: Comparison = {
   competitor: "traditional marketing agencies",
   competitorShort: "Traditional agency",
   h1: "Jadeed Solutions vs traditional marketing agencies",
-  seoTitle: "Jadeed vs Traditional Marketing Agencies — Retainers or Pay for Results",
+  seoTitle: "Jadeed vs a marketing agency retainer",
   seoDescription:
-    "Traditional agency retainers versus Jadeed’s fixed, performance and tiered models for local service businesses: pricing, focus, reporting, ownership — and when a larger agency is the better choice.",
+    "Agency retainers or a revenue-linked Growth Partnership for a local service business: pricing, focus, reporting, ownership, and when an agency fits better.",
   published: "2026-07-26",
   updated: "2026-09-29",
   intro:
@@ -28,8 +28,8 @@ export const vsMarketingAgency: Comparison = {
     "You want to own every account, with no markup on ad spend.",
   ],
   table: [
-    ["Typical pricing", "Monthly retainer for agreed activities", "Fixed plans, performance (around 10% of attributable revenue) or tiered per job"],
-    ["Paid in a quiet month", "The full retainer", "On performance deals, fees follow the bookings generated"],
+    ["Typical pricing", "Monthly retainer for agreed activities", "A share of eligible collected revenue (up to 10%, 5% for larger firms), or a fixed quote for one service"],
+    ["Paid in a quiet month", "The full retainer", "On the standard Growth Partnership, no paid jobs means no fee"],
     ["Ad spend", "Varies — sometimes a percentage of spend or a markup", "Paid by you directly to Google or Meta, 0% markup"],
     ["Who you talk to", "Usually an account manager", "The founder-led team doing the work"],
     ["Focus", "Often broad — many industries and services", "Local service businesses"],
@@ -68,10 +68,10 @@ None of this is inevitable — good agencies avoid all five — but it is worth 
     {
       title: "How Jadeed is set up differently",
       body: `
-We are deliberately small: a founder-led team working with around ten active clients, all local service businesses. That shapes how we work:
+We are deliberately small: a founder-led team working with a small, growing client list, all local service businesses. That shapes how we work:
 
-- **You choose the commercial model.** A fixed-fee plan with a defined scope, a performance deal where the fee is a share of revenue from bookings the work generates, or a tiered deal with a fixed fee per completed job.
-- **No markup on ad spend.** You pay Google or Meta directly from your own account; management is part of your plan.
+- **Two ways to pay.** The standard Growth Partnership (up to 10% of eligible collected revenue for small and new businesses, 5% for larger ones, no setup or monthly fee), or a fixed-price quote for a single service or software project. Any other arrangement is set out only in an individual written agreement.
+- **No markup on ad spend.** You pay Google or Meta directly from your own account; management is part of your partnership or your quote.
 - **You own everything.** Domain, hosting, Google Business Profile, analytics and ad accounts are in your business’s name, with us added as users.
 - **Reporting in jobs, not just traffic.** Calls, forms, WhatsApp enquiries and — where we can track them — booked jobs.
 - **Direct access.** You talk to the people doing the work, by WhatsApp, phone and email.
@@ -85,12 +85,12 @@ The [Alpha Movers case study](/case-studies/alpha-movers) shows the model in pra
 Paying from results sounds like the obvious choice, but it asks more of you than a retainer does. Because our fee depends on your figures, a performance deal needs:
 
 - Attribution rules agreed in writing before work starts.
-- A shared record of each customer — lead, contacted, booked, completed, paid — that you keep up to date.
+- A shared record of each customer — lead, contacted, booked, completed, paid. We keep it for you from our tracking; you answer a short weekly message and correct us if a line is wrong.
 - Response commitments, so enquiries are answered and followed up.
 - Enough capacity to serve the extra work.
-- A 6-month initial term, then month to month with 30 days' notice. The audit is free and there is no setup fee.
+- A 12-month initial term, then month to month with 30 days' notice. There is no upfront fee.
 
-In return, a quiet month costs less, and both sides are paid for the same thing: completed, paid work. Our [Profit-Share Handbook](/profit-share-handbook) sets out every requirement in detail. If you would rather keep your books private, a fixed-fee plan is a perfectly good choice — SEO plans start from £300 a month with a six-month minimum.
+In return, a quiet month costs less, and both sides are paid for the same thing: completed, paid work. Our [Profit-Share Handbook](/profit-share-handbook) sets out every requirement in detail. If you would rather keep your books private, a conventional fixed-fee agency is likely the better choice.
 `,
     },
     {
@@ -114,7 +114,7 @@ Whether you choose us or someone else, these questions separate good agencies fr
     },
     {
       question: "Do you work on retainers too?",
-      answer: "Yes — our flat-fee plans are a fixed monthly or milestone price for a defined scope. You choose the model that suits your business.",
+      answer: "We do not sell open-ended retainers. A single service or software project can be quoted at a fixed price for a defined scope, with no ongoing share; the ongoing work is done through the Growth Partnership, paid from eligible collected revenue.",
     },
     {
       question: "How can a remote team compete with a local agency?",

@@ -174,7 +174,7 @@ Every quote request, call and WhatsApp message is tracked, so we can see which s
     {
       title: "Paying for it",
       body: `
-Removals suits a performance model well: job values are fairly consistent and bookings are easy to track — which is why Alpha Movers chose to pay 10% after bookings. You can also choose a fixed SEO plan from £300 a month with a six-month minimum, or a tiered fee per completed move.
+Removals suits a performance model well: job values are fairly consistent and bookings are easy to track — which is why Alpha Movers chose to pay 10% after bookings. Today small and new businesses pay up to 10% of eligible revenue and larger ones 5%.
 
 Before choosing a percentage deal, read our [Profit-Share Handbook](/profit-share-handbook), or compare the models on the [pricing page](/pricing).
 `,
@@ -219,11 +219,11 @@ And behind the site: Google Business Profile optimisation, a review request afte
 `,
     },
     {
-      title: "High-ticket work and tiered pricing",
+      title: "High-ticket work and the lower rate",
       body: `
-A percentage fee can be a poor fit for high-ticket projects with big material and labour costs — 10% of a roof replacement is very different from 10% of a call-out. For those businesses we usually recommend a **lower percentage or a tiered model**: a fixed fee per completed job, set by job type or value, agreed before work starts.
+A percentage fee can be a poor fit for high-ticket projects with big material and labour costs — 10% of a roof replacement is very different from 10% of a call-out. For larger, established businesses with big orders, the standard partnership rate is **5%** rather than up to 10%, agreed in writing before work starts. Any other structure, such as a fixed fee per completed job, is used only when an individual written agreement sets it out.
 
-Fixed-fee plans are always available too — SEO from £300 a month with a six-month minimum, and websites from £199. The [pricing page](/pricing) compares the models, and the [Profit-Share Handbook](/profit-share-handbook) explains what a performance or tiered deal needs from you.
+The rate and scope are agreed per business in writing. The [pricing page](/pricing) sets out the terms, and the [Profit-Share Handbook](/profit-share-handbook) explains what a partnership needs from you.
 `,
     },
     {

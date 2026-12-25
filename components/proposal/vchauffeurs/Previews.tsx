@@ -72,8 +72,8 @@ export function Previews() {
                 document.getElementById(`pv-tab-${n}`)?.focus();
               }
             }}
-            className={`min-h-[44px] rounded-full px-5 text-sm font-bold transition-colors ${
-              idx === i ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.06] text-white/75 hover:bg-white/[0.1] hover:text-white sm:bg-transparent"
+            className={`min-h-[44px] rounded-full px-5 text-sm font-semibold transition-colors ${
+              idx === i ? "bg-[#e6ecdc] text-[#0b1f10]" : "bg-white/[0.06] text-white/75 hover:bg-white/[0.1] hover:text-white sm:bg-transparent"
             }`}
           >
             {tab.label}
@@ -82,7 +82,7 @@ export function Previews() {
       </div>
 
       <div id="pv-panel" role="tabpanel" aria-labelledby={`pv-tab-${i}`} className="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14">
-        <div key={t.id} className="vc-fade rounded-[22px] bg-white/[0.05] p-3 sm:p-8">
+        <div key={t.id} className="vc-fade rounded-[16px] bg-white/[0.05] p-3 sm:p-8">
           <Art id={t.id} />
         </div>
         <div key={`c${t.id}`} className="vc-fade">
@@ -90,7 +90,7 @@ export function Previews() {
           <ul className="mt-5 grid gap-3 border-t border-white/[0.08] pt-5">
             {t.points.map((p) => (
               <li key={p} className="flex items-baseline gap-3 text-[16px] leading-6 text-white/85">
-                <span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#BEF70A]" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#2e7d3c]" aria-hidden="true" />
                 {p}
               </li>
             ))}

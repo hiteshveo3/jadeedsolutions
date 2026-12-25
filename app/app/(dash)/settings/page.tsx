@@ -3,7 +3,7 @@ import { BillingForm } from "@/components/portal/Invoices";
 import { Icon } from "@/components/system/Icon";
 import { EmptyState, Label, PageHeader, Panel } from "@/components/system/Page";
 import { InviteForm, RevokeInviteButton, RoleMenu } from "@/components/system/SettingsControls";
-import { primaryButton } from "@/components/system/ui";
+import { primaryButton, secondaryButton } from "@/components/system/ui";
 import { monthlyBudgetUsd } from "@/lib/ai/gemini";
 import { calendarStatus, googleConfigured } from "@/lib/google/calendar";
 import { mailConfigured } from "@/lib/mail";
@@ -49,31 +49,31 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   const ready = googleConfigured();
 
   return (
-    <>
-      <PageHeader title="Settings" description="How calls, the team, email and Jadeed AI work." />
+    <div className="mx-auto max-w-[760px]">
+      <PageHeader title="Settings" />
       {notice ? (
-        <p role="status" className={cn("mb-4 rounded-[16px] px-4 py-3 text-sm text-white", notice.good ? "bg-[#BEF70A]/[0.1]" : "bg-white/[0.06]")}>
+        <p role="status" className={cn("jd-say mb-4", !notice.good && "bad")}>
           {notice.text}
         </p>
       ) : null}
 
-      <div className="space-y-4">
+      <div className="jd-stack">
         <Panel title="Google Calendar">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#BEF70A]/[0.1] text-[#BEF70A]">
+              <span className="jd-tile">
                 <Icon name="calendar" size={20} />
               </span>
-              <div className="text-sm leading-relaxed text-white/70">
+              <div className="jd-note">
                 {status.connected ? (
                   <>
-                    <p className="font-semibold text-white">Connected{status.email ? ` to ${status.email}` : ""}</p>
+                    <p className="text-[16px] text-[#0b1f10]">Connected{status.email ? ` to ${status.email}` : ""}</p>
                     <p>Booked calls go on this calendar with a Google Meet link, and busy times there are never offered to visitors.</p>
-                    {status.lastError ? <p className="mt-1 text-[#ffb4a8]">Last problem: {status.lastError}. Reconnect to fix it.</p> : null}
+                    {status.lastError ? <p className="mt-1 text-[#a32d2d]">Last problem: {status.lastError}. Reconnect to fix it.</p> : null}
                   </>
                 ) : (
                   <>
-                    <p className="font-semibold text-white">Not connected</p>
+                    <p className="text-[16px] text-[#0b1f10]">Not connected</p>
                     <p>Calls still get booked, but without a Meet link or a calendar event. Connect jadeedsolutionz@gmail.com once to turn both on.</p>
                   </>
                 )}
@@ -81,26 +81,25 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             </div>
             {ready ? (
               // A plain link: the route redirects to Google, which needs a full page load.
-              <a href="/api/google/connect" className={cn(primaryButton, "min-h-11 shrink-0")}>
-                <Icon name="calendar" size={18} />
+              <a href="/api/google/connect" className={cn(status.connected ? secondaryButton : primaryButton, "shrink-0")}>
                 {status.connected ? "Reconnect" : "Connect Google Calendar"}
               </a>
             ) : (
-              <p className="text-sm text-white/55">Waiting for the OAuth client keys on the server.</p>
+              <p className="text-sm text-[#5a6156]">Waiting for the OAuth client keys on the server.</p>
             )}
           </div>
         </Panel>
 
         <Panel title="Team">
-          <ul className="divide-y divide-white/[0.06]">
+          <ul className="divide-y divide-[#e3e7dc]">
             {staffUsers.map((member) => (
               <li key={member.uid} className="flex flex-col gap-2 py-3 first:pt-0 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-white">{member.name || member.email}</p>
-                  <p className="truncate text-xs text-white/50">{member.email}</p>
+                  <p className="text-sm font-medium text-[#0b1f10]">{member.name || member.email}</p>
+                  <p className="truncate text-[13px] text-[#5a6156]">{member.email}</p>
                 </div>
                 {member.uid === user.uid ? (
-                  <span className="text-sm text-white/60">{ROLE_LABEL[member.role]} (you)</span>
+                  <span className="text-sm text-[#5a6156]">{ROLE_LABEL[member.role]} (you)</span>
                 ) : (
                   <div className="w-40">
                     <RoleMenu uid={member.uid} role={member.role === "admin" ? "admin" : "team"} label={member.name || member.email} />
@@ -110,12 +109,12 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             ))}
           </ul>
           {openInvites.length ? (
-            <div className="mt-4 border-t border-white/[0.08] pt-4">
+            <div className="mt-4 border-t border-[#e3e7dc] pt-4">
               <Label>Invited, not signed in yet</Label>
-              <ul className="mt-2 divide-y divide-white/[0.06]">
+              <ul className="mt-2 divide-y divide-[#e3e7dc]">
                 {openInvites.map((invite) => (
                   <li key={invite.email} className="flex items-center justify-between gap-3 py-2">
-                    <span className="min-w-0 truncate text-sm text-white">
+                    <span className="min-w-0 truncate text-sm text-[#0b1f10]">
                       {invite.email} · {ROLE_LABEL[invite.role]}
                     </span>
                     <RevokeInviteButton email={invite.email} />
@@ -124,22 +123,22 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               </ul>
             </div>
           ) : null}
-          <div className="mt-4 border-t border-white/[0.08] pt-4">
+          <div className="mt-4 border-t border-[#e3e7dc] pt-4">
             <InviteForm />
           </div>
         </Panel>
 
-        <Panel title={`Jadeed AI spend · ${month}`}>
+        <Panel title={`Jadeed AI spend this month`}>
           <div className="flex items-baseline gap-2">
-            <p className="font-display text-3xl font-extrabold tabular-nums text-[#BEF70A]">${spent.toFixed(2)}</p>
-            <p className="text-sm text-white/60">
+            <p className="jd-big !text-[32px]">${spent.toFixed(2)}</p>
+            <p className="text-sm text-[#5a6156]">
               of ${budget.toFixed(2)} this month · {usage.calls} AI calls
             </p>
           </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.1]" role="img" aria-label={`${Math.round((spent / budget) * 100)}% of the budget used`}>
-            <div className="h-full rounded-full bg-[#BEF70A]" style={{ width: `${Math.min(100, (spent / budget) * 100)}%` }} />
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#eaf1df]" role="img" aria-label={`${Math.round((spent / budget) * 100)}% of the budget used`}>
+            <div className="h-full rounded-full bg-[#2e7d3c]" style={{ width: `${Math.min(100, (spent / budget) * 100)}%` }} />
           </div>
-          <ul className="mt-4 space-y-1.5 text-sm text-white/70">
+          <ul className="mt-4 space-y-1.5 text-sm text-[#4a544a]">
             {Object.entries(usage.byFeature).map(([feature, value]) => (
               <li key={feature} className="flex justify-between gap-3">
                 <span>{FEATURE[feature] ?? feature}</span>
@@ -149,11 +148,11 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-white/45">Emails go to you at 50%, 80% and 100%. At 100% the site chat answers from the site&apos;s own pages until next month. Change the limit with AI_MONTHLY_BUDGET_USD.</p>
+          <p className="mt-4 text-[13px] text-[#5a6156]">Emails go to you at 50%, 80% and 100%. At 100% the site chat answers from the site&apos;s own pages until next month.</p>
         </Panel>
 
         <Panel title="Email">
-          <p className="text-sm text-white/70">
+          <p className="text-sm text-[#4a544a]">
             {mailConfigured()
               ? "Email is set up: lead alerts, confirmations, call reminders and portal notices go out."
               : "Email isn't set up on this server yet, so emails are only logged. Add RESEND_API_KEY and LEAD_FROM_EMAIL (or the SMTP settings) to send them."}
@@ -164,6 +163,6 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <BillingForm billing={billing} />
         </Panel>
       </div>
-    </>
+    </div>
   );
 }

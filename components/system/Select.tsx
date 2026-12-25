@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /* One selector for the whole dashboard, portal and site forms (owner, 5 Oct 2026):
    - on phones it opens as a sheet that slides up from the bottom;
    - on bigger screens, as a list just under the field;
-   - one colour only: the chosen option is lime text with a lime tick, nothing else.
+   - the chosen option is green with a tick, nothing else.
    Built as a listbox, so keyboards and screen readers work (arrows, Home/End, Enter, Esc). */
 
 export type SelectOption<T extends string> = { value: T; label: string };
@@ -147,7 +147,7 @@ export function Select<T extends string>({
   };
 
   /** `activeClass`: the keyboard / pointer highlight — desktop only, and never on the chosen row,
-      so a row is only ever one colour (lime when chosen, a soft fill when pointed at). */
+      so a row is only ever one colour (green when chosen, a soft fill when pointed at). */
   const optionRows = (rowClass: string, activeClass = "") =>
     options.map((option, index) => {
       const selected = option.value === value;
@@ -160,7 +160,7 @@ export function Select<T extends string>({
           aria-selected={selected}
           onMouseEnter={() => setActive(index)}
           onClick={() => choose(index)}
-          className={cn("flex cursor-pointer items-center justify-between gap-3", rowClass, index === active && !selected && activeClass, selected ? "font-bold text-[#BEF70A]" : "text-white/85")}
+          className={cn("flex cursor-pointer items-center justify-between gap-3", rowClass, index === active && !selected && activeClass, selected ? "text-[#1f5a2c]" : "text-[#0b1f10]")}
         >
           <span className="min-w-0 truncate">{option.label}</span>
           {selected ? <Icon name="check" size={16} /> : null}
@@ -179,8 +179,8 @@ export function Select<T extends string>({
   };
 
   return (
-    <div className={cn("relative block text-sm font-semibold text-white", className)}>
-      <span id={labelId} className={hideLabel ? "sr-only" : "mb-1.5 block"}>
+    <div className={cn("relative block text-sm text-[#0b1f10]", className)}>
+      <span id={labelId} className={hideLabel ? "sr-only" : "mb-1.5 block text-[#4a544a]"}>
         {label}
       </span>
       <button
@@ -194,29 +194,29 @@ export function Select<T extends string>({
         onClick={() => (open ? close() : openList())}
         onKeyDown={onTriggerKey}
         className={cn(
-          "flex w-full items-center justify-between gap-2 border text-left font-medium text-white outline-none transition-colors focus-visible:border-[#BEF70A] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-          "bg-white/[0.09]",
-          invalid ? "border-red-400" : open ? "border-[#BEF70A]" : "border-white/[0.24]",
-          size === "sm" ? "min-h-8 rounded-[12px] px-3 text-xs" : size === "lg" ? "min-h-12 rounded-[14px] px-4 text-[15px]" : "min-h-10 rounded-[14px] px-3.5 text-sm"
+          "flex w-full items-center justify-between gap-2 border text-left font-normal text-[#0b1f10] outline-none transition-colors focus-visible:border-[#2e7d3c] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+          "bg-[#ffffff]",
+          invalid ? "border-[#a32d2d]" : open ? "border-[#2e7d3c]" : "border-[#858f80]",
+          size === "sm" ? "min-h-11 rounded-[12px] px-3 text-sm" : size === "lg" ? "min-h-12 rounded-[14px] px-4 text-[15px]" : "min-h-12 rounded-[12px] px-3.5 text-[15px]"
         )}
       >
-        <span id={`${id}-value`} className={cn("min-w-0 truncate", !current && "text-white/55")}>
+        <span id={`${id}-value`} className={cn("min-w-0 truncate", !current && "text-[#5a6156]")}>
           {current?.label ?? placeholder}
         </span>
-        <Icon name="chevronDown" size={size === "sm" ? 14 : 16} className={cn("shrink-0 text-white/60 transition-transform", open && "rotate-180")} />
+        <Icon name="chevronDown" size={size === "sm" ? 14 : 16} className={cn("shrink-0 text-[#5a6156] transition-transform", open && "rotate-180")} />
       </button>
 
       {open && phone
         ? createPortal(
             <div className="fixed inset-0 z-[90] sm:hidden" role="presentation">
-              <button type="button" aria-label="Close" tabIndex={-1} onClick={() => close()} className="absolute inset-0 bg-[#051B1E]/65 motion-safe:animate-[fade-in_.2s_ease-out]" />
-              <div className="absolute inset-x-0 bottom-0 flex max-h-[80dvh] flex-col rounded-t-[26px] bg-[#06301D] pb-[env(safe-area-inset-bottom)] shadow-[0_-20px_60px_rgba(0,0,0,0.4)] motion-safe:animate-[sheet-up_.26s_cubic-bezier(.2,.8,.2,1)]">
+              <button type="button" aria-label="Close" tabIndex={-1} onClick={() => close()} className="absolute inset-0 bg-[#0b1f10]/[0.34] motion-safe:animate-[fade-in_.2s_ease-out]" />
+              <div className="absolute inset-x-0 bottom-0 flex max-h-[80dvh] flex-col rounded-t-[26px] bg-[#ffffff] pb-[env(safe-area-inset-bottom)] motion-safe:animate-[sheet-up_.26s_cubic-bezier(.2,.8,.2,1)]">
                 <div className="flex shrink-0 flex-col items-center px-5 pb-2 pt-3">
-                  <span aria-hidden="true" className="h-1.5 w-10 rounded-full bg-white/20" />
-                  <p className="mt-3 w-full text-[15px] font-bold text-white">{label}</p>
+                  <span aria-hidden="true" className="h-1.5 w-10 rounded-full bg-[#cbdcb9]" />
+                  <p className="mt-3 w-full text-[18px] font-medium text-[#0b1f10]">{label}</p>
                 </div>
                 <ul {...listProps} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-3 outline-none custom-scrollbar">
-                  {optionRows("min-h-12 rounded-[14px] px-4 text-[15px] active:bg-white/[0.04]")}
+                  {optionRows("min-h-12 rounded-[14px] px-4 text-[15px] active:bg-[#eaf1df]")}
                 </ul>
               </div>
             </div>,
@@ -229,9 +229,9 @@ export function Select<T extends string>({
             <ul
               {...listProps}
               style={{ position: "fixed", left: place.left, width: place.width, ...(place.up ? { bottom: window.innerHeight - place.top + 6 } : { top: place.top + 6 }) }}
-              className="z-[90] max-h-72 overflow-y-auto rounded-[16px] bg-[#0A3B23] p-1.5 text-sm shadow-[0_18px_50px_rgba(0,0,0,0.45)] outline-none custom-scrollbar motion-safe:animate-[fade-in_.12s_ease-out]"
+              className="z-[90] max-h-72 overflow-y-auto rounded-[16px] border border-[#cbdcb9] bg-[#ffffff] p-1.5 text-[15px] outline-none custom-scrollbar motion-safe:animate-[fade-in_.12s_ease-out]"
             >
-              {optionRows("min-h-10 rounded-[10px] px-3", "bg-white/[0.06]")}
+              {optionRows("min-h-10 rounded-[10px] px-3", "bg-[#eaf1df]")}
             </ul>,
             document.body
           )

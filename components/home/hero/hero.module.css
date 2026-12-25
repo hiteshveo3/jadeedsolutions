@@ -1,0 +1,61 @@
+/* Homepage hero (8 Dec 2026, owner-selected reference). Compact, two columns, one photo, one card.
+   Container matches the global header bar. Tokens come from .page in v3.module.css. */
+.hero { padding: 28px 0 44px; }
+.container { width: min(1240px, 100% - 2 * clamp(20px, 4vw, 40px)); margin-inline: auto; }
+.grid { display: grid; gap: 40px; }
+.copy { min-width: 0; }
+
+.kicker { font: 400 16px "Satoshi", sans-serif; letter-spacing: -0.005em; color: var(--green); }
+/* the longer sentence is ~11.1em wide, so on phones the size follows the screen width: two lines down to 320px */
+.hero .h1 { margin-top: 14px; font-size: clamp(25px, calc((100vw - 40px) / 11.4), 44px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+/* one sentence per line; under ~370px a sentence wraps evenly */
+.hero .h1 span { display: block; text-wrap: balance; }
+.lead { margin-top: 18px; max-width: 27em; font-size: 18px; line-height: 1.5; color: var(--sec); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-top: 28px; }
+.primary { min-height: 52px; padding: 0 22px; }
+.primary:focus-visible, .more:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); font-size: 17px; font-weight: 500; text-decoration: none; }
+.more svg { transition: transform .2s ease; }
+.more:hover { text-decoration: underline; text-decoration-color: rgba(11, 31, 16, .3); text-underline-offset: 5px; }
+.more:hover svg { transform: translateX(2px); }
+@media (max-width: 479px) { .primary { width: 100%; } }
+
+/* compact commercial statement */
+.deal { margin-top: 32px; }
+.dealTitle { font-size: 18px; font-weight: 500; color: var(--green); }
+.dealText { margin-top: 6px; font-size: 16px; color: var(--sec); }
+
+/* photograph on a pale-green rounded rectangle; one notification across its lower-left */
+.visual { position: relative; max-width: 640px; margin: 0; }
+.panel { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 18px; background: var(--sage2); }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; } /* 5:4 photo in a 4:3 panel: keep the headroom, trim the desk */
+/* compact product notification (9 Dec polish): ~18% narrower and ~20% shorter than before, 1px line, no shadow */
+.note { position: absolute; left: 4%; bottom: 5%; display: flex; align-items: center; gap: 12px; width: min(78%, 264px); padding: 12px 52px 12px 14px; border: 1px solid #d3ddc7; border-radius: 12px; background: #fff; }
+.noteIco { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--sage2); color: var(--green); }
+.noteTxt { display: grid; gap: 1px; min-width: 0; font-size: 13.5px; line-height: 1.35; color: var(--sec); }
+.noteTxt b { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+/* says the card is illustrative, not live customer activity */
+.noteTag { position: absolute; top: 9px; right: 11px; font-size: 11px; line-height: 1.3; letter-spacing: .02em; color: #7b8476; }
+
+/* desktop: two columns, photo column about 40%, everything inside one laptop screen */
+@media (min-width: 1000px) {
+  /* more air under the header (owner, 9 Dec 2026: "header k qareeb") */
+  .hero { padding: clamp(56px, 10vh, 104px) 0 clamp(40px, 6vh, 64px); }
+  /* the photo column has a set width; the copy takes the rest, so the gap stays tight */
+  .grid { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: clamp(40px, 4.5vw, 64px); }
+  .hero .h1 { font-size: clamp(36px, 3.4vw, 52px); }
+  .lead { font-size: 19px; }
+  /* 4:3 panel (owner, 9 Dec 2026), about as tall as the copy column, never taller than the screen allows */
+  .visual { width: min(560px, 40vw, calc((100svh - 72px - 16vh) * 4 / 3)); }
+  /* lower-left, still overlapping the photo edge, clear of the face and the copy column */
+  .note { left: -8%; bottom: 9%; }
+}
+
+/* smallest phones: a little wider and smaller type so "Received and tracked" stays on one line */
+@media (max-width: 359px) {
+  .note { width: 92%; left: 4%; padding-right: 44px; gap: 10px; }
+  .noteTxt { font-size: 12.5px; }
+  .noteTxt b { font-size: 15px; }
+  .noteTag { font-size: 10px; }
+}

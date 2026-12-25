@@ -7,7 +7,8 @@ import { partnership, partnershipCopy } from "@/lib/partnership";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: `Terms for working with ${siteConfig.name} — SEO, websites, apps and growth services.`,
+  description: `Terms for working with ${siteConfig.name}: the Growth Partnership, websites, SEO, software and the rules for using this site.`,
+  alternates: { canonical: `${siteConfig.url}/terms` },
 };
 
 export default function TermsPage() {
@@ -20,7 +21,7 @@ export default function TermsPage() {
           <h1 className="font-display text-4xl font-semibold tracking-tight text-white">
             Terms of Service
           </h1>
-          <p className="text-sm text-white/62">Last updated: 4 October 2026</p>
+          <p className="text-sm text-white/62">Last updated: 14 November 2026</p>
         </Reveal>
 
         <div className="mt-10 space-y-8 text-white/80">
@@ -46,29 +47,10 @@ export default function TermsPage() {
               Pricing &amp; commitment
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-              <li>No setup fee on standard plans unless otherwise agreed.</li>
-              <li>
-                Fixed SEO plans have a <strong>6-month minimum</strong>.
-              </li>
-              <li>
-                The Growth Partnership (performance and tiered deals) is{" "}
-                <strong>£0 upfront</strong>: no setup fee, no monthly retainer and no
-                minimum spend.
-              </li>
-              <li>
-                Growth Partnership commission is <strong>{partnership.feePercent}% of the
-                full customer invoice</strong> after that invoice is paid, for a
-                standard local-service agreement. High-value or cost-heavy work
-                can use a lower percentage, a service-specific flat rate, or a
-                clearly defined profit-based fee agreed in writing.
-              </li>
-              <li>
-                <strong>{partnership.minimumTermMonths}-month initial term</strong>, then
-                month to month. Either side can end the partnership with{" "}
-                <strong>{partnership.noticeDays} days&apos; written notice</strong> after
-                the initial term; the signed agreement covers early termination
-                for breach.
-              </li>
+              <li>{partnershipCopy.upfront}</li>
+              <li>{partnershipCopy.percentageRule}</li>
+              <li>{partnershipCopy.commitment}</li>
+              <li>Clients who signed earlier agreements keep the terms in those agreements.</li>
               <li>{partnershipCopy.attributionWindow}</li>
               <li>{partnershipCopy.existingCustomers}</li>
               <li>{partnershipCopy.repeatCustomers}</li>
@@ -86,13 +68,62 @@ export default function TermsPage() {
 
           <div>
             <h2 className="font-display text-xl font-semibold text-white">
+              How a paid result is counted
+            </h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              <li>{partnershipCopy.qualified}</li>
+              <li>{partnershipCopy.notBillable}</li>
+              <li>{partnershipCopy.untracked}</li>
+              <li>{partnershipCopy.proof}</li>
+              <li>{partnershipCopy.tracking}</li>
+              <li>{partnershipCopy.callLog}</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-display text-xl font-semibold text-white">
+              Statements, invoices and payment
+            </h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              <li>{partnershipCopy.statement}</li>
+              <li>{partnershipCopy.invoicing}</li>
+              <li>{partnershipCopy.officialInvoices}</li>
+              <li>{partnershipCopy.refunds}</li>
+              <li>{partnershipCopy.disputes}</li>
+              <li>
+                If an invoice is not paid within 7 days of the due date we send
+                a reminder. After 14 days we may pause new work until it is
+                paid. Your website, domain and accounts stay in your name and
+                nothing is deleted.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-display text-xl font-semibold text-white">
+              Large orders, custom agreements and ending the partnership
+            </h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              <li>{partnershipCopy.bigTicket}</li>
+              <li>{partnershipCopy.customVariant}</li>
+              <li>{partnershipCopy.endingTail}</li>
+              <li>
+                A proposal is not a contract. Nothing is owed until a separate
+                agreement is signed, and we suggest a lawyer in your country
+                reads it first.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-display text-xl font-semibold text-white">
               Results
             </h2>
             <p className="mt-3 text-sm leading-relaxed">
               SEO and marketing outcomes depend on competition, your market and
               how quickly assets can be published. We work for measurable
               progress; we do not guarantee specific rankings or booking volumes
-              unless a written guarantee says otherwise.
+              unless a written guarantee says otherwise. {partnershipCopy.noPromise}
             </p>
           </div>
 
@@ -103,13 +134,17 @@ export default function TermsPage() {
             <p className="mt-3 text-sm leading-relaxed">
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="font-semibold text-[#BEF70A]"
+                className="font-semibold text-[#0b1f10]"
               >
                 {siteConfig.email}
               </a>{" "}
               ·{" "}
-              <Link href="/privacy" className="font-semibold text-[#BEF70A]">
+              <Link href="/privacy" className="font-semibold text-[#0b1f10]">
                 Privacy Policy
+              </Link>{" "}
+              ·{" "}
+              <Link href="/pricing" className="font-semibold text-[#0b1f10]">
+                Pricing and partnership questions
               </Link>
               <br />
               {siteConfig.addressLine}

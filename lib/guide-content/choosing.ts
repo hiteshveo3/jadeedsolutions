@@ -2,10 +2,10 @@ import type { Guide } from "@/lib/guides";
 
 export const choosingGuide: Guide = {
   slug: "website-seo-app-or-10-percent",
-  title: "Website, SEO, app — or 10% partnership? How to choose",
-  seoTitle: "Website vs SEO vs App vs Performance Partnership — What Local Services Need",
+  title: "Website, SEO, app — or Growth Partnership? How to choose",
+  seoTitle: "Website, SEO, app or a growth partnership?",
   seoDescription:
-    "A decision guide for local service businesses: when to start with a website, when to add SEO or Google Ads, when an app pays off, and how fixed-fee, performance and tiered pricing compare.",
+    "A decision guide for local service businesses: when to start with a website, when to add SEO or Google Ads, when an app pays off, and when a partnership fits.",
   eyebrow: "All services",
   published: "2026-07-26",
   updated: "2026-09-29",
@@ -42,7 +42,7 @@ A page for each core service, clear areas covered, price guidance, real photos a
 
 ### Cost and time
 
-Websites start from £199 for a starter business site, with larger and custom builds quoted individually. A focused site can usually go live within weeks. See [web development](/services/web-development).
+We build websites inside our Growth Partnership, so they are designed with SEO and tracking from the start. A focused site can usually go live within weeks. See [web development](/services/web-development).
 
 ### What it will not do on its own
 
@@ -65,7 +65,7 @@ Google Business Profile optimisation and review growth, service and area pages w
 
 ### Cost and time
 
-SEO plans start from £300 a month with a six-month minimum. Expect six to twelve months for organic and local search to compound — in the [Alpha Movers case study](/case-studies/alpha-movers), 60% of six months of search impressions arrived in the final 28 days. See [SEO services](/services/seo).
+SEO is part of the partnership, which runs for an initial 12 months. Expect six to twelve months for organic and local search to compound — in the [Alpha Movers case study](/case-studies/alpha-movers), 60% of six months of search impressions arrived in the final 28 days. See [SEO services](/services/seo).
 `,
     },
     {
@@ -118,19 +118,19 @@ The Alpha Movers partnership covers all four — website, mobile app, SEO, socia
 `,
     },
     {
-      title: "How to pay: fixed fee, performance or tiered",
+      title: "How to pay: a partnership or a fixed-price project",
       body: `
-Separately from what you buy, you can choose how you pay for it.
+Separately from what you buy, you choose how you pay for it.
 
-| Model | How the fee works | Best for | Term |
+| Option | How the fee works | Best for | Term |
 |---|---|---|---|
-| Flat fee | A fixed monthly or milestone price for a defined scope | Predictable budgets; businesses that prefer to keep their books private | SEO plans: six-month minimum |
-| Performance | A percentage — typically 10% of the paid invoice for standard-ticket jobs — of the paid jobs the work generates | Owners who want fees tied to results and can share the figures | 6 months, then month to month |
-| Tiered | A fixed fee per completed job, by job type or value | High-ticket or variable-ticket work, where a percentage would eat margin | 6 months, then month to month |
+| Growth Partnership (standard) | Up to 10% of eligible collected revenue for small and new businesses, 5% for larger, established ones. No setup fee and no monthly retainer | Owners who want fees tied to paid work and can share which jobs happened | 12-month initial term, reviewed every quarter, then month to month with 30 days' written notice |
+| Custom partnership | A rate agreed for your business, for example a set amount per completed job where a percentage would not fit high-ticket work | High-ticket or unusual work | As set out in your individual agreement |
+| Individual services or software | A fixed quote for a defined scope, such as a website, SEO, an ad campaign or a software build | Businesses that want one piece of work and prefer to keep their figures private | Paid as quoted; no ongoing share |
 
-A performance deal needs more from you: agreed attribution, a shared record of what happened with each customer, and response commitments. There is no setup fee and the audit is free. Our [Profit-Share Handbook](/profit-share-handbook) explains every requirement and why it exists. If you would rather keep your figures private, a flat fee is a perfectly sensible choice.
+A partnership needs more from you: agreed attribution, a shared record of what happened with each customer (we keep it from our tracking; you correct us), and quick replies to new enquiries. There is no upfront fee. Our [Profit-Share Handbook](/profit-share-handbook) explains every requirement and why it exists. If you would rather keep your figures private, a fixed-price project is a sensible choice. Clients on earlier agreements keep the terms they signed.
 
-Use the [pricing page](/pricing) to compare the models and estimate a fee.
+See the [pricing page](/pricing) for the full terms, or [work out your numbers](/#estimator).
 `,
     },
     {
@@ -151,20 +151,20 @@ Then choose the payment model that suits your cash flow, and talk to us — we w
   ],
   faqs: [
     {
-      question: "Can I switch from a fixed plan to a performance deal later?",
-      answer: "Often, yes. Many businesses start on a fixed plan, then move to a performance or tiered structure once tracking and booking records are in place. We agree any change in writing.",
+      question: "Can I start with a fixed-price project and apply for a partnership later?",
+      answer: "Yes, you can apply at any time. A fixed-price project is paid as quoted and stands on its own. A partnership is assessed separately and its terms are agreed in writing before it starts.",
     },
     {
       question: "Do I need SEO if I run Google Ads?",
       answer: "Ads stop when you stop paying. SEO builds visibility that keeps working. Most local businesses do best with ads for immediate demand and SEO for the long term.",
     },
     {
-      question: "Is a performance deal always cheaper?",
-      answer: "No. It is cheaper in weak months and more expensive in strong ones — that is the point. If you expect consistently strong results, a fixed fee usually costs less.",
+      question: "Is a partnership always cheaper?",
+      answer: "No. You pay less in weak months and more in strong ones — that is the point. If you only need one piece of work built, a fixed-price project usually costs less.",
     },
     {
       question: "What if I am not sure where my bottleneck is?",
-      answer: "Run the free [Growth Check](/tools/growth-check), or book a free growth plan call and we will review your visibility, website and enquiry handling with you.",
+      answer: "Run the free [Growth Check](/tools/growth-check), or [apply](/apply) and, if your business is selected, we will send a written assessment of your visibility, website and enquiry handling.",
     },
   ],
 };

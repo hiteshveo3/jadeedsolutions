@@ -4,9 +4,9 @@ import { siteConfig } from "@/lib/site";
 import { ButtonLink, FeatureGrid, LinkRows, PageHero, Section, SectionHeader } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "Free Tools — Growth Check & Pricing Calculator",
+  title: "Free tools: Growth Check and calculator",
   description:
-    "Free tools for local service businesses: the 2-minute Growth Check (website, Google, app, ads) and the 10% partnership pricing calculator.",
+    "Free tools for local service businesses: the 2-minute Growth Check (website, Google, app, ads) and the Growth Partnership pricing calculator.",
   alternates: { canonical: `${siteConfig.url}/tools` },
 };
 
@@ -15,12 +15,12 @@ export default function ToolsHubPage() {
     <>
       <PageHero
         eyebrow="Free tools"
-        title={<>Free tools to<span className="block text-[#BEF70A]">plan your growth.</span></>}
-        lead="Quick, no-signup tools for local service owners. Find where to focus first, then see what a 10% partnership would actually cost you."
+        title={<>Free tools to<span className="block text-[#0b1f10]">plan your growth.</span></>}
+        lead="Quick, no-signup tools for local service owners. Find where to focus first, then see what a Growth Partnership would actually cost you."
         actions={
           <>
             <ButtonLink href="/tools/growth-check">Start the Growth Check</ButtonLink>
-            <ButtonLink href="/pricing#partnership-calculator" variant="outlineLight">Open the calculator</ButtonLink>
+            <ButtonLink href="/#estimator" variant="outlineLight">Open the calculator</ButtonLink>
           </>
         }
       />
@@ -31,8 +31,8 @@ export default function ToolsHubPage() {
           <FeatureGrid
             columns={2}
             items={[
-              { icon: TargetIcon, eyebrow: "2 minutes", title: "Growth Check", text: "Five questions that point you to the right focus: website, Google visibility, an app, ads — or the 10% Growth Partnership.", href: "/tools/growth-check", linkLabel: "Start the check" },
-              { icon: TagIcon, eyebrow: "Calculator", title: "10% pricing calculator", text: "Enter your bookings and average job value to see what you keep and what our fee would be.", href: "/pricing#partnership-calculator", linkLabel: "Open the calculator" },
+              { icon: TargetIcon, eyebrow: "2 minutes", title: "Growth Check", text: "Five questions that point you to the right focus: website, Google visibility, an app, ads — or the Growth Partnership.", href: "/tools/growth-check", linkLabel: "Start the check" },
+              { icon: TagIcon, eyebrow: "Calculator", title: "Earnings calculator", text: "Choose your usual job, how many extra jobs a month and your costs, to see what you keep and what our share would be.", href: "/#estimator", linkLabel: "Open the calculator" },
             ]}
           />
         </div>

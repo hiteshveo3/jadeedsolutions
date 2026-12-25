@@ -27,7 +27,7 @@ export function InviteForm() {
       className="flex flex-col gap-3 sm:flex-row sm:items-end"
     >
       <div className="flex-1">
-        <label className="mb-1.5 block text-sm font-semibold text-white" htmlFor="invite-email">
+        <label className="mb-1.5 block text-sm text-[#4a544a]" htmlFor="invite-email">
           Email
         </label>
         <input id="invite-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" className={field} />
@@ -47,7 +47,7 @@ export function InviteForm() {
         {pending ? "Inviting…" : "Invite"}
       </button>
       {message ? (
-        <p role="status" className="text-sm text-white/80 sm:basis-full">
+        <p role="status" className="text-sm text-[#4a544a] sm:basis-full">
           {message}
         </p>
       ) : null}

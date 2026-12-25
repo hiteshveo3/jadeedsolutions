@@ -36,11 +36,11 @@ export function MythVsRealityCard() {
   return (
     <div className="my-8 space-y-4">
       <div className="flex items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rose-700 border border-rose-100">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700 border border-rose-100">
           <HugeiconsIcon icon={AlertIcon} size={14} />
           SEO Myth-Busting
         </span>
-        <h3 className="font-display text-xl font-bold tracking-tight text-white">
+        <h3 className="font-display text-xl font-semibold tracking-tight text-white">
           Common Local SEO Myths vs. Google’s Official Stance
         </h3>
       </div>
@@ -51,15 +51,15 @@ export function MythVsRealityCard() {
             key={item.topic}
             className="overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.05] shadow-2xs"
           >
-            <div className="bg-white/[0.06]/70 px-5 py-2.5 border-b border-white/[0.08]">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-white/80">
+            <div className="bg-[#f4f6ef] px-5 py-2.5 border-b border-white/[0.08]">
+              <span className="text-xs font-semibold text-white/80">
                 {item.topic}
               </span>
             </div>
             <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/12">
               {/* Myth Column */}
               <div className="p-5 bg-rose-50/30">
-                <div className="flex items-center gap-2 text-rose-700 font-bold text-xs uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-rose-700 font-semibold text-xs">
                   <span className="grid h-4 w-4 place-items-center rounded-full bg-rose-600 text-white text-[10px]">✕</span>
                   Common SEO Myth
                 </div>
@@ -70,8 +70,8 @@ export function MythVsRealityCard() {
 
               {/* Reality Column */}
               <div className="p-5 bg-white/[0.06]">
-                <div className="flex items-center gap-2 text-[#BEF70A] font-bold text-xs uppercase tracking-wider">
-                  <span className="grid h-4 w-4 place-items-center rounded-full bg-[#BEF70A] text-[#0B1F12] text-[10px]">✓</span>
+                <div className="flex items-center gap-2 text-[#0b1f10] font-semibold text-xs">
+                  <span className="grid h-4 w-4 place-items-center rounded-full bg-[#e6ecdc] text-[#0b1f10] text-[10px]">✓</span>
                   Official Reality
                 </div>
                 <p className="mt-2 text-xs font-medium text-white leading-relaxed">
@@ -82,7 +82,7 @@ export function MythVsRealityCard() {
                     href={item.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] font-semibold text-[#BEF70A] underline underline-offset-2 hover:text-[#BEF70A]"
+                    className="text-[11px] font-semibold text-[#0b1f10] underline underline-offset-2 hover:text-[#0b1f10]"
                   >
                     Source: {item.sourceDoc} →
                   </a>

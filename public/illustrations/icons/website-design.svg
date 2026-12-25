@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">Website Design</title><g stroke="#0b1f10" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#2e7d3c" d="M39 90c-28 0-24-32-2-32 0-22 25-31 38-15 18-23 44-9 41 15 24-4 35 32 9 32Z"/>
+<rect x="49" y="79" width="167" height="111" rx="5" fill="#0b1f10"/>
+<path fill="#f4f6ef" d="M55 85h155v98H55Z"/>
+<path fill="#f4f6ef" d="m49 190-18 12h201l-16-12Z"/>
+<path fill="#2e7d3c" d="M31 202h201c-1 6-5 9-12 9H43c-7 0-11-3-12-9Z"/>
+<path fill="none" d="M110 195h43"/>
+<g transform="translate(162 121)">
+<path fill="#2e7d3c" d="m-5-26 10 0 1 7 5 2 6-4 7 7-4 6 2 5 7 1v10l-7 1-2 5 4 6-7 7-6-4-5 2-1 7H-5l-1-7-5-2-6 4-7-7 4-6-2-5-7-1V-2l7-1 2-5-4-6 7-7 6 4 5-2Z"/>
+<circle r="13" fill="#f4f6ef"/>
+</g>
+<rect x="88" y="119" width="78" height="48" rx="5" fill="#f4f6ef"/>
+<path fill="#0b1f10" d="M93 119h68q5 0 5 5v5H88v-5q0-5 5-5Z"/>
+<path fill="none" d="m118 138-12 8 12 8m18-16 12 8-12 8m-9-19-3 22"/>
+</g></svg>

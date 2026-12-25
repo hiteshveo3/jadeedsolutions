@@ -1,17 +1,16 @@
 import { blogDate } from "@/lib/blog-calendar";
-import { localSeoAdsCover as cover } from "@/lib/blog-cover-art";
-import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 import React from "react";
+import { RelatedPosts } from "@/components/blog/RelatedPosts";
+import { localSeoAdsCover } from "@/lib/blog-cover-art";
 
-const published = blogDate("local-seo-google-ads-service-business");
 const SITE = siteConfig.url.replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Local SEO & Google Ads for Service Businesses: 2026 Guide",
+  title: "Local SEO and Google Ads: 2026 guide",
   description: "Learn how to scale your local service business using precision marketing. Discover the 2026 playbook for local SEO, Google Ads, and conversion optimization.",
-  authors: [{ name: "Team Jadeed", url: `${SITE}/` }],
+  authors: [{ name: "Sameer Ahmad Basra", url: `${SITE}/author/sameer-ahmad-basra` }],
   publisher: "Jadeed Solutions",
   alternates: {
     canonical: `${SITE}/blog/local-seo-google-ads-service-business`,
@@ -25,19 +24,19 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: SITE + cover.src,
-        width: cover.width,
-        height: cover.height,
-        alt: cover.alt,
+        url: `${SITE}${localSeoAdsCover.src}`,
+        width: localSeoAdsCover.width,
+        height: localSeoAdsCover.height,
+        alt: localSeoAdsCover.alt,
       },
     ],
-    publishedTime: published + "T08:00:00.000Z",
+    publishedTime: blogDate("local-seo-google-ads-service-business") + "T08:00:00.000Z",
   },
   twitter: {
     card: "summary_large_image",
     title: "Scale Your Local Service Business via Precision Marketing",
     description: "The complete 2026 guide to local SEO, Google Ads, and revenue-focused growth for local service businesses.",
-    images: [SITE + cover.src],
+    images: [`${SITE}${localSeoAdsCover.src}`],
   },
   robots: {
     index: true,
@@ -120,16 +119,16 @@ const jsonLd = {
       "@id": `${SITE}/blog/local-seo-google-ads-service-business#article`,
       "headline": "How to Scale Your Local Service Business With Precision Marketing",
       "description": "The complete 2026 guide to local SEO, Google Ads, conversion optimization, call tracking, reviews, and revenue-focused growth for local service businesses.",
-      "image": SITE + cover.src,
+      "image": `${SITE}${localSeoAdsCover.src}`,
       "author": {
-        "@type": "Organization",
-        "name": "Team Jadeed",
-        "@id": `${SITE}/#organization`
+        "@type": "Person",
+        "name": "Sameer Ahmad Basra",
+        "url": `${SITE}/author/sameer-ahmad-basra`
       },
       "publisher": {
         "@id": `${SITE}/#organization`
       },
-      "datePublished": published + "T08:00:00+00:00",
+      "datePublished": blogDate("local-seo-google-ads-service-business") + "T08:00:00+00:00",
       "mainEntityOfPage": {
         "@id": `${SITE}/blog/local-seo-google-ads-service-business#webpage`
       },

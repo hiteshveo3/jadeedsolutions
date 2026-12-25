@@ -3,9 +3,9 @@ import type { Guide } from "@/lib/guides";
 export const cleanersGuide: Guide = {
   slug: "how-cleaning-companies-get-more-bookings",
   title: "How cleaning companies get more bookings online",
-  seoTitle: "How Cleaning Companies Get More Bookings — Website, Google, Ads & Retention",
+  seoTitle: "How cleaning companies get more bookings",
   seoDescription:
-    "A practical playbook for domestic and commercial cleaning businesses: choosing profitable services, pages that book, pricing online, Google Business Profile, reviews, ads, repeat bookings and a 90-day plan.",
+    "A practical playbook for cleaning businesses: profitable services, pages that book, online pricing, Google Business Profile, reviews, ads and a 90-day plan.",
   eyebrow: "Cleaners",
   relatedIndustry: "seo-for-cleaners",
   published: "2026-07-26",
@@ -164,11 +164,10 @@ These are exactly the areas our [Profit-Share Handbook](/profit-share-handbook) 
       body: `
 Cleaning businesses often have tight margins and uneven cash flow, so the commercial model matters.
 
-- **Fixed-fee plans** — SEO from £300 a month with a six-month minimum, websites from £199 — suit businesses that want a predictable monthly cost.
-- **Performance deals** tie fees to the paid jobs the work generates — typically 10% of the paid invoice, £0 upfront, on a 6-month initial term, then month to month. They need reliable booking records and tracking.
-- **Tiered deals** charge a fixed amount per completed job, which can suit high-value or commercial cleans.
+- We work through one Growth Partnership: up to 10% of eligible collected revenue for small and new businesses, 5% for larger ones, with no upfront or fixed monthly fee for selected partners and a 12-month initial term. The [pricing page](/pricing) sets out the terms.
+- **Fixed-price quotes** cover a single service, such as a website or local SEO, with no ongoing share.
 
-Read the [Profit-Share Handbook](/profit-share-handbook) before choosing a percentage deal, or see [pricing](/pricing) and the [cleaning industry page](/industries/seo-for-cleaners).
+Read the [Profit-Share Handbook](/profit-share-handbook) before applying for a partnership, or see [pricing](/pricing) and the [cleaning industry page](/industries/seo-for-cleaners).
 `,
     },
   ],

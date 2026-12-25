@@ -1,0 +1,304 @@
+{
+ "phosphor": {
+  "title": "Phosphor Icons website",
+  "url": "https://phosphoricons.com/",
+  "w": 1400,
+  "h": 774
+ },
+ "remixicon": {
+  "title": "Remix Icon website",
+  "url": "https://remixicon.com/",
+  "w": 1400,
+  "h": 875
+ },
+ "google-business-profile": {
+  "title": "Google Business Profile sign-up page",
+  "url": "https://business.google.com/uk/business-profile/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-ads-match-types": {
+  "title": "Google Ads Help: keyword match types",
+  "url": "https://support.google.com/google-ads/answer/7478529",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-local-ranking": {
+  "title": "Google's own tips for local ranking",
+  "url": "https://support.google.com/business/answer/7091",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-service-area": {
+  "title": "Google Help: service areas",
+  "url": "https://support.google.com/business/answer/9157481",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "pagespeed-insights": {
+  "title": "Google PageSpeed Insights",
+  "url": "https://pagespeed.web.dev/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-ads-negative": {
+  "title": "Google Ads Help: negative keywords",
+  "url": "https://support.google.com/google-ads/answer/2453972",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-enhanced-conversions": {
+  "title": "Google Ads Help: enhanced conversions for leads",
+  "url": "https://support.google.com/google-ads/answer/15713840",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-search-console": {
+  "title": "Google Search Console",
+  "url": "https://search.google.com/search-console/about",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-ads-conversions": {
+  "title": "Google Ads Help: conversion measurement",
+  "url": "https://support.google.com/google-ads/answer/1722022",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-rich-results": {
+  "title": "Google Rich Results Test",
+  "url": "https://search.google.com/test/rich-results",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-helpful-content": {
+  "title": "Google's questions for judging content",
+  "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-core-web-vitals": {
+  "title": "Google's Core Web Vitals targets",
+  "url": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-antigravity": {
+  "title": "Google Antigravity",
+  "url": "https://antigravity.google/",
+  "w": 1400,
+  "h": 875,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-doorways": {
+  "title": "Google's spam policy on doorway pages",
+  "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-ai-features": {
+  "title": "Google's guide to AI features in Search",
+  "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-webp": {
+  "title": "Google's WebP documentation",
+  "url": "https://developers.google.com/speed/webp",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "google-image-seo": {
+  "title": "Google's guidance on alt text",
+  "url": "https://developers.google.com/search/docs/appearance/google-images",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "instaloader": {
+  "title": "Instaloader documentation",
+  "url": "https://instaloader.github.io/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "instaloader-cli": {
+  "title": "Instaloader command line options",
+  "url": "https://instaloader.github.io/cli-options.html",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "python-windows": {
+  "title": "Python downloads for Windows",
+  "url": "https://www.python.org/downloads/windows/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "nextjs-images": {
+  "title": "Next.js image documentation",
+  "url": "https://nextjs.org/docs/app/getting-started/images",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "web-dev-icons": {
+  "title": "web.dev guide to icons",
+  "url": "https://web.dev/learn/design/icons",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "hugeicons": {
+  "title": "Hugeicons website",
+  "url": "https://hugeicons.com/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "lucide": {
+  "title": "Lucide icon browser",
+  "url": "https://lucide.dev/icons/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "iconsax": {
+  "title": "Iconsax website",
+  "url": "https://iconsax.io/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "tabler": {
+  "title": "Tabler Icons website",
+  "url": "https://tabler.io/icons",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "material-symbols": {
+  "title": "Google's Material Symbols",
+  "url": "https://fonts.google.com/icons",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "heroicons": {
+  "title": "Heroicons website",
+  "url": "https://heroicons.com/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ },
+ "bootstrap-icons": {
+  "title": "Bootstrap Icons website",
+  "url": "https://icons.getbootstrap.com/",
+  "w": 1400,
+  "h": 876,
+  "m": [
+   780,
+   920
+  ]
+ }
+}

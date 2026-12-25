@@ -1,0 +1,9 @@
+.root { --green: #2e7d3c; --sec: #4a544a; --sage: #f4f6ef; color: #0b1f10; }
+.root:not([class*="sage"]) { background: #fff; }
+.root[class*="sage"] { background: #f4f6ef; }
+.root h2 { font-family: "Satoshi", sans-serif; font-weight: 400; letter-spacing: -0.01em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); grid-auto-rows: 1fr; gap: 20px; }
+.grid[data-count="2"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.grid[data-count="4"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.grid > article { min-height: 520px; }
+.grid h3 { color: inherit; }

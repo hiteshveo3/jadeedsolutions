@@ -12,17 +12,15 @@ import {
   GridIcon,
   type IconSvgElement,
 } from "@/components/icons";
-import type { ArchiveYear as FullArchiveYear, ArchiveMonth } from "@/lib/blog";
-import type { PostSummary } from "@/components/blog/BlogGrid";
-import { BlogCover } from "@/components/blog/BlogCover";
+import {
+  formatDate,
+  type ArchiveYear,
+  type Post,
+} from "@/lib/blog";
+import { CategoryTile } from "@/components/blog/CategoryTile";
 import { getAuthor } from "@/lib/authors";
 
 type ViewMode = "timeline" | "calendar" | "list";
-
-type Post = PostSummary & { authorSlug: string };
-type ArchiveYear = Omit<FullArchiveYear, "months"> & {
-  months: (Omit<ArchiveMonth, "posts"> & { posts: Post[] })[];
-};
 
 type Stats = {
   totalPosts: number;
@@ -93,7 +91,6 @@ export function BlogArchiveExplorer({
         return {
           ...year,
           months,
-          monthCounts: year.monthCounts.map((_, i) => months.find((m) => Number(m.month) === i + 1)?.count ?? 0),
           count: months.reduce((s, m) => s + m.count, 0),
         };
       })
@@ -114,13 +111,6 @@ export function BlogArchiveExplorer({
       setActiveYear(filteredArchive[0].year);
     }
   }, [filteredArchive, activeYear]);
-
-  // Reveal matching articles even when their month was previously collapsed.
-  useEffect(() => {
-    if (query.trim() || category !== "All") {
-      setOpenMonths(new Set(filteredArchive.flatMap((y) => y.months.map((m) => m.key))));
-    }
-  }, [query, category, filteredArchive]);
 
   function toggleMonth(key: string) {
     setOpenMonths((prev) => {
@@ -174,24 +164,29 @@ export function BlogArchiveExplorer({
       {latest && (
         <Link
           href={`/blog/${latest.slug}`}
-          className="group grid overflow-hidden rounded-3xl bg-white/[0.05] md:grid-cols-[1.1fr_1fr]"
+          className="group grid overflow-hidden rounded-[18px] bg-white/[0.05] md:grid-cols-[1.1fr_1fr]"
         >
-          <BlogCover post={latest} sizes="(max-width: 767px) 94vw, (max-width: 1023px) 49vw, 510px" className="rounded-2xl" priority />
+          <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[240px]">
+            <CategoryTile cover={latest.cover} category={latest.category} readingTime={latest.readingTime} fill />
+            <span className="absolute left-4 top-4 rounded-full tint-tag px-3 py-1 text-xs font-semibold">
+              Latest
+            </span>
+          </div>
           <div className="flex flex-col justify-center p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#BEF70A]">
-              Latest · {latest.category}
+            <p className="text-xs font-semibold text-[#0b1f10]">
+              {latest.category}
             </p>
-            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white group-hover:text-[#BEF70A]">
+            <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white group-hover:text-[#0b1f10]">
               {latest.title}
             </h2>
             <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/72">
               {latest.excerpt}
             </p>
             <p className="mt-4 text-xs text-white/62">
-              {latestAuthor?.name} · {latest.dateLabel} ·{" "}
+              {latestAuthor?.name} · {formatDate(latest.date)} ·{" "}
               {latest.readingTime}
             </p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#BEF70A]">
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0b1f10]">
               Read article
               <HugeiconsIcon icon={ArrowRightIcon} size={16} />
             </span>
@@ -200,7 +195,7 @@ export function BlogArchiveExplorer({
       )}
 
       {/* Controls */}
-      <div className="sticky top-16 z-30 -mx-1 rounded-2xl border border-white/[0.08] bg-[#06301D]/95 p-3 shadow-soft backdrop-blur sm:p-4">
+      <div className="rides-header sticky top-16 z-30 -mx-1 rounded-2xl border border-white/[0.08] bg-[#ffffff]/95 p-3 shadow-soft backdrop-blur sm:p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <label className="flex h-11 w-full items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.05] px-4 text-sm lg:max-w-sm">
             <HugeiconsIcon
@@ -209,8 +204,6 @@ export function BlogArchiveExplorer({
               className="shrink-0 text-white/62"
             />
             <input
-              type="search"
-              aria-label="Search the blog archive"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search title, topic, excerpt…"
@@ -223,14 +216,14 @@ export function BlogArchiveExplorer({
             <button
               type="button"
               onClick={expandAll}
-              className="rounded-full border border-white/[0.08] px-3 py-2 text-xs font-semibold text-white/72 hover:bg-white/[0.08] hover:text-[#BEF70A]"
+              className="rounded-full border border-white/[0.08] px-3 py-2 text-xs font-normal text-white/72 hover:bg-white/[0.08] hover:text-[#0b1f10]"
             >
               Expand all
             </button>
             <button
               type="button"
               onClick={collapseAll}
-              className="rounded-full border border-white/[0.08] px-3 py-2 text-xs font-semibold text-white/72 hover:bg-white/[0.08] hover:text-[#BEF70A]"
+              className="rounded-full border border-white/[0.08] px-3 py-2 text-xs font-normal text-white/72 hover:bg-white/[0.08] hover:text-[#0b1f10]"
             >
               Collapse
             </button>
@@ -260,10 +253,10 @@ export function BlogArchiveExplorer({
                 key={y.year}
                 href={`#year-${y.year}`}
                 onClick={() => setActiveYear(y.year)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                className={`shrink-0 rounded-[10px] px-3.5 py-1.5 text-xs font-normal transition-colors ${
                   activeYear === y.year
-                    ? "bg-[#BEF70A] text-[#0B1F12]"
-                    : "bg-white/[0.05] text-white/72 hover:bg-white/10 hover:text-[#BEF70A]"
+                    ? "bg-[#a6e22e] text-[#0b1f10]"
+                    : "bg-white/[0.05] text-white/72 hover:bg-white/10 hover:text-[#0b1f10]"
                 }`}
               >
                 {y.year}
@@ -282,7 +275,7 @@ export function BlogArchiveExplorer({
       </p>
 
       {filteredArchive.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-white/[0.08] bg-white/[0.05] px-6 py-16 text-center">
+        <div className="rounded-[18px] border border-dashed border-white/[0.08] bg-white/[0.05] px-6 py-16 text-center">
           <p className="font-display text-lg font-semibold text-white">
             No articles match
           </p>
@@ -295,7 +288,7 @@ export function BlogArchiveExplorer({
               setQuery("");
               setCategory("All");
             }}
-            className="mt-5 text-sm font-semibold text-[#BEF70A]"
+            className="mt-5 text-sm font-semibold text-[#0b1f10]"
           >
             Clear filters
           </button>
@@ -332,7 +325,7 @@ function StatCard({
     <div className="rounded-2xl border border-white/[0.08] bg-white/[0.05] p-4 sm:p-5">
       <div className="flex items-center gap-2 text-white/62">
         <HugeiconsIcon icon={icon} size={16} />
-        <span className="text-xs font-semibold uppercase tracking-wider">
+        <span className="text-xs font-semibold">
           {label}
         </span>
       </div>
@@ -356,9 +349,9 @@ function FilterChip({
     <button
       type="button"
       onClick={onClick}
-      className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+      className={`shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-normal transition-colors ${
         active
-          ? "bg-[#BEF70A] text-[#0B1F12]"
+          ? "bg-[#e6ecdc] text-[#0b1f10]"
           : "border border-white/[0.08] bg-white/[0.05] text-white/72 hover:bg-white/[0.08]"
       }`}
     >
@@ -386,9 +379,9 @@ function ViewToggle({
           key={o.id}
           type="button"
           onClick={() => setView(o.id)}
-          className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+          className={`rounded-full px-3 py-1.5 text-[14px] font-normal transition-colors ${
             view === o.id
-              ? "bg-white/[0.05] text-[#BEF70A] shadow-sm"
+              ? "bg-white/[0.05] text-[#0b1f10] shadow-sm"
               : "text-white/62 hover:text-white"
           }`}
         >
@@ -425,20 +418,20 @@ function TimelineView({
   return (
     <div className="relative space-y-12">
       <div
-        className="absolute bottom-0 left-[19px] top-2 hidden w-px bg-gradient-to-b from-brand-300 via-slate-200 to-transparent md:block"
+        className="absolute bottom-0 left-[19px] top-2 hidden w-px bg-[#e3e7dc] md:block"
         aria-hidden
       />
       {archive.map((year) => (
         <section key={year.year} id={`year-${year.year}`} className="scroll-mt-36">
           <div className="mb-5 flex items-center gap-3 md:gap-5">
-            <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full bg-[#BEF70A] font-display text-sm font-bold text-[#0B1F12] shadow-soft">
+            <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full bg-[#e6ecdc] font-display text-sm font-semibold text-[#0b1f10] shadow-soft">
               {year.year.slice(2)}
             </span>
             <div className="flex flex-1 flex-wrap items-end justify-between gap-3">
               <div>
                 <Link
                   href={year.href}
-                  className="font-display text-2xl font-semibold text-white hover:text-[#BEF70A]"
+                  className="font-display text-2xl font-semibold text-white hover:text-[#0b1f10]"
                 >
                   {year.year}
                 </Link>
@@ -469,7 +462,7 @@ function TimelineView({
                         <span className="font-display text-lg font-semibold text-white">
                           {m.label}
                         </span>
-                        <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-xs font-bold text-[#BEF70A]">
+                        <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-xs font-semibold text-[#0b1f10]">
                           {m.count}
                         </span>
                       </div>
@@ -480,7 +473,7 @@ function TimelineView({
                     <Link
                       href={m.href}
                       onClick={(e) => e.stopPropagation()}
-                      className="hidden text-xs font-semibold text-[#BEF70A] sm:inline"
+                      className="hidden text-xs font-semibold text-[#0b1f10] sm:inline"
                     >
                       Month page
                     </Link>
@@ -546,12 +539,12 @@ function CalendarView({
         <section
           key={year.year}
           id={`year-${year.year}`}
-          className="scroll-mt-36 overflow-hidden rounded-3xl bg-white/[0.05]"
+          className="scroll-mt-36 overflow-hidden rounded-[18px] bg-white/[0.05]"
         >
           <div className="flex items-center justify-between border-b border-white/[0.08] bg-transparent px-5 py-4">
             <Link
               href={year.href}
-              className="font-display text-xl font-semibold text-white hover:text-[#BEF70A]"
+              className="font-display text-xl font-semibold text-white hover:text-[#0b1f10]"
             >
               {year.year}
             </Link>
@@ -570,7 +563,7 @@ function CalendarView({
                     key={name}
                     className="flex aspect-square flex-col items-center justify-center rounded-xl border border-dashed border-white/[0.08] bg-white/[0.05] text-white/70"
                   >
-                    <span className="text-[10px] font-bold uppercase">{name}</span>
+                    <span className="text-[10px] font-semibold">{name}</span>
                     <span className="text-xs">—</span>
                   </div>
                 );
@@ -584,7 +577,7 @@ function CalendarView({
                     backgroundColor: `rgba(255, 107, 53, ${0.12 + intensity * 0.35})`,
                   }}
                 >
-                  <span className="text-[10px] font-bold uppercase text-white">
+                  <span className="text-[10px] font-semibold text-white">
                     {name}
                   </span>
                   <span className="font-display text-xl font-semibold text-white">
@@ -605,9 +598,9 @@ function CalendarView({
 
 function ListView({ posts }: { posts: Post[] }) {
   return (
-    <div className="overflow-hidden rounded-3xl bg-white/[0.05]">
+    <div className="overflow-hidden rounded-[18px] bg-white/[0.05]">
       <table className="w-full text-left text-sm">
-        <thead className="bg-transparent text-xs uppercase tracking-wider text-white/62">
+        <thead className="bg-transparent text-xs text-white/62">
           <tr>
             <th className="px-4 py-3 font-semibold sm:px-5">Article</th>
             <th className="hidden px-4 py-3 font-semibold md:table-cell">
@@ -628,22 +621,18 @@ function ListView({ posts }: { posts: Post[] }) {
               <td className="px-4 py-3.5 sm:px-5">
                 <Link
                   href={`/blog/${p.slug}`}
-                  className="flex flex-col gap-3 font-semibold text-white hover:text-[#BEF70A] md:flex-row md:items-center"
+                  className="font-semibold text-white hover:text-[#0b1f10]"
                 >
-                  <div className="w-24 shrink-0">
-                    <BlogCover post={p} sizes="96px" className="rounded-md" />
-                  </div>
-                  <span>{p.title}</span>
-                  <span className="text-xs font-normal text-white/70 sm:hidden">{p.dateLabel}</span>
+                  {p.title}
                 </Link>
               </td>
               <td className="hidden px-4 py-3.5 md:table-cell">
-                <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-xs font-semibold text-[#BEF70A]">
+                <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-xs font-semibold text-[#0b1f10]">
                   {p.category}
                 </span>
               </td>
               <td className="hidden whitespace-nowrap px-4 py-3.5 text-white/62 sm:table-cell">
-                {p.dateLabel}
+                {formatDate(p.date)}
               </td>
               <td className="whitespace-nowrap px-4 py-3.5 text-white/62 sm:px-5">
                 {p.readingTime}
@@ -660,18 +649,20 @@ function PostMiniCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex h-full flex-col gap-3 overflow-hidden rounded-xl bg-white/[0.05] p-3"
+      className="group flex h-full gap-3 overflow-hidden rounded-xl bg-[#f4f6ef] p-2.5"
     >
-      <BlogCover post={post} sizes="(max-width: 639px) 85vw, (max-width: 1023px) 43vw, 426px" className="rounded-lg" />
+      <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-white/[0.05]">
+        <CategoryTile cover={post.cover} category={post.category} readingTime={post.readingTime} fill />
+      </div>
       <div className="min-w-0 flex-1 py-0.5">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-[#BEF70A]">
+        <p className="text-[10px] font-semibold text-[#0b1f10]">
           {post.category}
         </p>
-        <p className="mt-1 text-base font-semibold leading-snug text-white group-hover:text-[#BEF70A]">
+        <p className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-white group-hover:text-[#0b1f10]">
           {post.title}
         </p>
         <p className="mt-1 text-[11px] text-white/62">
-          {post.dateLabel} · {post.readingTime}
+          {formatDate(post.date)} · {post.readingTime}
         </p>
       </div>
     </Link>

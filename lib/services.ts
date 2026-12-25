@@ -1,6 +1,7 @@
 import {
-  SearchIcon,
-  CodeIcon,
+  SeoIcon,
+  WebsiteIcon,
+  AppIcon,
   SmartphoneIcon,
   MegaphoneIcon,
   TagIcon,
@@ -58,12 +59,12 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "seo",
-    icon: SearchIcon,
+    icon: SeoIcon,
     title: "Search Engine Optimization",
     h1: "SEO for local service businesses in the UK & USA",
     seoTitle: "SEO for Local Service Businesses (UK & USA)",
     seoDescription:
-      "Local SEO for UK & USA service businesses — show up on Google Maps and in search, get more calls and bookings. From £300/mo or 10% of paid jobs.",
+      "Local SEO for UK and US service businesses on Google Search and Maps. Request a separate quote or explore a Growth Partnership.",
     tagline: "Show up on Google. Get more bookings.",
     summary:
       "Local SEO for movers, cleaners, trades and clinics — more calls and booked jobs from Google.",
@@ -71,26 +72,26 @@ export const services: Service[] = [
       "Get found by customers already searching for your service. We specialise in local SEO for UK & USA service businesses so you win the click — and the booking — before competitors do.",
     category: "Organic growth & local SEO",
     heroImage: "/placeholders/add-image.svg",
-    priceLabel: "From £300/month · or 10% of paid jobs",
+    priceLabel: "Individual quote or Growth Partnership",
     highlights: [
-      { icon: TagIcon, label: "From £300/month" },
-      { icon: HandshakeIcon, label: "Or 10% of paid jobs" },
-      { icon: ClockIcon, label: "6-month minimum on monthly plans" },
+      { icon: TagIcon, label: "Separate SEO quotes" },
+      { icon: HandshakeIcon, label: "Partnership available" },
+      { icon: ClockIcon, label: "12-month initial term for partners" },
     ],
-    rating: { score: "5.0", count: "from 35 Google reviews" },
-    trustBadges: ["5.0 on Google", "Honest SEO", "10% performance model"],
+    rating: { score: "5.0", count: "on Clutch, 1 review" },
+    trustBadges: ["Reviewed on Clutch", "Honest SEO", "Revenue-linked partnership"],
     overview: {
       heading: "SEO that turns search into customers",
       paragraphs: [
         "Most people looking for a local service start on Google. If you're not showing up, those customers call your competitors instead. We get you ranking for the terms people actually search — your Google listing, local map results, and website pages that turn clicks into calls and bookings.",
-        "Fixed SEO from £300/mo, or £0 upfront and 10% of the paid jobs we generate on our Growth Partnership. Either way, you get clear monthly reporting on impressions, clicks and real enquiries — not vanity charts.",
+        "You can request Local SEO on its own or include it in an agreed Growth Partnership. We’ll review where you want to reach customers and what’s already in place.",
       ],
     },
     stats: [
-      { value: "5.0", label: "Google (35 reviews)" },
+      { value: "12 mo", label: "Initial partnership" },
       { value: "160.9K", label: "Impressions · Alpha (6 mo)" },
       { value: "630", label: "Clicks · Alpha (6 mo)" },
-      { value: "10%", label: "Performance model" },
+      { value: "By scope", label: "Individual SEO quote" },
     ],
     included: [
       "Full technical SEO audit and prioritised roadmap",
@@ -137,16 +138,15 @@ export const services: Service[] = [
     ],
     cost: {
       paragraphs: [
-        "SEO is ongoing work, not a one-time switch. We keep pricing simple: SEO Starter from £300/mo, or £0 upfront and 10% of the paid jobs we generate on our Growth Partnership.",
-        "Larger sites, multiple locations or heavier content needs are quoted individually — we'll give you a fixed price before we start.",
+        "For a separate SEO project, we quote based on the locations you want to reach, your existing site and the work needed. Wider coverage needs a separate review.",
+        "For a Growth Partnership, we agree the rate in writing for an initial 12 months. The share applies to eligible payments collected for completed work we bring you.",
       ],
       rows: [
-        { label: "SEO Starter", value: "From £300/month" },
-        { label: "Larger / multi-location SEO", value: "Custom quote" },
-        { label: "Performance SEO (Growth Partnership)", value: "10% of paid jobs · £0 upfront" },
-        { label: "One-off SEO audit", value: "From £150" },
+        { label: "Local SEO on its own", value: "Quoted by scope" },
+        { label: "Small and new partners", value: "Up to 10% of eligible payments" },
+        { label: "Selected larger partners", value: "5% of eligible payments" },
       ],
-      note: "Monthly plans have a 6-month minimum so the work has time to compound. The 10% model is £0 upfront for qualifying local service businesses, with a 6-month initial term, then month to month.",
+      note: "No upfront or fixed monthly fee for selected partners. Third-party costs are agreed in writing first.",
     },
     priceFactors: [
       "How competitive your industry and area are",
@@ -157,7 +157,7 @@ export const services: Service[] = [
       "Whether you need local, national or both",
     ],
     keyTakeaways: [
-      "SEO from £300/month, or 10% of the paid jobs we generate — for every local service business.",
+      "Choose a separate Local SEO quote or apply for a Growth Partnership.",
       "Clients across the UK, US, Canada and UAE. Based in Narowal, Pakistan.",
       "Alpha Movers: 630 organic clicks and 160,903 impressions in six months, from Google Search Console.",
       "Public reviews from cleaning and removals clients on Google, Trustpilot and Clutch.",
@@ -219,24 +219,24 @@ export const services: Service[] = [
           "Technical fixes and quick wins early so you feel momentum in the first few months.",
       },
       {
-        title: "No lock-in games",
+        title: "Partnership reviews",
         description:
-          "A fair 6-month minimum to let SEO work — then stay because of results, not contracts.",
+          "A 12-month term with a review every quarter, so the work has time to compound.",
       },
     ],
     reviews: [],
     atAGlance: [
-      { label: "Pricing", value: "From £300/mo" },
-      { label: "Or performance", value: "10% of paid jobs" },
-      { label: "Minimum term", value: "6 months · then monthly on the 10% model" },
-      { label: "Google rating", value: "5.0 · 35 reviews" },
+      { label: "SEO on its own", value: "Quoted by scope" },
+      { label: "Partner share", value: "Up to 10% · 5% for selected larger partners" },
+      { label: "Initial partnership term", value: "12 months" },
+      { label: "Public reviews", value: "Trustpilot · Clutch" },
       { label: "Focus", value: "Local service SEO" },
     ],
     faqs: [
       {
         question: "How long until I see SEO results?",
         answer:
-          "Most clients see meaningful movement within 3–4 months, with compounding gains from month six onward. Technical fixes can help faster, while authority building takes longer to pay off. That's why we ask for a 6-month minimum.",
+          "Most clients see meaningful movement within 3–4 months, with compounding gains from month six onward. Technical fixes can help faster, while authority building takes longer to pay off. That is one reason the partnership runs for 12 months.",
       },
       {
         question: "Do you guarantee #1 rankings?",
@@ -244,20 +244,19 @@ export const services: Service[] = [
           "No reputable agency can guarantee exact positions — anyone who does is a red flag. We guarantee honest work, full transparency, and measurable improvements in traffic, calls and conversions.",
       },
       {
-        question: "What's included in the £300/month plan?",
-        answer:
-          "Technical SEO, on-page work on your key pages, Google Business Profile optimisation and monthly reporting. Larger scopes — more locations, more content — are quoted individually.",
+        question: "Can I buy SEO on its own?",
+        answer: "Yes. Choose Individual services and then Local SEO when you apply. We’ll check which areas you want to reach before quoting.",
       },
     ],
   },
   {
     slug: "web-development",
-    icon: CodeIcon,
+    icon: WebsiteIcon,
     title: "Web Development",
     h1: "Business websites for local service companies",
-    seoTitle: "Business Websites for Local Service Companies",
+    seoTitle: "Websites for local service businesses",
     seoDescription:
-      "Fast, mobile-first websites built to convert quotes and bookings for UK & USA local service businesses. From £199 — SEO-ready and conversion-focused.",
+      "Fast, mobile-first websites built to turn visits into quotes and bookings. Request a website on its own or as part of a Growth Partnership.",
     tagline: "Websites that get the phone ringing.",
     summary:
       "Fast websites for local service businesses — built to turn visitors into quotes and bookings.",
@@ -265,36 +264,36 @@ export const services: Service[] = [
       "A clean, fast website that makes it easy for UK & USA customers to request a quote or book. Built for local service businesses — not bloated corporate templates.",
     category: "Business websites & web apps",
     heroImage: "/placeholders/add-image.svg",
-    priceLabel: "From £199 one-time",
+    priceLabel: "Individual quote or Growth Partnership",
     highlights: [
-      { icon: TagIcon, label: "From £199 one-time" },
+      { icon: TagIcon, label: "No upfront fee for partners" },
       { icon: RocketIcon, label: "SEO-ready" },
       { icon: CheckCircleIcon, label: "Fully managed build" },
     ],
-    rating: { score: "5.0", count: "from 35 Google reviews" },
-    trustBadges: ["5.0 on Google", "Mobile-first", "Fast by default"],
+    rating: { score: "5.0", count: "on Clutch, 1 review" },
+    trustBadges: ["Reviewed on Clutch", "Mobile-first", "Fast by default"],
     overview: {
       heading: "Websites that win you customers",
       paragraphs: [
         "A slow or confusing site sends customers to a competitor. We build fast, mobile-first websites with clear services, trust signals and quote buttons — so visitors know what you do and how to book in seconds.",
-        "From £199 one-time, we handle design, build and launch. Every site ships SEO-ready with services pages, blog and contact built in.",
+        "Choose a new website or a redesign as its own project. If you also want ongoing marketing and tracking, you can apply for a Growth Partnership. Your domain stays in your name.",
       ],
     },
     stats: [
-      { value: "£199", label: "Starting price" },
-      { value: "5.0", label: "Google reviews" },
-      { value: "1–3 wks", label: "Typical timeline" },
+      { value: "By scope", label: "Individual website quote" },
+      { value: "UK · US · UAE", label: "Markets we work in" },
+      { value: "2–10 days", label: "Typical timeline" },
       { value: "100%", label: "Mobile-friendly" },
     ],
     included: [
-      "Custom, on-brand design (no cookie-cutter templates)",
-      "Fast, modern build with Next.js / React",
-      "Fully responsive across mobile, tablet and desktop",
-      "SEO-ready structure, metadata and sitemap",
-      "Services listing and single service pages",
-      "Blog and single blog article pages",
-      "Contact form and click-to-call / WhatsApp",
+      "Content written for every page from your own brief",
+      "AI-made images in your brand style, no photo shoot needed",
+      "A design drawn from detailed answers about your taste",
+      "SEO-first structure, metadata, schema and sitemap",
+      "Fast, modern build, fully responsive on every device",
+      "Contact form, click-to-call and WhatsApp buttons",
       "Analytics and tracking setup",
+      "Standard site: up to 50 pages covering every main service and area",
     ],
     idealFor: [
       "New businesses needing a professional first website",
@@ -302,41 +301,20 @@ export const services: Service[] = [
       "Local service providers wanting more enquiries",
       "Anyone who wants a site that's easy to update",
     ],
-    steps: [
-      {
-        title: "Discovery & plan",
-        description:
-          "We learn about your business, your customers and your goals, then map out the pages and structure your site needs.",
-      },
-      {
-        title: "Design",
-        description:
-          "We create a clean, on-brand design focused on trust and conversions, and refine it with you until it's spot on.",
-      },
-      {
-        title: "Build",
-        description:
-          "We develop your site with performance, SEO and accessibility baked in — fast-loading and rock solid on every device.",
-      },
-      {
-        title: "Launch & handover",
-        description:
-          "We deploy your site, connect your domain and analytics, and show you how everything works so you're never stuck.",
-      },
-    ],
+    steps: [{ title: "Brief", description: "We learn your services, areas and customers." }, { title: "Build", description: "Design, content, SEO and tracking built together." }, { title: "Launch and improve", description: "Live on your own domain, then improved from real enquiry data." }],
     cost: {
       paragraphs: [
-        "We keep website pricing refreshingly simple. Business websites start from a one-time fee of £199, which includes everything you need to get online with a professional, conversion-ready site.",
-        "Larger sites with more pages, custom features, e-commerce or integrations are quoted individually — but you'll always get a clear, fixed price before we start, with no surprises later.",
+        "A standalone website quote depends on the pages, content, features and integrations you need. We agree the work, revisions, price and delivery schedule in writing before we start.",
+        "A Growth Partnership has a separate agreement with an initial 12-month term. The share applies to eligible payments collected for completed work we bring you.",
       ],
       rows: [
-        { label: "Starter business website", value: "From £199 (one-time)" },
-        { label: "Multi-page business site", value: "Custom quote" },
-        { label: "E-commerce / online store", value: "Custom quote" },
-        { label: "Web app / custom features", value: "Custom quote" },
-        { label: "Care & maintenance plan", value: "Optional monthly" },
+        { label: "New website or redesign", value: "Quoted by scope" },
+        { label: "Online store or custom features", value: "Custom quote" },
+        { label: "Care and maintenance", value: "Optional, agreed separately" },
+        { label: "Small and new partners", value: "Up to 10% of eligible payments" },
+        { label: "Selected larger partners", value: "5% of eligible payments" },
       ],
-      note: "The £199 build is a one-time fee — no hidden monthly charges to simply have your site online.",
+      note: "You pay the provider directly for your domain and hosting. We agree third-party costs with you first.",
     },
     priceFactors: [
       "The number of pages and their complexity",
@@ -347,7 +325,7 @@ export const services: Service[] = [
       "Copywriting and photography requirements",
     ],
     keyTakeaways: [
-      "Business websites start from a one-time fee of £199.",
+      "Available as an individual website project or part of an agreed Growth Partnership.",
       "Every build is fast, mobile-first and SEO-ready.",
       "Services, blog and contact features are included as standard.",
       "Bigger or custom builds get a clear, fixed quote up front.",
@@ -386,7 +364,7 @@ export const services: Service[] = [
       {
         title: "Honest pricing",
         description:
-          "Professional websites from a one-time £199 — no inflated agency fees or hidden costs.",
+          "We’ll confirm your project quote or partnership terms in writing before work starts.",
       },
       {
         title: "Fast & modern",
@@ -416,10 +394,10 @@ export const services: Service[] = [
     ],
     reviews: [],
     atAGlance: [
-      { label: "Pricing", value: "From £199 (one-time)" },
-      { label: "Timeline", value: "1–3 weeks" },
-      { label: "Includes", value: "Services + blog + contact" },
-      { label: "Google rating", value: "5.0 · 35 reviews" },
+      { label: "Model", value: "Individual quote or Growth Partnership" },
+      { label: "Timeline", value: "2–3 days (landing page), 7–10 days (website)" },
+      { label: "Includes", value: "Content, AI images, SEO setup" },
+      { label: "Public reviews", value: "Trustpilot · Clutch" },
       { label: "Support", value: "Optional plans" },
     ],
     faqs: [
@@ -429,9 +407,8 @@ export const services: Service[] = [
           "Yes. We map every old URL to its new home with permanent redirects, carry over content and metadata that ranks, and watch Search Console closely for the first weeks after launch.",
       },
       {
-        question: "Is £199 really the full price?",
-        answer:
-          "Yes — a starter business website is a one-time fee of £199 with no hidden monthly charges just to keep it online. Larger or custom sites are quoted individually, but you'll always get a fixed price before we begin.",
+        question: "Can I buy a website on its own?",
+        answer: "Yes. Choose Individual services and then Website when you apply. We’ll quote for your project based on its scope. You keep your domain in your own name.",
       },
       {
         question: "Can you redesign my existing website?",
@@ -447,7 +424,7 @@ export const services: Service[] = [
   },
   {
     slug: "app-development",
-    icon: SmartphoneIcon,
+    icon: AppIcon,
     title: "App Development",
     h1: "Mobile apps for local service businesses",
     seoTitle: "Mobile Apps for Local Service Businesses",
@@ -466,8 +443,8 @@ export const services: Service[] = [
       { icon: RocketIcon, label: "Store launch included" },
       { icon: TagIcon, label: "Custom quote" },
     ],
-    rating: { score: "5.0", count: "from 35 Google reviews" },
-    trustBadges: ["5.0 on Google", "Native quality", "Scalable backend"],
+    rating: { score: "5.0", count: "on Clutch, 1 review" },
+    trustBadges: ["Reviewed on Clutch", "Native quality", "Scalable backend"],
     overview: {
       heading: "Mobile apps that grow your business",
       paragraphs: [
@@ -478,7 +455,7 @@ export const services: Service[] = [
     stats: [
       { value: "Custom", label: "Quoted per app" },
       { value: "iOS + Android", label: "Both platforms" },
-      { value: "5.0", label: "Google reviews" },
+      { value: "UK · US · UAE", label: "Markets we work in" },
       { value: "MVP-first", label: "Launch lean" },
     ],
     included: [
@@ -614,7 +591,7 @@ export const services: Service[] = [
       { label: "Pricing", value: "Custom quote" },
       { label: "Platforms", value: "iOS & Android" },
       { label: "Timeline", value: "From 6–12 weeks" },
-      { label: "Google rating", value: "5.0 · 35 reviews" },
+      { label: "Public reviews", value: "Trustpilot · Clutch" },
       { label: "Support", value: "Optional retainer" },
     ],
     faqs: [
@@ -640,9 +617,9 @@ export const services: Service[] = [
     icon: MegaphoneIcon,
     title: "Digital Advertising",
     h1: "Google Ads for local service businesses",
-    seoTitle: "Google Ads for Local Service Businesses (UK & USA)",
+    seoTitle: "Google Ads for local service businesses",
     seoDescription:
-      "Profitable Google Ads and paid campaigns for movers, cleaners and trades — more booked jobs, clear ROI tracking. Or pay 10% of the paid jobs we generate.",
+      "Google and Meta ads for local service businesses. Get a separate management quote or agree campaign management as part of a Growth Partnership.",
     tagline: "Google Ads that book jobs, not waste budget.",
     summary:
       "Paid search and social for local services — tracked to calls, quotes and booked jobs.",
@@ -656,18 +633,18 @@ export const services: Service[] = [
       { icon: TrendingUpIcon, label: "Google & Meta" },
       { icon: TagIcon, label: "Custom quote" },
     ],
-    rating: { score: "5.0", count: "from 35 Google reviews" },
-    trustBadges: ["5.0 on Google", "Google Ads", "Meta Ads"],
+    rating: { score: "5.0", count: "on Clutch, 1 review" },
+    trustBadges: ["Reviewed on Clutch", "Google Ads", "Meta Ads"],
     overview: {
       heading: "Paid ads that pay for themselves",
       paragraphs: [
         "When you need customers now, paid ads are the fastest lever. We build focused Google and Meta campaigns around your service area — with call tracking and landing pages that convert, so you see cost per booking, not vanity clicks.",
-        "You always fund ad spend directly to Google or Meta. Management is included on our Growth Partnership, or quoted separately for standalone campaigns. Clear reporting either way.",
+        "You pay Google or Meta directly for ad spend. We quote separately for standalone management or include it in a Growth Partnership where agreed.",
       ],
     },
     stats: [
       { value: "0%", label: "Markup on ad spend" },
-      { value: "5.0", label: "Google reviews" },
+      { value: "UK · US · UAE", label: "Markets we work in" },
       { value: "24–48h", label: "To go live" },
       { value: "Daily", label: "Optimisation" },
     ],
@@ -711,17 +688,17 @@ export const services: Service[] = [
     ],
     cost: {
       paragraphs: [
-        "Your ad budget goes straight to Google or Meta — we never touch it. On our Growth Partnership, campaign management is included in the 10% model while you fund spend.",
+        "Your ad budget goes straight to Google or Meta. Campaign management is part of the Growth Partnership where agreed, and you fund the spend.",
         "For standalone ad work, we quote management based on channels and complexity. We'll recommend a sensible starting budget so campaigns have enough data to perform.",
       ],
       rows: [
-        { label: "Growth Partnership (includes ad management)", value: "10% of paid jobs · you fund ad spend" },
+        { label: "Growth Partnership", value: "Management included where agreed" },
         { label: "Standalone Google Ads management", value: "Custom quote" },
         { label: "Standalone Meta / Instagram management", value: "Custom quote" },
-        { label: "Landing page build", value: "From £100" },
+        { label: "Landing page build (add-on to ad management)", value: "From £100" },
         { label: "Ad budget (to platforms)", value: "You set, we advise" },
       ],
-      note: "Ad spend is always yours. Management is included on the Growth Partnership, or quoted separately for other plans.",
+      note: "Your campaign management quote excludes ad spend. You pay the platform directly.",
     },
     priceFactors: [
       "The channels you advertise on",
@@ -733,7 +710,7 @@ export const services: Service[] = [
     ],
     keyTakeaways: [
       "Google and Meta campaigns focused on booked jobs and ROI.",
-      "You fund ad spend; management included on Growth Partnership or quoted separately.",
+      "You pay the platform directly. We quote management separately or include it in your partnership agreement.",
       "Clear reporting on calls, cost per lead and return on spend.",
     ],
     sections: [
@@ -800,15 +777,15 @@ export const services: Service[] = [
     ],
     reviews: [],
     atAGlance: [
-      { label: "Management", value: "Included on 10% · or quoted" },
+      { label: "Management", value: "Separate quote or agreed partnership" },
       { label: "Channels", value: "Google & Meta" },
       { label: "Go live", value: "24–48 hours" },
-      { label: "Google rating", value: "5.0 · 35 reviews" },
+      { label: "Public reviews", value: "Trustpilot · Clutch" },
       { label: "Focus", value: "Cost per lead & ROAS" },
     ],
     faqs: [
       {
-        question: "Can ads be part of the 10% model?",
+        question: "Can ads be part of the partnership?",
         answer:
           "Yes. On the Growth Partnership we manage ads as part of the work — you fund the ad spend directly with Google or Meta, and management is included in the performance fee.",
       },
@@ -825,7 +802,7 @@ export const services: Service[] = [
       {
         question: "Is there a separate management fee?",
         answer:
-          "Ad spend is always yours — paid directly to Google or Meta. On our Growth Partnership, campaign management is included in the 10% model. For standalone ad work, we quote management separately before we start.",
+          "We quote separately for standalone campaign management. A Growth Partnership may include it where agreed. You pay Google or Meta directly for ad spend in either case.",
       },
     ],
   },

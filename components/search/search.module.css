@@ -1,0 +1,125 @@
+/* Site search: panel (phone full screen, centred on wider screens) and the /search page.
+   Jadeed palette, Iconsax Linear icons on lime-tint tiles, square-edged full-width rows. */
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.overlay { position: fixed; inset: 0; z-index: 90; display: flex; justify-content: center; align-items: flex-start; font-family: var(--font-sans), "Satoshi", sans-serif; color: #0b1f10; }
+.scrim { position: absolute; inset: 0; background: rgb(11 31 16 / 0.45); animation: fade 160ms ease both; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+.wrap { position: relative; display: flex; flex-direction: column; min-height: 0; background: #ffffff; }
+.panel { width: 100%; height: 100dvh; animation: rise 180ms cubic-bezier(0.2, 0, 0, 1) both; }
+@media (min-width: 768px) {
+  .overlay { padding-top: 9vh; }
+  .panel { width: min(720px, 100% - 32px); height: auto; max-height: min(78vh, 760px); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(11, 31, 16, 0.08); }
+}
+.page { width: 100%; }
+
+/* Search field */
+.head { display: flex; align-items: center; gap: 16px; padding: 8px 16px 4px; padding-top: max(8px, env(safe-area-inset-top)); }
+.page .head { padding: 0 0 20px; border-bottom: 0; }
+/* Editorial field: no box, large type over one fine rule that turns deep green on focus. */
+.field { display: flex; flex: 1; min-width: 0; height: 56px; align-items: center; gap: 12px; padding: 0 2px; border: 0; border-bottom: 1px solid #858f80; border-radius: 0; background: transparent; color: #0b1f10; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.field:focus-within { border-bottom-color: #2e7d3c; box-shadow: 0 1px 0 #2e7d3c; }
+.field > svg { flex: none; color: #0b1f10; }
+.page .field { height: 64px; }
+.inputWrap { position: relative; display: flex; flex: 1; min-width: 0; height: 100%; align-items: center; }
+.field input { position: relative; z-index: 1; width: 100%; height: 100%; padding: 0 !important; border: 0 !important; outline: 0; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: #0b1f10; font: inherit; font-size: 20px; -webkit-appearance: none; appearance: none; }
+.field input::-webkit-search-cancel-button { display: none; }
+/* Grey text behind the input: the auto-complete, or the example being typed when empty. */
+.ghost { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; color: #8b938a; font-size: 20px; white-space: pre; pointer-events: none; }
+.ghostTyped { color: transparent; }
+.ghostExample { color: #0b1f10; }
+.caret { display: inline-block; width: 1.5px; height: 20px; margin-left: 2px; background: #2e7d3c; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+/* Accept the auto-complete: a "Tab" key on desktop, an arrow on touch screens. */
+.accept { display: inline-flex; flex: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 0; background: none; padding: 0 4px; color: #2e7d3c; cursor: pointer; }
+.accept kbd { display: none; }
+@media (hover: hover) { .accept kbd { display: inline-grid; } .acceptTouch { display: none; } }
+.accept kbd { height: 26px; place-items: center; padding: 0 8px; border: 1px solid #d9ddd2; border-radius: 7px; color: #3f4a3f; font: 500 12.5px var(--font-sans), "Satoshi", sans-serif; }
+.clear { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border: 0; border-radius: 10px; background: none; color: #5a6156; cursor: pointer; }
+.clear:hover { background: #e6ecdc; color: #0b1f10; }
+.cancel { display: inline-flex; min-height: 44px; align-items: center; padding: 0 2px; border: 0; background: none; color: #0b1f10; font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; text-decoration-color: rgb(11 31 16 / 0.3); text-underline-offset: 4px; }
+.kbd { display: none; }
+@media (min-width: 768px) {
+  .cancelText { display: none; }
+  .kbd { display: inline-grid; min-width: 38px; height: 28px; place-items: center; padding: 0 8px; border: 1px solid #e3e7dc; border-radius: 8px; color: #5a6156; font: 500 13px var(--font-sans), "Satoshi", sans-serif; }
+}
+
+/* Filters */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; border-bottom: 1px solid #edf0e8; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.page .chips { padding: 0 0 16px; border: 0; }
+.chips button { display: inline-flex; flex: none; min-height: 38px; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid #e3e7dc; border-radius: 999px; background: #ffffff; color: #3f4a3f; font: inherit; font-size: 14.5px; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }
+.chips button:hover { border-color: #c9d0c2; }
+.chips button span { color: #5a6156; font-size: 13px; }
+.chips button[aria-pressed="true"] { border-color: #0b1f10; background: #0b1f10; color: #ffffff; }
+.chips button[aria-pressed="true"] span { color: #c9e98d; }
+
+/* Results */
+.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 12px; }
+.page .body { overflow: visible; padding: 0; }
+.group { padding-top: 8px; }
+.groupHead { margin: 0; padding: 12px 16px 4px; color: #5a6156; font-size: 14px; font-weight: 400; }
+.groupHead span { margin-left: 2px; color: #8b938a; }
+.page .groupHead, .page .row, .page .more, .page .note, .page .empty { padding-inline: 0; }
+.page .row { padding-inline: 12px; margin-inline: -12px; }
+
+.row { display: flex; width: 100%; min-height: 60px; align-items: center; gap: 12px; padding: 10px 16px; border: 0; border-radius: 0; background: none; color: #0b1f10; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.row[data-active] { background: #f4f6ef; }
+.tile { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 1px solid #e3e7dc; border-radius: 12px; background: #ffffff; color: #2e7d3c; }
+.text { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.title { overflow: hidden; color: #0b1f10; font-size: 16px; font-weight: 500; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.page .title { white-space: normal; font-size: 17px; }
+.desc { overflow: hidden; color: #4a544a; font-size: 14.5px; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+.page .desc { display: -webkit-box; white-space: normal; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.meta { overflow: hidden; color: #2f6a38; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.go { flex: none; color: #2e7d3c; opacity: 0; transition: opacity 120ms ease; }
+.row[data-active] .go { opacity: 1; }
+.row mark { border-radius: 3px; background: #e6ecdc; color: inherit; }
+
+.ai .aiTile { border-color: #143c1f; background: #143c1f; color: #f4f7ee; }
+.ai { border-top: 1px solid #edf0e8; }
+
+.more { display: flex; width: 100%; min-height: 44px; align-items: center; padding: 0 16px 0 68px; border: 0; background: none; color: #2e7d3c; font: inherit; font-size: 15px; text-align: left; text-decoration: underline; text-decoration-color: rgb(46 125 60 / 0.35); text-underline-offset: 4px; cursor: pointer; }
+
+/* Before typing */
+.recentRow { display: flex; align-items: center; }
+.recentRow[data-active] { background: #f4f6ef; }
+.recentBtn { display: flex; flex: 1; min-height: 48px; align-items: center; gap: 12px; padding: 0 16px; border: 0; background: none; color: #0b1f10; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+.recentBtn svg { color: #5a6156; }
+.remove { display: grid; width: 44px; height: 44px; margin-right: 6px; place-items: center; border: 0; border-radius: 10px; background: none; color: #5a6156; cursor: pointer; }
+.remove:hover { background: #e6ecdc; color: #0b1f10; }
+.suggest { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px 4px; }
+.suggest button { display: inline-flex; min-height: 40px; align-items: center; padding: 0 16px; border: 0; border-radius: 999px; background: #f4f6ef; color: #0b1f10; font: inherit; font-size: 15px; font-weight: 400; cursor: pointer; transition: background-color 160ms ease; }
+.suggest button:hover { background: #e6ecdc; }
+.suggest svg { display: none; }
+
+.note { margin: 12px 16px 0; color: #4a544a; font-size: 15px; }
+.note a { color: #2e7d3c; }
+.empty { padding: 28px 16px 12px; color: #4a544a; font-size: 15.5px; line-height: 1.55; }
+.emptyTitle { margin-bottom: 6px; color: #0b1f10; font-size: 18px; font-weight: 500; }
+.loading { display: grid; gap: 10px; padding: 16px; }
+.loading span:not(.sr) { height: 52px; border-radius: 12px; background: linear-gradient(90deg, #f4f6ef, #eaeee3, #f4f6ef); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Keyboard hints */
+.foot { display: none; }
+@media (min-width: 768px) {
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid #e3e7dc; background: #fbfcf8; color: #5a6156; font-size: 13px; }
+  .foot a { color: #2e7d3c; font-size: 14px; font-weight: 500; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+  .keys kbd { display: inline-grid; min-width: 22px; height: 22px; margin: 0 3px; place-items: center; padding: 0 5px; border: 1px solid #e3e7dc; border-radius: 6px; background: #ffffff; color: #3f4a3f; font: 500 12px var(--font-sans), "Satoshi", sans-serif; }
+}
+
+.row:focus-visible, .chips button:focus-visible, .suggest button:focus-visible, .recentBtn:focus-visible, .remove:focus-visible, .clear:focus-visible, .cancel:focus-visible, .more:focus-visible { outline: 2px solid #2e7d3c; outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) { .scrim, .panel, .loading span, .caret { animation: none; } }
+
+/* Phones: smaller field text and no leading "Search", so the longest example fits (20 Dec 2026). */
+@media (max-width: 767px) {
+  .field { gap: 10px; }
+  .field input, .ghost { font-size: 16px; }
+  .lead { display: none; }
+}

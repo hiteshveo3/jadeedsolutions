@@ -5,6 +5,11 @@ type Entry = { count: number; resetAt: number };
 const store = globalThis as typeof globalThis & { __jadeedLimits?: Map<string, Entry> };
 const limits = (store.__jadeedLimits ??= new Map<string, Entry>());
 
+export function retrySeconds(key: string) {
+  const entry = limits.get(key);
+  return entry ? Math.max(1, Math.ceil((entry.resetAt - Date.now()) / 1000)) : 1;
+}
+
 export function clientIp(request: Request) {
   return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || null;
 }

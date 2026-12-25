@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">Lock</title><g stroke="#0b1f10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-15 127 135)">
+<path fill="#f4f6ef" d="M79 117V76c0-62 86-62 86 0v41h-13V76c0-44-60-44-60 0v41Z"/>
+<path fill="#2e7d3c" d="M85 117V76c0-54 80-54 80 0v41h-13V76c0-36-54-36-54 0v41Z"/>
+<path fill="#0b1f10" d="M67 111h115l-10 9H77Z"/>
+<path fill="#f4f6ef" d="m67 111 10 9v84c0 8 6 13 14 15l-11-2c-8-2-13-9-13-17Z"/>
+<path fill="#2e7d3c" d="M77 120h105v83c0 9-7 16-16 16H93c-9 0-16-7-16-16Z"/>
+<path fill="#f4f6ef" d="M132 147a11 11 0 0 1 8 19l3 17h-18l3-17a11 11 0 0 1 4-19Z"/>
+<path fill="#0b1f10" d="M132 148c10-1 13 12 5 17l3 15h-11l3-16c-9-2-9-15 0-16Z"/>
+</g>
+<circle cx="188" cy="93" r="24" fill="#f4f6ef"/>
+<path fill="none" d="m178 84 10-4 10 4v11c0 6-10 11-10 11s-10-5-10-11Zm4 8 4 4 8-9"/>
+<path fill="#f4f6ef" d="m44 187 3 10 10 3-10 3-3 10-3-10-10-3 10-3Zm18 33 3 12 12 3-12 3-3 12-3-12-12-3 12-3Z"/>
+</g></svg>

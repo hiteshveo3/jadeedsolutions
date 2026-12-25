@@ -1,0 +1,77 @@
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.head { position: sticky; top: 0; z-index: 40; background: var(--bar-bg, #fff); border-bottom: 1px solid var(--bar-line, #e3e7dc); font-family: var(--font-sans), "Satoshi", sans-serif; color: #0b1f10; }
+/* one container for header and hero: 1240px content, 20-40px side padding (DESIGN-SYSTEM.md commercial width) */
+.bar { display: flex; align-items: center; gap: 20px; width: min(1240px, 100% - 2 * clamp(20px, 4vw, 40px)); height: 64px; margin-inline: auto; }
+.brand { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--bar-ink, #0b1f10); text-decoration: none; }
+.nav { display: none; margin-left: auto; gap: 4px; font-size: 15px; font-weight: 500; }
+.nav a, .menu a { white-space: nowrap; padding: 8px 11px; border-radius: 9px; color: var(--bar-ink, #3f4a3f); text-decoration: none; transition: background-color .15s ease, color .15s ease; }
+.nav a:hover, .menu a:hover { background: var(--bar-hover, #f4f6ef); color: var(--bar-ink, #0b1f10); }
+.nav a[aria-current="page"], .menu a[aria-current="page"] { background: var(--bar-on, #e6ecdc); color: var(--bar-ink, #0b1f10); }
+.head a:focus-visible, .head button:focus-visible { outline: 2px solid var(--bar-focus, #2e7d3c); outline-offset: 2px; }
+.cta { display: none; align-items: center; height: 36px; padding: 0 14px; border-radius: 9px; background: #a6e22e; color: #0b1f10; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color .2s ease; }
+.cta:hover { background: #98d420; }
+/* Phones and tablets: a short "Apply" pill; the menu lives in the bottom tab bar (MobileDock). */
+/* Slim (owner, 22 Dec 2026: the thick one outweighed the logo): under twice the height of the name, with the
+   squared corners of its letters. ::after keeps a 44px touch area. */
+.ctaPhone { position: relative; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #a6e22e; color: #0b1f10; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.ctaPhone:hover { background: #98d420; }
+.ctaPhone::after { content: ""; position: absolute; inset: -6px 0; }
+/* header icons: search + client login. Linear icons, ink, sage hover; same shape in every state */
+.tools { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.iconBtn { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--bar-ink, #3f4a3f); cursor: pointer; text-decoration: none; }
+.iconBtn:hover, .iconBtn[aria-expanded="true"] { background: var(--bar-hover, #f4f6ef); color: var(--bar-ink, #0b1f10); }
+.iconDesk { display: none; }
+.search { border-top: 1px solid #e3e7dc; background: #fff; }
+.search[hidden] { display: none; }
+.searchWrap { width: min(760px, 100% - 2 * clamp(20px, 4vw, 40px)); margin: 0 auto; padding: 18px 0 22px; }
+.searchField { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 16px; border: 1px solid #e3e7dc; border-radius: 12px; background: #fff; color: #2e7d3c; }
+.searchField:focus-within { border-color: #2e7d3c; }
+.searchField input:focus, .searchField input:focus-visible { outline: none; }
+.searchField input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 17px; color: #0b1f10; }
+.searchField input::placeholder { color: #5a6156; }
+.searchHint { margin: 14px 4px 6px; font-size: 13px; color: #5a6156; }
+.results { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.results a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 10px; color: #0b1f10; text-decoration: none; font-size: 16px; }
+.results a:hover, .results a:focus-visible { background: #f4f6ef; }
+.results a svg { flex: none; color: #2e7d3c; }
+.results small { display: block; margin-top: 2px; font-size: 13px; color: #5a6156; }
+.menuPortal { display: flex; align-items: center; gap: 10px; }
+.burger { display: grid; gap: 5px; width: 44px; height: 44px; padding: 13px 11px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
+.burger i { display: block; height: 2px; border-radius: 2px; background: #0b1f10; }
+.menu { border-top: 1px solid #e3e7dc; background: #fff; }
+.menu[hidden] { display: none; }
+.menu nav { display: grid; gap: 2px; width: min(1240px, 100% - 2 * clamp(20px, 4vw, 40px)); margin: 0 auto; padding: 12px 0 20px; }
+.menu a { padding: 14px 12px; font-size: 17px; }
+.menuCta { margin-top: 10px; background: #a6e22e; color: #0b1f10 !important; text-align: center; font-weight: 500; }
+@media (min-width: 1180px) {
+  .nav { display: flex; } .cta { display: inline-flex; } .burger { display: none; } .menu { display: none; } .ctaPhone { display: none; }
+  .nav { margin-left: auto; }
+  .tools { margin-left: 0; } .iconDesk { display: inline-grid; }
+  .bar { gap: 16px; }
+}
+
+
+/* The mobile menu scrolls on short screens. */
+/* .bar is not positioned: the mega menu panel is placed against the whole header. */
+.menu { max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* Small phones (320px): brand, search and the whole Apply button fit one row without clipping. */
+@media (max-width: 380px) {
+  .bar { gap: 8px; width: calc(100% - 32px); }
+  .brand { gap: 8px; font-size: 16px; }
+}
+
+@media (max-width: 480px) { .bar { gap: 8px; } .brand svg { width: auto; height: 17px; } }
+@media (max-width: 345px) { .brand svg { height: 15px; } }
+
+/* Over a dark section (useBarTone.ts): the bar and its open menu take that section's colour, with light text.
+   --bar-bg is set by the header itself. At the top of the page the section shows through until a menu opens. */
+.head[data-dark] { --bar-line: transparent; --bar-ink: #f4f7ee; --bar-hover: rgba(244, 247, 238, .12); --bar-on: rgba(244, 247, 238, .16); --bar-focus: #a6e22e; --name-2: #a6e22e; }
+.head[data-dark]:has([aria-expanded="true"]) { --bar-line: rgba(244, 247, 238, .16); }
+.head[data-clear]:not(:has([aria-expanded="true"])) { background: transparent; }
+
+/* Hide and seek (useQuietBars.ts): the bar slides away while reading down or while the film fills the screen.
+   An open menu or keyboard focus always keeps it. */
+.head.head { transition: transform .38s cubic-bezier(.22, 1, .36, 1), background-color .3s, border-color .3s; }
+:is(:global([data-bars="away"]), :global([data-immersive]:not([data-peek]))) .head:not(:has([aria-expanded="true"], :focus-visible)) { transform: translateY(calc(-100% - 2px)); }
+@media (prefers-reduced-motion: reduce) { .head.head { transition: none; } }

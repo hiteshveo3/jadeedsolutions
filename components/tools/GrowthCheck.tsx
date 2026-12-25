@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   HugeiconsIcon,
@@ -12,7 +12,8 @@ import { siteConfig } from "@/lib/site";
 import {
   growthQuestions,
   growthServiceMeta,
-  scoreGrowth,
+  rankGrowth,
+  fixedQuoteHref,
   type GrowthServiceKey,
 } from "@/lib/growth-check";
 
@@ -21,12 +22,23 @@ export function GrowthCheck() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
 
+  /* On phones the AI launcher steps aside while a question is showing (chat.css, body.quiz-live). */
+  useEffect(() => {
+    document.body.classList.toggle("quiz-live", !done);
+    return () => document.body.classList.remove("quiz-live");
+  }, [done]);
+
   const total = growthQuestions.length;
   const current = growthQuestions[step];
   const progress = done ? 100 : Math.round((step / total) * 100);
 
-  const ranked = useMemo(() => scoreGrowth(answers), [answers]);
+  /* Ranked by fit with the visitor's own goal first (lib/growth-check.ts). Someone who chose fixed packages
+     is shown fixed services, not the revenue share; "Not sure" is shown both routes. */
+  const ranked = useMemo(() => rankGrowth(answers), [answers]);
+  const fixed = answers.model === "fixed";
+  const unsure = answers.model === "unsure";
   const top = ranked.filter((r) => r.score > 0).slice(0, 3);
+  const quoteKey = top.find((r) => r.key !== "partnership")?.key;
 
   function pick(answerId: string) {
     if (!current) return;
@@ -61,13 +73,13 @@ export function GrowthCheck() {
   const waHref = `${siteConfig.whatsappHref}?text=${encodeURIComponent(waText)}`;
 
   return (
-    <div className="md:rounded-[28px] md:border md:border-white/12 md:bg-white/[0.05] md:p-10">
+    <div className="md:rounded-[16px] md:border md:border-white/12 md:bg-white/[0.05] md:p-10">
       <div>
-        <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-[.15em]">
-          <span className="text-[#BEF70A]">{done ? "Your results" : `Question ${step + 1} of ${total}`}</span>
+        <div className="flex items-center justify-between text-xs font-medium">
+          <span className="text-[#0b1f10]">{done ? "Your results" : `Question ${step + 1} of ${total}`}</span>
           <span className="text-white/53">{progress}%</span>
         </div>
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/30">
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#0b1f10]/[0.06]">
           <div className="h-full rounded-full bg-white/[0.05] transition-[width] duration-300" style={{ width: `${progress}%` }} />
         </div>
       </div>
@@ -83,10 +95,10 @@ export function GrowthCheck() {
                   <button
                     type="button"
                     onClick={() => pick(a.id)}
-                    className="group flex w-full items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-white/[0.05] px-5 py-4 text-left font-semibold transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BEF70A]"
+                    className="group flex w-full items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-white/[0.05] px-5 py-4 text-left font-semibold transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1f10]"
                   >
                     <span>{a.label}</span>
-                    <HugeiconsIcon icon={ArrowRightIcon} size={18} className="shrink-0 text-[#BEF70A] transition-transform group-hover:translate-x-1" />
+                    <HugeiconsIcon icon={ArrowRightIcon} size={18} className="shrink-0 text-[#0b1f10] transition-transform group-hover:translate-x-1" />
                   </button>
                 </li>
               ))}
@@ -95,7 +107,7 @@ export function GrowthCheck() {
               <button
                 type="button"
                 onClick={() => setStep(step - 1)}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-white/63 transition-colors hover:text-[#BEF70A]"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/63 transition-colors hover:text-[#0b1f10]"
               >
                 <HugeiconsIcon icon={ArrowLeftIcon} size={16} />
                 Back
@@ -108,7 +120,7 @@ export function GrowthCheck() {
           <div>
             <h3 className="font-sans text-[28px] font-semibold leading-[1.1] tracking-[-.04em] sm:text-4xl">Your suggested focus</h3>
             <p className="mt-3 max-w-2xl leading-7 text-white/68">
-              Based on your answers — not a sales script. Pick what fits: we have separate packages for SEO, websites and apps, or full growth on £0 upfront and 10% of paid jobs.
+              {fixed ? "Based on your answers. You chose fixed packages, so these are separate fixed-price services, quoted before any work starts." : unsure ? "Based on your answers. You can have this as one Growth Partnership, paid from the revenue it helps bring in, or as fixed-price services quoted before any work starts." : "Based on your answers. We deliver it as one Growth Partnership, paid from the revenue it helps bring in."}
             </p>
 
             <ol className="mt-8 border-t border-white/[0.08]">
@@ -116,9 +128,10 @@ export function GrowthCheck() {
                 const meta = growthServiceMeta[item.key as GrowthServiceKey];
                 return (
                   <li key={item.key} className="flex gap-5 border-b border-white/[0.08] py-6">
-                    <span className="text-3xl font-semibold leading-none tracking-[-.05em] text-[#BEF70A]">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-3xl font-semibold leading-none tracking-[-.05em] text-[#0b1f10]" aria-hidden={item.tied || undefined}>{item.tied ? "=" : String(i + 1).padStart(2, "0")}</span>
                     <div>
-                      <Link href={meta.href} className="text-lg font-bold transition-colors hover:text-[#BEF70A]">{meta.label}</Link>
+                      {item.tied && <p className="text-xs font-medium text-white/63">Equal fit</p>}
+                      <Link href={meta.href} className="text-lg font-semibold transition-colors hover:text-[#0b1f10]">{meta.label}</Link>
                       <p className="mt-1 leading-7 text-white/68">{meta.blurb}</p>
                     </div>
                   </li>
@@ -131,22 +144,28 @@ export function GrowthCheck() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#BEF70A] px-5 text-sm font-semibold text-[#0B1F12] transition-colors hover:bg-[#ABDE09]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#a6e22e] px-5 text-sm font-medium text-[#0b1f10] transition-colors hover:bg-[#98d420]"
               >
                 <HugeiconsIcon icon={WhatsappIcon} size={18} />
                 WhatsApp my results
               </a>
-              <Link
-                href="/pricing#partnership-calculator"
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-[#BEF70A]/25 px-5 text-sm font-semibold text-[#BEF70A] transition-colors hover:bg-white/10"
-              >
-                See the 10% calculator
-              </Link>
+              {!fixed && (
+                <Link href="/apply?service=partnership"
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[#c9d4c5] px-5 text-sm font-semibold text-[#0b1f10] transition-colors hover:bg-white/10">
+                  Apply for the partnership
+                </Link>
+              )}
+              {(fixed || unsure) && (
+                <Link href={fixedQuoteHref(quoteKey)}
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-[#c9d4c5] px-5 text-sm font-semibold text-[#0b1f10] transition-colors hover:bg-white/10">
+                  {quoteKey === "app" ? "Get an app quote" : "Get a fixed quote"}
+                </Link>
+              )}
             </div>
             <button
               type="button"
               onClick={restart}
-              className="mt-6 text-sm font-bold text-white/63 transition-colors hover:text-[#BEF70A]"
+              className="mt-6 text-sm font-semibold text-white/63 transition-colors hover:text-[#0b1f10]"
             >
               Start over
             </button>

@@ -6,9 +6,9 @@ export const vsHostinger: Comparison = {
   competitor: "Hostinger & DIY builders",
   competitorShort: "DIY builder",
   h1: "Jadeed Solutions vs Hostinger (and DIY website builders)",
-  seoTitle: "Jadeed vs Hostinger & DIY Website Builders — What a Local Service Business Needs",
+  seoTitle: "Jadeed vs Hostinger and DIY site builders",
   seoDescription:
-    "DIY website builders like Hostinger, Wix and Squarespace versus a built-for-bookings website and local SEO: cost, time, speed, conversion, SEO and when doing it yourself is the right choice.",
+    "DIY builders like Hostinger, Wix and Squarespace or a website built for bookings: cost, time, speed, SEO, and when doing it yourself is the right choice.",
   published: "2026-07-26",
   updated: "2026-09-29",
   intro:
@@ -35,7 +35,7 @@ export const vsHostinger: Comparison = {
     ["Tracking", "Usually basic visitor analytics", "Calls, forms and WhatsApp tracked as conversions from launch"],
     ["Speed", "Varies with the template and add-ons", "Built to pass Core Web Vitals on mobile"],
     ["Ongoing growth", "Whatever you do yourself", "Monthly SEO, content and reporting, if you choose a plan"],
-    ["Up-front cost", "Low monthly subscription", "Starter websites from £199; SEO plans from £300 a month"],
+    ["Up-front cost", "Low monthly subscription", "No upfront fee for selected partners; a share of eligible revenue"],
   ],
   sections: [
     {
@@ -91,9 +91,9 @@ Everything is set up under your business’s own accounts — domain, hosting an
       body: `
 | | DIY builder | Jadeed |
 |---|---|---|
-| Money up front | Low — a monthly plan | Starter websites from £199, one-time |
+| Money up front | Low — a monthly plan | No upfront fee for selected partners |
 | Your time | Learning the builder, writing copy, taking photos, maintaining it | Supplying information and photos, reviewing drafts |
-| Ongoing cost | Subscription, plus your time | Hosting on your own account; optional SEO plan from £300 a month |
+| Ongoing cost | Subscription, plus your time | Hosting on your own account; a share of eligible revenue |
 | Time to launch | As fast as you can build it | Usually a few weeks for a focused site |
 | Growth after launch | Whatever you do yourself | Monthly SEO and reporting if you choose a plan |
 

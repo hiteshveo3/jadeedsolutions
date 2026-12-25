@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import Link from "next/link";
+import { useEffect, useState, useTransition } from "react";
 import { addLeadNote, assignLead, cancelCall, draftFollowUp, markCall, setLeadStatus } from "@/app/app/(dash)/actions";
 import { Icon } from "@/components/system/Icon";
 import { ErrorText, Select, field, primaryButton, secondaryButton } from "@/components/system/ui";
@@ -10,14 +11,53 @@ import { cn } from "@/lib/utils";
 /* Interactive pieces of the lead screens (from Jadeed Marketing). Each calls a Server Action
    and shows the action's own error message if it fails. */
 
+/** The order a lead moves in, with the words for the one button that moves it on. */
+const NEXT: Partial<Record<LeadStatus, { to: LeadStatus; label: string }>> = {
+  new: { to: "contacted", label: "I’ve contacted them" },
+  contacted: { to: "call_booked", label: "A call is booked" },
+  call_booked: { to: "audit_sent", label: "The audit is sent" },
+};
+
+/** The one main button on a lead: moves it to its next step, or makes it a client. */
+export function NextStepButton({ leadId, status, clientId, base }: { leadId: string; status: LeadStatus; clientId?: string; base: string }) {
+  const [error, setError] = useState("");
+  const [pending, start] = useTransition();
+  const next = NEXT[status];
+  if (clientId) return <Link href={`${base}/clients/${clientId}`} className="jd-btn">Open the client</Link>;
+  if (status === "lost") return null;
+  if (!next) return <Link href={`${base}/clients?fromLead=${leadId}`} className="jd-btn">Make them a client</Link>;
+  return (
+    <>
+      <button
+        type="button"
+        className="jd-btn"
+        disabled={pending}
+        onClick={() =>
+          start(async () => {
+            setError("");
+            const result = await setLeadStatus(leadId, next.to);
+            if (!result.ok) setError(result.error);
+          })
+        }
+      >
+        <Icon name="check" size={16} />
+        {pending ? "Saving…" : next.label}
+      </button>
+      <ErrorText error={error} />
+    </>
+  );
+}
+
 export function StatusControl({ leadId, status, compact = false }: { leadId: string; status: LeadStatus; compact?: boolean }) {
   const [value, setValue] = useState(status);
+  // The next-step button can move the lead too.
+  useEffect(() => setValue(status), [status]);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   return (
     <div className={cn(pending && "opacity-60")}>
       <Select
-        label="Status"
+        label="Where it stands"
         hideLabel={compact}
         value={value}
         options={(Object.keys(LEAD_STATUS_LABEL) as LeadStatus[]).map((s) => ({ value: s, label: LEAD_STATUS_LABEL[s] }))}
@@ -115,7 +155,7 @@ export function FollowUpDraft({ leadId, email }: { leadId: string; email?: strin
         <label className="sr-only" htmlFor={`purpose-${leadId}`}>
           What the email is for
         </label>
-        <input id={`purpose-${leadId}`} value={purpose} onChange={(event) => setPurpose(event.target.value)} maxLength={300} placeholder="What for? e.g. they missed the call, send the audit, check in" className={field} />
+        <input id={`purpose-${leadId}`} value={purpose} onChange={(event) => setPurpose(event.target.value)} maxLength={300} placeholder="What for? e.g. send the audit" className={field} />
         <button
           type="button"
           disabled={pending}
@@ -128,7 +168,7 @@ export function FollowUpDraft({ leadId, email }: { leadId: string; email?: strin
               else setError(result.error);
             });
           }}
-          className={cn(primaryButton, "shrink-0")}
+          className={cn(secondaryButton, "shrink-0")}
         >
           <Icon name="sparkles" size={16} />
           {pending ? "Writing…" : draft ? "Write again" : "Draft with AI"}
@@ -137,7 +177,7 @@ export function FollowUpDraft({ leadId, email }: { leadId: string; email?: strin
       <ErrorText error={error} />
       {draft ? (
         <div className="mt-3 space-y-2">
-          <input aria-label="Subject" value={draft.subject} onChange={(event) => setDraft({ ...draft, subject: event.target.value })} className={cn(field, "font-semibold")} />
+          <input aria-label="Subject" value={draft.subject} onChange={(event) => setDraft({ ...draft, subject: event.target.value })} className={field} />
           <textarea aria-label="Email" value={draft.body} onChange={(event) => setDraft({ ...draft, body: event.target.value })} rows={9} className={field} />
           <div className="flex flex-wrap gap-2">
             {mailto ? (
@@ -162,7 +202,7 @@ export function FollowUpDraft({ leadId, email }: { leadId: string; email?: strin
               {copied ? "Copied" : "Copy"}
             </button>
           </div>
-          <p className="text-xs text-white/45">A draft only: nothing is sent until you send it from your email.</p>
+          <p className="jd-note">A draft only: nothing is sent until you send it from your email.</p>
         </div>
       ) : null}
     </div>
@@ -188,7 +228,7 @@ export function CallActions({ bookingId, past }: { bookingId: string; past: bool
     <div className="mt-3">
       {confirming ? (
         <div className="space-y-2">
-          <label className="block text-sm font-semibold text-white" htmlFor={`reason-${bookingId}`}>
+          <label className="block text-sm text-[#4a544a]" htmlFor={`reason-${bookingId}`}>
             Reason (goes in the email to them)
           </label>
           <input id={`reason-${bookingId}`} value={reason} onChange={(event) => setReason(event.target.value)} maxLength={300} placeholder="e.g. Sameer is travelling that day" className={field} />

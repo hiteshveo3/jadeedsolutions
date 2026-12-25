@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">Gift</title><g transform="scale(2)" stroke="#0b1f10" fill="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+    <circle fill="#2e7d3c" stroke="none" cx="37" cy="85.5" r="23.4"/>
+    <path d="M28 75 50.7 62 43 34c-.9-3.8 3-5 4.4-1.2l5.5 14.8-4.4-19.5c-1.1-4.5 3.6-5.8 4.9-1.1l5 18.3-2.3-21c-.5-5.1 4.7-5.8 5.4-.8l3.1 21.6c.8-7 4.5-13.6 10-16.6 4-2.2 11-2.1 13 .7 2.3 3.1-.4 4.9-3.8 4.7-7.1-.5-10.3 6.9-10.3 14.6 0 8.8 2.3 14.8 10.3 14.8 4.7 0 9.9-2.6 13.4-1.2 4.6 1.8 1.6 5-2.1 6.7L61.7 82.3 43.4 96Z"/>
+    <path fill="#0b1f10" d="m14.3 86.5 18.5-11.7 13.6 20.7-15 12.1c-9.7-2.3-16.7-11.1-17.1-21.1z"/>
+    <path fill="none" d="M94.4 32.4c-3.8-8.2-8.4-12.1-11.7-9.6-3.9 3.1-.9 8.8 11.7 9.6Zm0 0c3.8-8.7 8.1-14.7 12.1-11.1 4 3.6 1.2 9.9-12.1 11.1Z"/>
+    <path d="M78.9 38.1h31.2v22H78.9z"/>
+    <path d="M77 32.4h35v7.1H77z"/>
+    <path fill="#2e7d3c" stroke="none" d="M90 33.1h8.6v5.7H90zm0 7.1h8.6v19.2H90z"/>
+  </g></svg>

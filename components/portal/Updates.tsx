@@ -3,8 +3,7 @@
 import { useState, useTransition } from "react";
 import { postUpdate } from "@/app/app/(dash)/portal-actions";
 import { Icon } from "@/components/system/Icon";
-import { Label } from "@/components/system/Page";
-import { Chip, Notice, RichText, Select, card, field, primaryButton } from "@/components/system/ui";
+import { Notice, RichText, Select, field, primaryButton } from "@/components/system/ui";
 import type { WorkUpdate } from "@/lib/system/types";
 import { cn } from "@/lib/utils";
 import { Attachments, FileLink, useUploads } from "./ui";
@@ -46,11 +45,9 @@ export function UpdateComposer({ clientId }: { clientId: string }) {
       className="space-y-3"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Type" className="flex gap-1.5">
+        <div role="group" aria-label="Type" className="jd-seg min-w-[260px] flex-1 sm:flex-none">
           {(["update", "report"] as const).map((value) => (
-            <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)} className={cn("min-h-9 rounded-full px-3.5 text-sm font-semibold transition-colors", kind === value ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.07] text-white/75 hover:bg-white/[0.11]")}>
-              {value === "update" ? "Work update" : "Monthly report"}
-            </button>
+            <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)}>{value === "update" ? "Work update" : "Monthly report"}</button>
           ))}
         </div>
         <Select label="Area" hideLabel value={area} options={AREAS.map((a) => ({ value: a, label: a }))} onChange={setArea} className="w-52" />
@@ -58,19 +55,19 @@ export function UpdateComposer({ clientId }: { clientId: string }) {
       <label className="sr-only" htmlFor="update-title">
         Title
       </label>
-      <input id="update-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={140} placeholder="e.g. Two new area pages are live" className={cn(field, "font-semibold")} />
+      <input id="update-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={140} placeholder="e.g. Two new area pages are live" className={field} />
       <div className="grid gap-3 lg:grid-cols-3">
-        <label className="block text-sm font-semibold text-[#BEF70A]">
+        <label className="block text-sm text-[#4a544a]">
           What we did
-          <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} maxLength={8000} placeholder="Built pages for Bromley and Sutton." className={cn(field, "mt-1.5 font-normal")} />
+          <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={4} maxLength={8000} placeholder="Built pages for Bromley and Sutton." className={cn(field, "mt-1.5")} />
         </label>
-        <label className="block text-sm font-semibold text-[#BEF70A]">
+        <label className="block text-sm text-[#4a544a]">
           Why
-          <textarea value={why} onChange={(e) => setWhy(e.target.value)} rows={4} maxLength={2000} placeholder="People search by area, and you had no page for either." className={cn(field, "mt-1.5 font-normal")} />
+          <textarea value={why} onChange={(e) => setWhy(e.target.value)} rows={4} maxLength={2000} placeholder="People search by area, and you had no page for either." className={cn(field, "mt-1.5")} />
         </label>
-        <label className="block text-sm font-semibold text-[#BEF70A]">
+        <label className="block text-sm text-[#4a544a]">
           What&apos;s next
-          <textarea value={next} onChange={(e) => setNext(e.target.value)} rows={4} maxLength={2000} placeholder="Add photos from local jobs there." className={cn(field, "mt-1.5 font-normal")} />
+          <textarea value={next} onChange={(e) => setNext(e.target.value)} rows={4} maxLength={2000} placeholder="Add photos from local jobs there." className={cn(field, "mt-1.5")} />
         </label>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -80,92 +77,65 @@ export function UpdateComposer({ clientId }: { clientId: string }) {
           {pending ? "Posting…" : "Post to the client"}
         </button>
       </div>
-      <p className="text-xs text-white/45">Plain words, no jargon. Written by you — Jadeed AI never writes client updates.</p>
+      <p className="jd-note">Plain words, written by you. Jadeed AI never writes client updates.</p>
       <Notice text={notice} tone={notice.startsWith("Posted") ? "good" : "neutral"} />
     </form>
   );
 }
 
-function Parts({ update, large = false }: { update: WorkUpdate; large?: boolean }) {
+function Parts({ update }: { update: WorkUpdate }) {
   const parts = [
     ["What we did", update.body],
     ["Why", update.why],
-    ["What's next", update.next],
+    ["What’s next", update.next],
   ].filter((part): part is [string, string] => Boolean(part[1]));
   return (
-    <div className={cn("grid gap-4", parts.length > 1 && "sm:grid-cols-2 lg:grid-cols-3")}>
-      {parts.map(([heading, text]) => (
-        <div key={heading} className="min-w-0">
-          <p className="text-xs font-bold text-[#BEF70A]">{heading}</p>
-          <RichText text={text} allowExternal className={cn("mt-1.5 leading-relaxed text-white/85", large ? "text-[15px]" : "text-sm")} />
-        </div>
-      ))}
-    </div>
+    <>
+      <ol className="jd-flow">
+        {parts.map(([heading, text], index) => (
+          <li key={heading} data-s={heading === "What we did" ? "done" : undefined}>
+            <i>{heading === "What we did" ? <Icon name="check" size={14} /> : index + 1}</i>
+            <div>
+              <h3>{heading}</h3>
+              <RichText text={text} allowExternal className="mt-1 max-w-[68ch] text-[15px] leading-relaxed text-[#4a544a]" />
+            </div>
+          </li>
+        ))}
+      </ol>
+      {update.attachments?.length ? (
+        <div className="mt-5 flex flex-wrap gap-2">{update.attachments.map((file) => <FileLink key={file.id} file={file} />)}</div>
+      ) : null}
+    </>
   );
 }
 
-/** The newest update as a large card (098 B); earlier ones as a list that opens in place. */
+const meta = (update: WorkUpdate) => [update.area, update.kind === "report" ? "Monthly report" : null, update.createdByName].filter(Boolean).join(" · ");
+
+/** The newest update in full, as three steps; earlier ones open in place. */
 export function UpdateList({ updates, empty }: { updates: WorkUpdate[]; empty: string }) {
   const [open, setOpen] = useState<string | null>(null);
-  if (!updates.length) return <p className={cn(card, "p-8 text-center text-sm text-white/55")}>{empty}</p>;
+  if (!updates.length) return <p className="jd-card jd-empty !px-5">{empty}</p>;
   const [latest, ...earlier] = updates;
   return (
-    <div className="space-y-4">
-      <article className={cn(card, "p-5 sm:p-7")}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Chip on>New</Chip>
-            {latest.area ? <Chip>{latest.area}</Chip> : null}
-            {latest.kind === "report" ? <Chip>Monthly report</Chip> : null}
-          </div>
-          <span className="text-xs text-white/45">
-            {day(latest.createdAt)}
-            {latest.createdByName ? ` · ${latest.createdByName}` : ""}
-          </span>
-        </div>
-        <h2 className="mt-4 text-[24px] leading-tight tracking-[-0.03em] text-white sm:text-[28px]">{latest.title}</h2>
-        <div className="mt-5">
-          <Parts update={latest} large />
-        </div>
-        {latest.attachments?.length ? (
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {latest.attachments.map((file) => (
-              <FileLink key={file.id} file={file} />
-            ))}
-          </div>
-        ) : null}
+    <div className="jd-stack">
+      <article className="jd-card jd-pad">
+        <p className="jd-meta"><span className="g">{meta(latest)}</span><time dateTime={latest.createdAt}>{day(latest.createdAt)}</time></p>
+        <h2 className="mb-5 mt-1 text-[20px] !leading-snug lg:text-[22px]">{latest.title}</h2>
+        <Parts update={latest} />
       </article>
-
       {earlier.length ? (
-        <section className={card}>
-          <Label className="px-5 pt-4">Earlier updates</Label>
-          <ul className="mt-1 divide-y divide-white/[0.06]">
+        <section className="jd-card jd-list" aria-label="Earlier updates">
+          <ul className="jd-rows">
             {earlier.map((update) => {
               const isOpen = open === update.id;
               return (
                 <li key={update.id}>
-                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : update.id)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-white/[0.03]">
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-white">{update.title}</span>
-                      <span className="block text-xs text-white/45">{[update.area, update.kind === "report" ? "Monthly report" : null, update.createdByName].filter(Boolean).join(" · ")}</span>
-                    </span>
-                    <span className="flex shrink-0 items-center gap-2 text-xs text-white/45">
-                      {day(update.createdAt)}
-                      <Icon name="chevronDown" size={15} className={cn("transition-transform", isOpen && "rotate-180")} />
-                    </span>
+                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : update.id)} className="jd-row">
+                    <span className="g"><span className="wrap">{update.title}</span><small>{meta(update)}</small></span>
+                    <time dateTime={update.createdAt}>{day(update.createdAt)}</time>
+                    <Icon name="chevronDown" size={18} className={cn("end transition-transform", isOpen && "rotate-180")} />
                   </button>
-                  {isOpen ? (
-                    <div className="px-5 pb-5">
-                      <Parts update={update} />
-                      {update.attachments?.length ? (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {update.attachments.map((file) => (
-                            <FileLink key={file.id} file={file} />
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : null}
+                  {isOpen ? <div className="pb-5 pt-2"><Parts update={update} /></div> : null}
                 </li>
               );
             })}

@@ -4,9 +4,9 @@ import { siteConfig } from "@/lib/site";
 import { ButtonLink, FeatureGrid, LinkRows, PageHero, Section, SectionHeader } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "Guides — Grow Local Service Businesses Online",
+  title: "Guides for local service businesses",
   description:
-    "Practical guides for plumbers, cleaners and local services: websites, Google growth, apps, ads and when a 10% partnership fits.",
+    "Practical guides for plumbers, cleaners and local services: websites, Google growth, apps, ads and when a Growth Partnership fits.",
   alternates: { canonical: `${siteConfig.url}/guides` },
 };
 
@@ -15,7 +15,7 @@ export default function GuidesHubPage() {
     <>
       <PageHero
         eyebrow="Guides"
-        title={<>Growth guides for<span className="block text-[#BEF70A]">local service owners.</span></>}
+        title={<>Growth guides for<span className="block text-[#0b1f10]">local service owners.</span></>}
         lead="Plain-English playbooks covering your website, Google visibility, apps and ads — and how to choose the right package for your stage."
         actions={<ButtonLink href="/tools/growth-check">Take the free Growth Check</ButtonLink>}
       />
@@ -44,7 +44,7 @@ export default function GuidesHubPage() {
             items={[
               { href: "/blog", label: "Blog", description: "In-depth SEO, website and growth articles." },
               { href: "/industries", label: "Industries", description: "Playbooks and city pages for your trade." },
-              { href: "/pricing", label: "Pricing", description: "Fixed packages or 10% of paid jobs." },
+              { href: "/pricing", label: "Pricing", description: "Fixed packages or up to 10% of eligible revenue." },
             ]}
           />
         </div>

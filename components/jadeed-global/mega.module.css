@@ -1,0 +1,66 @@
+/* Mega menu + mobile navigation. The panels follow the AFS Removals mega menu (owner, 22 Dec 2026) in Jadeed's
+   colours; everything reads the header's --bar-* values, so the open menu is dark over a dark section. */
+
+/* ---------- desktop triggers ---------- */
+.nav { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 15px; font-weight: 500; }
+.top { display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 11px; border: 0; border-radius: 9px; background: transparent; color: var(--bar-ink, #3f4a3f); font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.top:hover, .top[aria-expanded="true"] { background: var(--bar-hover, #f4f6ef); color: var(--bar-ink, #0b1f10); }
+.top[aria-current="page"] { background: var(--bar-on, #e6ecdc); color: var(--bar-ink, #0b1f10); }
+.top:focus-visible, .panel a:focus-visible, .mobile a:focus-visible, .mobile button:focus-visible { outline: 2px solid var(--bar-focus, #2e7d3c); outline-offset: 2px; }
+.chev { transition: transform .15s ease; opacity: .7; }
+.top[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+/* ---------- panel: one full-width sheet whose height rolls, as on AFS ---------- */
+.scrim { position: absolute; inset: 100% 0 auto; z-index: 44; height: 100vh; background: rgba(5,18,9,.42); animation: fade .2s ease; }
+.panel { position: absolute; inset: 100% 0 auto; z-index: 45; overflow: hidden; visibility: hidden; opacity: 0; background: var(--bar-bg, #fff); color: var(--bar-ink, #0b1f10); transition: height .4s cubic-bezier(.22,1,.36,1), opacity .2s ease, visibility .4s; }
+.panel[data-open] { visibility: visible; opacity: 1; transition: height .4s cubic-bezier(.22,1,.36,1), opacity .2s ease; }
+.panel > [data-enter]:not([hidden]) { animation: first .4s cubic-bezier(.22,1,.36,1) both; }
+.panel > [data-enter="right"]:not([hidden]) { animation-name: right; }
+.panel > [data-enter="left"]:not([hidden]) { animation-name: left; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes first { from { opacity: 0; transform: translate3d(0,-25px,0); } }
+@keyframes right { from { opacity: 0; transform: translate3d(70px,0,0); } }
+@keyframes left { from { opacity: 0; transform: translate3d(-70px,0,0); } }
+
+/* the same container as the bar above it, so the first column starts under the logo */
+.inner { display: grid; grid-template-columns: 200px minmax(0,1fr) 260px; gap: 32px; width: min(1240px, 100% - 2 * clamp(20px, 4vw, 40px)); margin-inline: auto; padding: clamp(20px, 4.6vh, 44px) 0; }
+.small { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.3; opacity: .72; }
+.over { display: flex; flex-direction: column; align-items: flex-start; padding-right: 24px; border-right: 1px solid var(--bar-line, #e3e7dc); }
+.overTitle { margin: 14px 0 0; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+.lead { margin: 8px 0 18px; font-size: 14px; line-height: 1.55; opacity: .82; white-space: normal; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.cols .small { padding: 0 10px 12px; border-bottom: 1px solid var(--bar-line, #e3e7dc); }
+.rows { display: grid; gap: clamp(0px, .7vh, 6px); margin: 10px 0 0; padding: 0; list-style: none; }
+.panel .row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: clamp(6px, 1.1vh, 11px) 10px; border-radius: 12px; color: inherit; font-size: 16px; font-weight: 400; line-height: 1.35; white-space: normal; text-decoration: none; transition: background-color .2s ease; }
+.panel .row:hover, .panel .row[aria-current="page"] { background: var(--bar-hover, #f4f6ef); color: inherit; }
+.row svg { flex: none; color: var(--mega-icon, #2e7d3c); }
+.panel .more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; padding: 0; background: none; color: inherit; font-size: 16px; font-weight: 500; text-decoration: none; }
+.panel .more:hover { background: none; color: var(--mega-icon, #2e7d3c); }
+.more svg, .askBtn svg { transition: transform .2s ease; }
+.more:hover svg, .askBtn:hover svg { transform: translateX(3px); }
+.ask { display: flex; flex-direction: column; padding: 22px; border-radius: 20px; background: var(--mega-card, #143c1f); color: #f4f7ee; }
+.askTitle { margin: 14px 0 0; font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; white-space: normal; }
+.askText { margin: 8px 0 18px; color: #d3dfcc; font-size: 14px; line-height: 1.55; white-space: normal; }
+.askBtn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin-top: auto; border: 0; border-radius: 12px; background: #a6e22e; color: #0b1f10; font: 500 16px var(--font-sans), "Satoshi", sans-serif; cursor: pointer; transition: background-color .2s ease; }
+.askBtn:hover { background: #98d420; }
+.askBtn:focus-visible { outline: 2px solid var(--bar-focus, #2e7d3c); outline-offset: 2px; }
+:global([data-dark]) .panel { --mega-icon: #a6e22e; --mega-card: rgba(255,255,255,.08); }
+
+/* ---------- mobile ---------- */
+.mobile { width: min(1240px, 100% - 2 * clamp(20px, 4vw, 40px)); margin: 0 auto; padding: 8px 0 20px; }
+.mList { margin: 0; padding: 0; list-style: none; }
+.mList > li { border-bottom: 1px solid #e3e7dc; }
+.mRow { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; padding: 0 4px; border: 0; background: none; color: #0b1f10; font: 500 17px var(--font-sans), "Satoshi", sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.mRow svg { color: #5a6156; }
+.mSub { display: grid; margin: 0 0 10px; padding: 0; list-style: none; }
+.mSub[hidden] { display: none; }
+.mSub a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #3f4a3f; font-size: 16px; text-decoration: none; }
+.mSub a:hover { background: #f4f6ef; color: #0b1f10; }
+.mFoot { display: grid; gap: 14px; margin-top: 18px; }
+.mCta { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 10px; background: #a6e22e; color: #0b1f10; font-weight: 500; text-decoration: none; }
+.mSecondary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 15px; }
+.mSecondary a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #3f4a3f; text-decoration: underline; text-decoration-color: rgba(11,31,16,.25); text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .panel, .panel[data-open], .chev, .top, .row, .more svg, .askBtn svg { transition: none; } .scrim, .panel > [data-enter]:not([hidden]) { animation: none; } }
+
+.nav .top { padding: 0 11px; }

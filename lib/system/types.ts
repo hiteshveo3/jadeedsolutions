@@ -91,6 +91,7 @@ export type PreferredCall = {
 
 export type Lead = {
   id: string;
+  kind?: "application" | "audit" | "contact";
   source: LeadSource;
   status: LeadStatus;
   score: LeadScore;
@@ -117,6 +118,8 @@ export type Lead = {
     currency?: string;
     /** The monthly budget range they picked. */
     budget?: string;
+    /** Self-reported monthly turnover on a partnership application. */
+    revenue?: string;
   };
   goal: { notes?: string; preferredCall?: PreferredCall };
   /** A and B leads may book a call from their audit page. */
@@ -256,6 +259,10 @@ export const CHAT_OUTCOME_LABEL: Record<ChatOutcome, string> = {
 };
 
 export type ChatMessageRecord = {
+  /** Set on replies, so the visitor's vote lands on the right one. */
+  id?: string;
+  /** The visitor's thumbs up or down on a reply. */
+  vote?: "up" | "down";
   role: "user" | "assistant";
   text: string;
   /** Plain notes for what was shown with an assistant reply (sources, "talk to Sameer"). */
@@ -397,6 +404,19 @@ export type ResultEntry = {
   feeCents?: number;
   invoiceId?: string;
   notes?: string;
+  /** "How did you find us?" (see HOW_FOUND in lib/partnership.ts). */
+  howFound?: string;
+  /** The client's own invoice or quotation number for this customer (proof the job was paid). */
+  proofRef?: string;
+  /** Qualified / to review / not billable. Only qualified jobs reach a statement. */
+  qualification?: "qualified" | "review" | "not_qualified";
+  qualificationNote?: string;
+  /** True once an admin has settled the qualification by hand; saving the row no longer re-assesses it. */
+  qualificationManual?: boolean;
+  /** Set when the client disputes the line on a statement; keeps it off the invoice. */
+  disputed?: boolean;
+  disputeNote?: string;
+  statementId?: string;
   createdBy: string;
   createdByRole: "team" | "client";
   createdAt: string;
@@ -463,7 +483,7 @@ export type Proposal = {
   sections: { heading: string; body: string }[];
   /** Key terms as short label/value pairs (Design Lab idea 097 A): Upfront, Fee, Term, Territory. */
   keyTerms?: { label: string; value: string }[];
-  /** Plain words, e.g. "£0 upfront, 10% of each paid invoice". */
+  /** Plain words, e.g. "no setup fee, 10% of each paid invoice". */
   price?: string;
   terms?: string;
   status: ProposalStatus;
@@ -512,6 +532,46 @@ export type Invoice = {
   markedPaidBy?: string;
   proofs?: (FileRef & { uploadedBy: string; at: string })[];
   notes?: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type StatementStatus = "sent" | "accepted" | "auto_accepted" | "invoiced";
+
+export const STATEMENT_STATUS_LABEL: Record<StatementStatus, string> = {
+  sent: "Waiting for review",
+  accepted: "Accepted",
+  auto_accepted: "Accepted (no objection)",
+  invoiced: "Invoiced",
+};
+
+export type StatementLine = {
+  resultId: string;
+  customer: string;
+  service?: string;
+  paidOn: string;
+  paidCents: number;
+  feeCents: number;
+  proofRef?: string;
+  disputed?: boolean;
+  disputeNote?: string;
+};
+
+/** The monthly list of paid jobs we want to invoice. The client has a few days to say a line is wrong. */
+export type Statement = {
+  id: string;
+  clientId: string;
+  clientName: string;
+  /** YYYY-MM it was sent in. */
+  period: string;
+  lines: StatementLine[];
+  totalCents: number;
+  currency: string;
+  status: StatementStatus;
+  /** YYYY-MM-DD: when silence counts as acceptance. */
+  reviewUntil: string;
+  invoiceId?: string;
+  createdBy: string;
   createdAt: string;
   updatedAt: string;
 };

@@ -11,7 +11,7 @@ import { HugeiconsIcon, LinkIcon, SearchIcon, SparklesIcon, StarIcon, TargetIcon
 
 const money = (n: number, symbol: string) => `${symbol}${Math.round(n).toLocaleString("en-GB")}`;
 const short = (n: number, symbol: string) => (n >= 1000 ? `${symbol}${Math.round(n / 1000)}k` : `${symbol}${n}`);
-const chip = (on: boolean) => `h-8 rounded-full px-3.5 text-xs font-semibold transition-colors ${on ? "bg-[#BEF70A] text-[#0B1F12]" : "border border-white/[0.08] bg-white/[0.06] text-[#0B1F12] hover:bg-white/[0.09]"}`;
+const chip = (on: boolean) => `h-8 rounded-full px-3.5 text-xs font-semibold transition-colors ${on ? "bg-[#e6ecdc] text-[#0b1f10]" : "border border-white/[0.08] bg-white/[0.06] text-[#0b1f10] hover:bg-white/[0.09]"}`;
 
 /* ── 022 B: success fee with an upper limit — big number, slider, chart ── */
 export function SuccessFeeChart({
@@ -45,8 +45,8 @@ export function SuccessFeeChart({
   return (
     <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[.9fr_1.1fr]">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[.14em] text-white/55">Success fee</p>
-        <p className="mt-2 text-[64px] font-semibold leading-none tracking-[-.06em] text-[#BEF70A] tabular-nums" aria-live="polite">{money(fee(v), symbol)}</p>
+        <p className="text-[11px] font-semibold tracking-[.14em] text-white/55">Success fee</p>
+        <p className="mt-2 text-[64px] font-semibold leading-none tracking-[-.06em] text-[#0b1f10] tabular-nums" aria-live="polite">{money(fee(v), symbol)}</p>
         <p className="mt-3 text-sm text-white/70">
           on a <b className="text-white tabular-nums">{money(v, symbol)}</b> {basis}
         </p>
@@ -73,12 +73,12 @@ export function SuccessFeeChart({
         </p>
       </div>
       <svg viewBox="0 0 300 150" className="block h-auto w-full" role="img" aria-label={`Success fee rises at ${percent}% and stops at ${money(cap, symbol)}`}>
-        <g stroke="rgba(255,255,255,0.12)">
+        <g stroke="rgba(11, 31, 16, 0.12)">
           {[0, 1, 2, 3].map((k) => (
             <line key={k} x1={34} x2={294} y1={130 - k * 40} y2={130 - k * 40} />
           ))}
         </g>
-        <g fill="rgba(255,255,255,0.5)" fontSize={8} fontFamily="var(--font-sans)">
+        <g fill="rgba(11, 31, 16, 0.5)" fontSize={8} fontFamily="var(--font-sans)">
           {[0, 1, 2, 3].map((k) => (
             <text key={k} x={2} y={133 - k * 40}>{short((yMax / 3) * k, symbol)}</text>
           ))}
@@ -86,14 +86,14 @@ export function SuccessFeeChart({
             <text key={k} x={X((max / 3) * k) - (k === 3 ? 16 : k ? 8 : 0)} y={146}>{short((max / 3) * k, symbol)}</text>
           ))}
         </g>
-        {vCap < max && <path d={`M${X(vCap)} ${Y(cap)}L${X(dashEnd)} ${Y(dashEnd * rate)}`} stroke="rgba(255,255,255,0.35)" strokeDasharray="4 4" fill="none" />}
-        <path d={line} stroke="#BEF70A" strokeWidth={2.4} fill="none" />
+        {vCap < max && <path d={`M${X(vCap)} ${Y(cap)}L${X(dashEnd)} ${Y(dashEnd * rate)}`} stroke="rgba(11, 31, 16, 0.35)" strokeDasharray="4 4" fill="none" />}
+        <path d={line} stroke="#2e7d3c" strokeWidth={2.4} fill="none" />
         {vCap < max && (
-          <text x={Math.min(X(vCap) + 8, 200)} y={Y(cap) - 6} fontSize={8.5} fontWeight={700} fill="#EEF2E7" fontFamily="var(--font-sans)">
+          <text x={Math.min(X(vCap) + 8, 200)} y={Y(cap) - 6} fontSize={8.5} fontWeight={700} fill="#0b1f10" fontFamily="var(--font-sans)">
             Cap: {money(cap, symbol)} per contract
           </text>
         )}
-        <circle cx={X(v)} cy={Y(fee(v))} r={6} fill="#BEF70A" stroke="#06301D" strokeWidth={2} style={{ transition: "cx .2s, cy .2s" }} />
+        <circle cx={X(v)} cy={Y(fee(v))} r={6} fill="#2e7d3c" stroke="#ffffff" strokeWidth={2} style={{ transition: "cx .2s, cy .2s" }} />
       </svg>
     </div>
   );
@@ -123,13 +123,13 @@ export function ContractPayback({ contractValue, monthlyFee, symbol = "£", labe
   return (
     <div ref={ref}>
       <div className="text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[.14em] text-white/55">One {money(contractValue, symbol)} {label} pays for</p>
-        <p className="mt-2 text-[56px] font-semibold leading-none tracking-[-.06em] text-[#BEF70A] tabular-nums sm:text-[72px]">{months} months</p>
+        <p className="text-[11px] font-semibold tracking-[.14em] text-white/55">One {money(contractValue, symbol)} {label} pays for</p>
+        <p className="mt-2 text-[56px] font-semibold leading-none tracking-[-.06em] text-[#0b1f10] tabular-nums sm:text-[72px]">{months} months</p>
         <p className="mt-2 text-sm text-white/70">of a {money(monthlyFee, symbol)} monthly fee</p>
       </div>
       <div className="mx-auto mt-6 grid max-w-[560px] grid-cols-[repeat(auto-fill,minmax(22px,1fr))] gap-1.5" aria-hidden="true">
         {Array.from({ length: months }, (_, i) => (
-          <i key={i} className={`block h-[22px] rounded-[6px] transition-colors duration-300 ${i < lit ? "bg-[#BEF70A]" : "bg-white/[0.1]"}`} />
+          <i key={i} className={`block h-[22px] rounded-[6px] transition-colors duration-300 ${i < lit ? "bg-[#e6ecdc]" : "bg-white/[0.1]"}`} />
         ))}
       </div>
       <p className="mt-4 text-center text-xs text-white/50">
@@ -150,7 +150,7 @@ export function CompetitorTabs({ rivals, you, youLabel = "You", note }: { rivals
     <div>
       <div role="tablist" aria-label="Competitors" className="flex flex-wrap gap-2">
         {rivals.map((x, k) => (
-          <button key={x.name} type="button" role="tab" aria-selected={k === i} onClick={() => setI(k)} className={`h-9 rounded-full px-4 text-sm font-semibold transition-colors ${k === i ? "bg-[#BEF70A] text-[#0B1F12]" : "border border-white/[0.08] bg-white/[0.06] text-[#0B1F12] hover:bg-white/[0.09]"}`}>
+          <button key={x.name} type="button" role="tab" aria-selected={k === i} onClick={() => setI(k)} className={`h-9 rounded-full px-4 text-sm font-semibold transition-colors ${k === i ? "bg-[#e6ecdc] text-[#0b1f10]" : "border border-white/[0.08] bg-white/[0.06] text-[#0b1f10] hover:bg-white/[0.09]"}`}>
             {x.name}
           </button>
         ))}
@@ -162,7 +162,7 @@ export function CompetitorTabs({ rivals, you, youLabel = "You", note }: { rivals
           </div>
         )}
         <div>
-          <p className="text-xl font-bold tracking-[-.02em]">{r.name}</p>
+          <p className="text-xl font-semibold tracking-[-.02em]">{r.name}</p>
           {r.url && <p className="text-sm text-white/55">{r.url}</p>}
           <dl className="mt-4 grid grid-cols-3 gap-2.5">
             {[["Authority", r.authority], ["Linking sites", r.linking], ["Backlinks", r.backlinks]].map(([l, n]) => (
@@ -176,11 +176,11 @@ export function CompetitorTabs({ rivals, you, youLabel = "You", note }: { rivals
             {[[r.name, r.linking, false], [youLabel, you.linking, true]].map(([l, n, me]) => (
               <div key={String(l)}>
                 <div className="flex justify-between">
-                  <span className={me ? "font-bold text-[#BEF70A]" : "text-white/70"}>{l} · linking sites</span>
+                  <span className={me ? "font-semibold text-[#0b1f10]" : "text-white/70"}>{l} · linking sites</span>
                   <b className="tabular-nums">{n}</b>
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/[0.1]">
-                  <i className={`block h-full rounded-full transition-[width] duration-500 ${me ? "bg-[#BEF70A]" : "bg-white/45"}`} style={{ width: `${(Number(n) / top) * 100}%` }} />
+                  <i className={`block h-full rounded-full transition-[width] duration-500 ${me ? "bg-[#e6ecdc]" : "bg-white/45"}`} style={{ width: `${(Number(n) / top) * 100}%` }} />
                 </div>
               </div>
             ))}
@@ -202,23 +202,23 @@ export function YouVsLeader({ metrics, youLabel = "You", leaderLabel = "Market l
     <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[.95fr_1.05fr]">
       <div className="grid gap-1" role="tablist" aria-label="Metrics">
         {metrics.map((x, i) => (
-          <button key={x.label} type="button" role="tab" aria-selected={i === k} onClick={() => setK(i)} className={`flex items-center gap-3 rounded-[14px] px-3.5 py-2.5 text-left transition-colors ${i === k ? "bg-[#BEF70A]/[0.1] text-white" : "text-white/75 hover:bg-white/[0.05]"}`}>
-            <HugeiconsIcon icon={x.icon} size={20} className="text-[#BEF70A]" />
+          <button key={x.label} type="button" role="tab" aria-selected={i === k} onClick={() => setK(i)} className={`flex items-center gap-3 rounded-[14px] px-3.5 py-2.5 text-left transition-colors ${i === k ? "bg-[#f4f6ef] text-white" : "text-white/75 hover:bg-white/[0.05]"}`}>
+            <HugeiconsIcon icon={x.icon} size={20} className="text-[#0b1f10]" />
             <span className="flex-1 text-[15px] font-semibold">{x.label}</span>
             <span className="text-xs tabular-nums text-white/55">{x.you} → {x.leader}</span>
           </button>
         ))}
       </div>
-      <div key={m.label} role="tabpanel" className="rounded-[22px] border border-white/[0.08] bg-white/[0.06] p-6 motion-safe:animate-[rise_.45s_ease_both]">
-        <p className="text-[11px] font-bold uppercase tracking-[.14em] text-white/55">{m.label}</p>
+      <div key={m.label} role="tabpanel" className="rounded-[16px] border border-white/[0.08] bg-white/[0.06] p-6 motion-safe:animate-[rise_.45s_ease_both]">
+        <p className="text-[11px] font-semibold tracking-[.14em] text-white/55">{m.label}</p>
         {[[leaderLabel, m.leader, false], [youLabel, m.you, true]].map(([l, n, me]) => (
           <div key={String(l)} className="mt-5">
             <div className="flex items-end justify-between">
-              <span className={`text-sm ${me ? "font-bold text-[#BEF70A]" : "text-white/70"}`}>{l}</span>
+              <span className={`text-sm ${me ? "font-semibold text-[#0b1f10]" : "text-white/70"}`}>{l}</span>
               <b className="text-[30px] font-semibold leading-none tracking-[-.04em] tabular-nums">{n}</b>
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.1]">
-              <i className={`block h-full rounded-full transition-[width] duration-500 ${me ? "bg-[#BEF70A]" : "bg-white/45"}`} style={{ width: `${Math.max(2, (Number(n) / Math.max(m.leader, m.you)) * 100)}%` }} />
+              <i className={`block h-full rounded-full transition-[width] duration-500 ${me ? "bg-[#e6ecdc]" : "bg-white/45"}`} style={{ width: `${Math.max(2, (Number(n) / Math.max(m.leader, m.you)) * 100)}%` }} />
             </div>
           </div>
         ))}
@@ -249,14 +249,14 @@ const SAMPLE_GAPS: readonly GapMetric[] = [
 export function SampleAudit() {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <div className="rounded-[26px] border border-white/[0.08] bg-white/[0.04] p-6 sm:p-8">
-        <p className="text-[11px] font-bold uppercase tracking-[.14em] text-white/55">Who ranks today · sample</p>
+      <div className="rounded-[16px] border border-white/[0.08] bg-white/[0.04] p-6 sm:p-8">
+        <p className="text-[11px] font-semibold tracking-[.14em] text-white/55">Who ranks today · sample</p>
         <div className="mt-5">
           <CompetitorTabs rivals={SAMPLE_RIVALS} you={{ linking: 18 }} />
         </div>
       </div>
-      <div className="rounded-[26px] border border-white/[0.08] bg-white/[0.04] p-6 sm:p-8">
-        <p className="text-[11px] font-bold uppercase tracking-[.14em] text-white/55">You vs the leader · sample — tap a number</p>
+      <div className="rounded-[16px] border border-white/[0.08] bg-white/[0.04] p-6 sm:p-8">
+        <p className="text-[11px] font-semibold tracking-[.14em] text-white/55">You vs the leader · sample — tap a number</p>
         <div className="mt-5">
           <YouVsLeader metrics={SAMPLE_GAPS} leaderLabel="Competitor A" />
         </div>

@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import type { DecodedIdToken } from "firebase-admin/auth";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import { SESSION_COOKIE } from "@/lib/firebase/config";
+import { allow, clientIp } from "@/lib/rate-limit";
+import { setSessionCookie, SESSION_MS } from "@/lib/system/session-cookie";
+import { sameOrigin } from "@/lib/system/same-origin";
 import type { Role } from "@/lib/system/types";
 
 export const runtime = "nodejs";
@@ -14,8 +16,6 @@ export const runtime = "nodejs";
    Roles: an existing custom claim wins; emails in ADMIN_EMAILS become admin; an invite
    (invites/{email}) gives team / client / client_staff; anyone else is a visitor. Elevated
    roles need a verified email (Google accounts always are). */
-
-const SESSION_DAYS = 5;
 
 function adminEmails() {
   return (process.env.ADMIN_EMAILS ?? "")
@@ -32,7 +32,10 @@ async function resolveRole(token: DecodedIdToken): Promise<{ role: Role; clientI
   if (!email) return { role: "visitor" };
   if (adminEmails().includes(email)) return { role: "admin" };
   const invite = await adminDb().collection("invites").doc(email).get();
-  if (invite.exists) {
+  /* F1 (security plan, 9 Dec): an invite that was already used never gives a role again. A
+     person who is a visitor now was removed on purpose; a new invite (which replaces the doc
+     without acceptedAt) is the only way back. */
+  if (invite.exists && !invite.get("acceptedAt")) {
     const data = invite.data() as { role: Role; clientId?: string };
     return { role: data.role, clientId: data.clientId, inviteId: email };
   }
@@ -40,6 +43,8 @@ async function resolveRole(token: DecodedIdToken): Promise<{ role: Role; clientI
 }
 
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ error: "Not allowed." }, { status: 403 });
+  if (!allow(`session:${clientIp(request) ?? "none"}`, 40, 60_000)) return NextResponse.json({ error: "Too many tries. Please wait a minute and try again." }, { status: 429 });
   let idToken = "";
   try {
     idToken = String(((await request.json()) as { idToken?: string }).idToken ?? "");
@@ -58,7 +63,7 @@ export async function POST(request: Request) {
   const { role, clientId, inviteId } = await resolveRole(token);
   const usesPassword = token.firebase?.sign_in_provider === "password";
   if (role !== "visitor" && usesPassword && !token.email_verified) {
-    return NextResponse.json({ error: "Please verify your email first. We've sent you a link.", verify: true }, { status: 403 });
+    return NextResponse.json({ error: "Confirm your email first. We've sent you a link.", verify: true }, { status: 403 });
   }
 
   /* New role: store it as a claim, then ask the browser for a fresh token that carries it. */
@@ -85,21 +90,14 @@ export async function POST(request: Request) {
     { merge: true }
   );
 
-  const expiresIn = SESSION_DAYS * 24 * 60 * 60 * 1000;
-  const cookie = await adminAuth().createSessionCookie(idToken, { expiresIn });
+  const cookie = await adminAuth().createSessionCookie(idToken, { expiresIn: SESSION_MS });
   const response = NextResponse.json({ ok: true, role });
-  response.cookies.set(SESSION_COOKIE, cookie, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: expiresIn / 1000,
-  });
+  setSessionCookie(response.cookies, cookie);
   return response;
 }
 
 export async function DELETE() {
   const response = NextResponse.json({ ok: true });
-  response.cookies.set(SESSION_COOKIE, "", { httpOnly: true, path: "/", maxAge: 0 });
+  setSessionCookie(response.cookies, "");
   return response;
 }

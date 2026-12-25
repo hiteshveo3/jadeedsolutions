@@ -6,9 +6,9 @@ export const vsFiverr: Comparison = {
   competitor: "Fiverr freelancers",
   competitorShort: "Fiverr gigs",
   h1: "Jadeed Solutions vs Fiverr for local service growth",
-  seoTitle: "Jadeed Solutions vs Fiverr — Websites, SEO & Ads for Local Service Businesses",
+  seoTitle: "Jadeed vs Fiverr: freelancer or partner?",
   seoDescription:
-    "An honest comparison of hiring Fiverr freelancers versus a growth partner for a local service business: cost, accountability, ownership, results tracking — and when Fiverr is the better choice.",
+    "Hiring Fiverr freelancers or a growth partner for a local service business: cost, accountability, ownership, tracking, and when Fiverr is the better choice.",
   published: "2026-07-26",
   updated: "2026-09-29",
   intro:
@@ -34,7 +34,7 @@ export const vsFiverr: Comparison = {
     ["Accountability after delivery", "Usually ends when the order is marked complete", "Ongoing, for the length of the engagement"],
     ["Local service experience", "Varies widely by seller", "Focused on movers, cleaners, plumbers and trades"],
     ["Account ownership", "Depends on the seller — check carefully", "Always yours; we are added as users"],
-    ["Pricing", "Per gig, plus marketplace fees", "Fixed plans, or a performance or tiered model"],
+    ["Pricing", "Per gig, plus marketplace fees", "A share of eligible collected revenue (up to 10%, 5% for larger firms), or a fixed quote for one service"],
     ["Communication", "Through the marketplace inbox", "WhatsApp, phone and email with the founder-led team"],
   ],
   sections: [
@@ -70,15 +70,15 @@ The gig model makes that hard in a few predictable ways:
     {
       title: "How Jadeed works differently",
       body: `
-We are a small, founder-led team working with around ten active clients, focused on local service businesses. Instead of selling tasks, we run the whole path from search to booked job:
+We are a small, founder-led team working with a small, growing client list, focused on local service businesses. Instead of selling tasks, we run the whole path from search to booked job:
 
 - **One plan** covering your Business Profile, website, SEO content, reviews, ads and tracking.
 - **Measured on enquiries and bookings**, with monthly reporting that ties rankings and campaigns to calls, forms and jobs.
 - **You own every account** — domain, hosting, Google Business Profile, analytics and ad accounts are in your business’s name, with us added as users.
 - **Direct communication** with the people doing the work, by WhatsApp, phone and email.
-- **A choice of commercial models**: fixed-fee plans, or a performance or tiered deal where fees follow the bookings the work generates.
+- **Two ways to pay**: the standard Growth Partnership (up to 10% of eligible collected revenue for small and new businesses, 5% for larger ones, no setup or monthly fee), or a fixed-price quote for a single service or software project, with no ongoing share.
 
-The [Alpha Movers case study](/case-studies/alpha-movers) shows what that looks like in practice: website, app, SEO, social and ads built and run together, paid through a 10% after-booking model the client chose.
+The [Alpha Movers case study](/case-studies/alpha-movers) shows what that looks like in practice: website, app, SEO, social and ads built and run together, paid through a 10% after-booking model the client chose (his earlier terms; current terms are on the [pricing page](/pricing)).
 `,
     },
     {
@@ -94,7 +94,7 @@ On price per task, Fiverr is often cheaper. The fair comparison is cost per book
 | Wasted spend | Ads or content nobody is measuring | Tracked and adjusted monthly |
 | Switching later | Recovering accounts and rebuilding tracking | Accounts are already yours |
 
-Our fixed plans start from £300 a month for SEO (six-month minimum) and £199 for a starter website. Performance deals are £0 upfront and typically 10% of the paid invoice for standard-ticket jobs, on a 6-month initial term, then month to month. See [pricing](/pricing) for detail, and the [Profit-Share Handbook](/profit-share-handbook) for how performance deals are set up.
+We work through one Growth Partnership: up to 10% of eligible collected revenue for small and new businesses, 5% for larger ones, with no upfront or fixed monthly fee for selected partners and a 12-month initial term. The [pricing page](/pricing) sets out the terms.
 `,
     },
     {

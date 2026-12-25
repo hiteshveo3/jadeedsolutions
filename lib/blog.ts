@@ -1,4 +1,4 @@
-import { schedulePosts } from "@/lib/blog-calendar";
+import { isLive, schedulePosts } from "@/lib/blog-calendar";
 import { beyondGoogle } from "@/lib/posts/beyond-google";
 import { fieldNotesPosts } from "@/lib/posts/field-notes";
 import { placementPosts } from "@/lib/posts/article-placements";
@@ -6,6 +6,7 @@ import { seoChecklist2026 } from "@/lib/posts/seo-checklist-2026";
 import { whyNextjsForMarketingSites } from "@/lib/posts/why-nextjs-for-marketing-sites";
 import { googleAdsRoiFundamentals } from "@/lib/posts/google-ads-roi-fundamentals";
 import { beyondCapitalismSocialismAbundance } from "@/lib/posts/beyond-capitalism-socialism-abundance";
+import { startupMistakes } from "@/lib/posts/startup-mistakes";
 import { instagramFruitCover, localSeoAdsCover } from "@/lib/blog-cover-art";
 
 export type ContentBlock =
@@ -60,7 +61,8 @@ export type ContentBlock =
   | { type: "architecture-visualizer" }
   | { type: "keyword-cluster-explorer" }
   | { type: "core-web-vitals-meter" }
-  | { type: "myth-vs-reality" };
+  | { type: "myth-vs-reality" }
+  | { type: "price-calculator" };
 
 type ArticleImage = { src: string; alt: string; width: number; height: number };
 
@@ -113,6 +115,7 @@ export type Post = {
 const postData: Omit<Post, "date">[] = [
   ...fieldNotesPosts,
   ...placementPosts,
+  startupMistakes,
   beyondGoogle,
   {
     slug: "download-public-instagram-photos-without-login",
@@ -2549,30 +2552,35 @@ function estimateReadingTime(post: Post): string {
 }
 
 /** Posts rendered from data get a computed reading time; hand-built article routes keep their own. */
-export const posts: Post[] = schedulePosts(postData).map((post) =>
+export const allPosts: Post[] = schedulePosts(postData).map((post) =>
   post.content.length > 3 ? { ...post, readingTime: estimateReadingTime(post) } : post,
 );
 
+/** Posts whose date has arrived. Call it at request time, never keep the result in a module constant. */
+export function livePosts(now?: Date): Post[] {
+  return allPosts.filter((p) => isLive(p.date, now));
+}
+
 export const categories: string[] = [
   "All",
-  ...Array.from(new Set(posts.map((p) => p.category))),
+  ...Array.from(new Set(livePosts().map((p) => p.category))),
 ];
 
 export function getPost(slug: string): Post | undefined {
-  return posts.find((p) => p.slug === slug);
+  return livePosts().find((p) => p.slug === slug);
 }
 
 export function getPostsByAuthor(authorSlug: string): Post[] {
-  return posts.filter((p) => p.authorSlug === authorSlug);
+  return livePosts().filter((p) => p.authorSlug === authorSlug);
 }
 
 export function getRelatedPosts(slug: string, limit = 3): Post[] {
   const current = getPost(slug);
-  if (!current) return posts.slice(0, limit);
-  const sameCategory = posts.filter(
+  if (!current) return livePosts().slice(0, limit);
+  const sameCategory = livePosts().filter(
     (p) => p.slug !== slug && p.category === current.category,
   );
-  const others = posts.filter(
+  const others = livePosts().filter(
     (p) => p.slug !== slug && p.category !== current.category,
   );
   return [...sameCategory, ...others].slice(0, limit);
@@ -2583,7 +2591,7 @@ export function categoryCounts(): { category: string; count: number }[] {
     .filter((c) => c !== "All")
     .map((category) => ({
       category,
-      count: posts.filter((p) => p.category === category).length,
+      count: livePosts().filter((p) => p.category === category).length,
     }));
 }
 
@@ -2644,7 +2652,7 @@ export function formatMonthShort(month: string): string {
 
 /** Posts newest first, grouped by year → month for the archive pages */
 export function getArchiveByDate(): ArchiveYear[] {
-  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = [...livePosts()].sort((a, b) => b.date.localeCompare(a.date));
   const byYear = new Map<string, Map<string, Post[]>>();
 
   for (const p of sorted) {
@@ -2687,15 +2695,15 @@ export function getArchiveByDate(): ArchiveYear[] {
 }
 
 export function getArchiveStats() {
-  const categories = new Set(posts.map((p) => p.category));
-  const years = new Set(posts.map((p) => p.date.slice(0, 4)));
-  const readingMins = posts.reduce((sum, p) => {
+  const categories = new Set(livePosts().map((p) => p.category));
+  const years = new Set(livePosts().map((p) => p.date.slice(0, 4)));
+  const readingMins = livePosts().reduce((sum, p) => {
     const n = parseInt(p.readingTime, 10);
     return sum + (Number.isFinite(n) ? n : 0);
   }, 0);
-  const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const latest = [...livePosts()].sort((a, b) => b.date.localeCompare(a.date))[0];
   return {
-    totalPosts: posts.length,
+    totalPosts: livePosts().length,
     totalYears: years.size,
     totalCategories: categories.size,
     readingMins,
@@ -2705,20 +2713,20 @@ export function getArchiveStats() {
 }
 
 export function getPostsByYear(year: string): Post[] {
-  return posts
+  return livePosts()
     .filter((p) => p.date.startsWith(`${year}-`))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function getPostsByYearMonth(year: string, month: string): Post[] {
   const prefix = `${year}-${month}`;
-  return posts
+  return livePosts()
     .filter((p) => p.date.startsWith(prefix))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function archiveMonthParams() {
-  const months = new Set(posts.map((p) => p.date.slice(0, 7)));
+  const months = new Set(livePosts().map((p) => p.date.slice(0, 7)));
   return Array.from(months).map((ym) => {
     const [year, month] = ym.split("-");
     return { year, month };
@@ -2726,7 +2734,7 @@ export function archiveMonthParams() {
 }
 
 export function archiveYearParams() {
-  const years = new Set(posts.map((p) => p.date.slice(0, 4)));
+  const years = new Set(livePosts().map((p) => p.date.slice(0, 4)));
   return Array.from(years).map((year) => ({ year }));
 }
 

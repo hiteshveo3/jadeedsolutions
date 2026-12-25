@@ -27,6 +27,9 @@ export type CreateLeadInput = {
   referrer?: string;
   utm?: string;
   chatId?: string;
+  /** "application": a Growth Partnership application from the homepage form. No call booking
+      (the homepage offers none) and a confirmation that matches the application process. */
+  kind?: "application";
 };
 
 export type CreateLeadResult = {
@@ -45,7 +48,7 @@ const callText = (call?: PreferredCall) => (call ? `${call.method}, ${call.day} 
 
 export async function createLead(input: CreateLeadInput): Promise<CreateLeadResult> {
   const score = scoreLead(input);
-  const wantsBooking = canBook(score.score);
+  const wantsBooking = input.kind === "application" ? false : canBook(score.score);
 
   const analysis = await analyzeLead({
     name: input.name,
@@ -133,13 +136,29 @@ export async function createLead(input: CreateLeadInput): Promise<CreateLeadResu
   // A failed alert only loses the lead if it also wasn't saved to the dashboard.
   if (!team.sent && !saved) return { ...result, delivered: false };
 
-  if (input.email) {
+  if (input.email && input.kind === "application") {
+    const first = input.name.split(/\s+/)[0] || "there";
+    await sendMail(
+      input.email,
+      noticeEmail({
+        subject: "We've received your application — Jadeed Solutions",
+        badge: "Application",
+        preheader: "We read every application ourselves.",
+        heading: `Thanks, ${first}. Your application has arrived.`,
+        paragraphs: [
+          "We read every application ourselves. If there is a fit, we will reply with the next step: by email, or on WhatsApp if you gave us your number and are outside the US.",
+          "Nothing is agreed until both sides sign a written agreement, and there is no fee to apply.",
+        ],
+      }),
+      { replyTo: teamInbox()[0] }
+    );
+  } else if (input.email) {
     const first = input.name.split(/\s+/)[0] || "there";
     await sendMail(
       input.email,
       noticeEmail({
         subject: "We've got your request — Jadeed Solutions",
-        badge: "Free audit",
+        badge: "Written assessment",
         preheader: `Sameer replies within ${REPLY_HOURS} hours.`,
         heading: `Thanks, ${first}. We're on it.`,
         paragraphs: [
@@ -148,7 +167,7 @@ export async function createLead(input: CreateLeadInput): Promise<CreateLeadResu
           wantsBooking && saved ? "You can pick a time for a free 30-minute call on your private audit page." : "Your plain-English plan comes by email.",
         ],
         button: auditUrl ? { label: "Open your audit page", href: auditUrl } : undefined,
-        footer: "£0 upfront on the Growth Partnership: Jadeed's fee is due only after your customer pays.",
+        footer: "There is no upfront fee on the Growth Partnership. Jadeed's share is due only after your customer pays.",
       }),
       { replyTo: teamInbox()[0] }
     );

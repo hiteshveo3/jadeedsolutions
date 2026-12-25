@@ -8,21 +8,24 @@ import { ProposalEditor, ProposalStatus, ProposalView } from "@/components/porta
 import { ResultsRecord } from "@/components/portal/Results";
 import { UpdateComposer, UpdateList } from "@/components/portal/Updates";
 import { Icon } from "@/components/system/Icon";
-import { EmptyState, Kpi, Panel } from "@/components/system/Page";
-import { Chip, card, primaryButton, secondaryButton } from "@/components/system/ui";
+import { BackLink, EmptyState, Panel, RING, Ring } from "@/components/system/Page";
+import { Chip, primaryButton } from "@/components/system/ui";
 import { money } from "@/lib/money";
-import { clientTotals, getClient, getProposal, listClientPeople, listInvoices, listMessages, listProposals, listResults, listUpdates } from "@/lib/portal/data";
+import { clientTotals, getClient, getProposal, listClientPeople, listInvoices, listMessages, listProposals, listResults, listStatements, listUpdates } from "@/lib/portal/data";
+import { partnership } from "@/lib/partnership";
+import { RESULT_STEPS } from "@/components/portal/resultSteps";
+import { SendStatementButton, StatementsPanel } from "@/components/portal/Statements";
 import { appBase, isStaff, requireUser } from "@/lib/system/session";
 import { CLIENT_STATUS_LABEL } from "@/lib/system/types";
-import { cn, pkMonth } from "@/lib/utils";
+import { pkMonth } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Client" };
 
 const TABS = [
   ["overview", "Overview"],
-  ["results", "Shared record"],
-  ["updates", "Updates"],
   ["messages", "Messages"],
+  ["results", "Results"],
+  ["updates", "Updates"],
   ["proposals", "Proposals"],
   ["invoices", "Invoices"],
   ["people", "People"],
@@ -41,68 +44,82 @@ export default async function ClientWorkspace({ params, searchParams }: { params
   const isAdmin = user.role === "admin";
   const href = (key: Tab, extra = "") => `${base}/clients/${client.id}?tab=${key}${extra}`;
 
-  const [results, invoices] = await Promise.all([listResults(client.id), listInvoices(client.id)]);
+  const [results, invoices, statements] = await Promise.all([listResults(client.id), listInvoices(client.id), listStatements(client.id)]);
   const totals = clientTotals(results, invoices, pkMonth());
+  const steps = RESULT_STEPS.map((step, i) => ({ label: step.label, color: [RING[3], RING[2], RING[1], RING[0]][i], value: results.filter((r) => step.statuses.includes(r.status)).length }));
 
   return (
     <>
-      <Link href={`${base}/clients`} className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-white/60 hover:text-white">
-        <Icon name="arrowLeft" size={16} />
-        All clients
-      </Link>
-      <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-[28px] leading-tight tracking-[-0.03em] text-white">{client.businessName}</h1>
-          <p className="mt-1 text-sm text-white/55">
-            {client.contactName} ·{" "}
-            <a href={`mailto:${client.ownerEmail}`} className="underline decoration-white/30 underline-offset-4">
-              {client.ownerEmail}
-            </a>
-            {client.territory ? ` · ${client.territory}` : ""}
-          </p>
+      <BackLink href={`${base}/clients`}>Clients</BackLink>
+      <div className="jd-head !mb-4">
+        <div>
+          <h1>{client.businessName}</h1>
+          <p>{[client.contactName, client.territory].filter(Boolean).join(" · ")}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Chip on={client.status === "active"}>{CLIENT_STATUS_LABEL[client.status]}</Chip>
-          <Chip>{client.feePercent}% of paid invoices</Chip>
-        </div>
+        <div className="do"><Chip on={client.status === "active"}>{CLIENT_STATUS_LABEL[client.status]}</Chip></div>
       </div>
 
-      <nav aria-label="Client sections" className="relative -mx-4 mt-5 flex gap-1.5 overflow-x-auto px-4 pb-1 custom-scrollbar sm:mx-0 sm:px-0">
+      <nav aria-label="Client sections" className="jd-seg many mb-5">
         {TABS.map(([key, label]) => (
-          <Link
-            key={key}
-            href={href(key)}
-            aria-current={tab === key ? "page" : undefined}
-            className={cn("shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors", tab === key ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.06] text-white/70 hover:bg-white/[0.1] hover:text-white")}
-          >
-            {label}
-          </Link>
+          <Link key={key} href={href(key)} scroll={false} aria-current={tab === key ? "page" : undefined}>{label}</Link>
         ))}
       </nav>
 
-      <div className="mt-5">
+      <div>
         {tab === "overview" ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <Kpi label="Customers this month" value={totals.leadsThisMonth} icon="people" lime note={`${totals.leadsAll} in total`} />
-              <Kpi label="Paid jobs" value={totals.paidJobs} icon="checkCircle" />
-              <Kpi label="Customers paid them" value={money(totals.revenueCents, client.currency)} icon="money" />
-              <Kpi label="Fees not invoiced" value={money(totals.feesUninvoicedCents, client.currency)} icon="receipt" note={totals.dueCents ? `${money(totals.dueCents, client.currency)} on unpaid invoices` : undefined} />
-            </div>
-            <Panel title="Quick links">
-              <div className="flex flex-wrap gap-2">
-                {(["results", "updates", "messages", "invoices"] as Tab[]).map((key) => (
-                  <Link key={key} href={href(key)} className={secondaryButton}>
-                    {TABS.find(([k]) => k === key)?.[1]}
-                  </Link>
+          <div className="jd-ringgrid">
+            <section className="jd-card jd-sum" aria-label="Customers">
+              <Ring small value={totals.leadsAll} label={totals.leadsAll === 1 ? "customer" : "customers"} parts={steps} />
+              <ul className="jd-legend">
+                {[...steps].reverse().map((step) => (
+                  <li key={step.label}><div><i style={{ background: step.color }} /><span>{step.label}</span><em>{step.value}</em></div></li>
                 ))}
-                {client.leadId ? (
-                  <Link href={`${base}/leads/${client.leadId}`} className={secondaryButton}>
-                    Original lead
-                  </Link>
-                ) : null}
-              </div>
-            </Panel>
+              </ul>
+            </section>
+            <div className="jd-stack">
+              <section className="jd-card jd-pad" aria-label="Numbers">
+                <p className="jd-kv"><span>New this month</span><span>{totals.leadsThisMonth}</span></p>
+                <p className="jd-kv"><span>Customers paid them</span><span>{money(totals.revenueCents, client.currency)}</span></p>
+                <p className="jd-kv"><span>Our fee</span><span>{client.feePercent}% of paid jobs</span></p>
+                <p className="jd-kv"><span>Fees not invoiced yet</span><span>{money(totals.feesUninvoicedCents, client.currency)}</span></p>
+                <p className="jd-kv"><span>On unpaid invoices</span><span>{money(totals.dueCents, client.currency)}</span></p>
+              </section>
+              <section className="jd-card jd-list" aria-label="Contact">
+                <ul className="jd-rows">
+                  <li>
+                    <a href={`mailto:${client.ownerEmail}`} className="jd-row slim">
+                      <Icon name="mail" className="lead" />
+                      <span className="g"><span>{client.ownerEmail}</span></span>
+                    </a>
+                  </li>
+                  {client.phone ? (
+                    <li>
+                      <a href={`tel:${client.phone}`} className="jd-row slim">
+                        <Icon name="phone" className="lead" />
+                        <span className="g"><span>{client.phone}</span></span>
+                      </a>
+                    </li>
+                  ) : null}
+                  {client.website ? (
+                    <li>
+                      <a href={/^https?:/.test(client.website) ? client.website : `https://${client.website}`} target="_blank" rel="noopener noreferrer" className="jd-row slim">
+                        <Icon name="globe" className="lead" />
+                        <span className="g"><span>{client.website}</span></span>
+                      </a>
+                    </li>
+                  ) : null}
+                  {client.leadId ? (
+                    <li>
+                      <Link href={`${base}/leads/${client.leadId}`} className="jd-row slim">
+                        <Icon name="leads" className="lead" />
+                        <span className="g"><span>The original lead</span></span>
+                        <Icon name="chevronRight" size={18} className="end" />
+                      </Link>
+                    </li>
+                  ) : null}
+                </ul>
+              </section>
+            </div>
           </div>
         ) : null}
 
@@ -117,13 +134,17 @@ export default async function ClientWorkspace({ params, searchParams }: { params
         {tab === "invoices" ? (
           <div className="space-y-4">
             {isAdmin ? (
-              <Panel title="New invoice">
-                <p className="mb-3 text-sm text-white/60">
-                  {totals.feesUninvoicedCents ? `${money(totals.feesUninvoicedCents, client.currency)} in fees from paid jobs isn't on an invoice yet.` : "Every paid job is already on an invoice."} Drafts are also made automatically on the 1st of each month.
+              <Panel title="Statement, then invoice">
+                <p className="jd-note mb-4">
+                  {totals.feesUninvoicedCents ? `${money(totals.feesUninvoicedCents, client.currency)} in fees from paid jobs isn't on an invoice yet.` : "Every paid job is already on an invoice."} Paid, qualified jobs go on a monthly statement first. The client has {partnership.statementReviewDays} days to say a line is wrong; then the invoice is drafted from the accepted lines. This runs on the 1st of each month, or you can start it here.
                 </p>
-                <DraftInvoiceButton clientId={client.id} />
+                <div className="flex flex-wrap items-start gap-3">
+                  <SendStatementButton clientId={client.id} />
+                  <DraftInvoiceButton clientId={client.id} />
+                </div>
               </Panel>
             ) : null}
+            <StatementsPanel statements={statements} reviewItems={results.filter((r) => r.status === "paid" && !r.invoiceId && (r.disputed || (r.qualification && r.qualification !== "qualified")))} side="team" currency={client.currency} />
             <InvoiceList invoices={invoices} side="team" isAdmin={isAdmin} base={base} />
           </div>
         ) : null}
@@ -157,24 +178,26 @@ async function ProposalsTab({ clientId, selected, base }: { clientId: string; se
   const current = selected && selected !== "new" ? await getProposal(clientId, selected) : null;
   const editing = selected === "new" || (current && current.status === "draft");
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
-      <div className="space-y-2">
-        <Link href={`${base}/clients/${clientId}?tab=proposals&p=new`} className={cn(primaryButton, "w-full")}>
-          <Icon name="plus" size={16} />
+    <div className="grid grid-cols-1 gap-4 items-start lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-5">
+      <div className="jd-stack">
+        <Link href={`${base}/clients/${clientId}?tab=proposals&p=new`} className={primaryButton}>
+          <Icon name="plus" size={18} />
           New proposal
         </Link>
-        <ul className="space-y-2">
-          {proposals.map((proposal) => (
-            <li key={proposal.id}>
-              <Link href={`${base}/clients/${clientId}?tab=proposals&p=${proposal.id}`} className={cn(card, "block p-3.5 transition-colors hover:bg-white/[0.08]", proposal.id === current?.id && "bg-[#BEF70A]/[0.08]")}>
-                <span className="block text-sm font-semibold text-white">{proposal.title}</span>
-                <span className="mt-1.5 block">
-                  <ProposalStatus proposal={proposal} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {proposals.length ? (
+          <section className="jd-card jd-list" aria-label="Proposals">
+            <ul className="jd-rows">
+              {proposals.map((proposal) => (
+                <li key={proposal.id}>
+                  <Link href={`${base}/clients/${clientId}?tab=proposals&p=${proposal.id}`} aria-current={proposal.id === current?.id ? "true" : undefined} className="jd-row">
+                    <span className="g"><span className="wrap">{proposal.title}</span></span>
+                    <ProposalStatus proposal={proposal} team />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
       <div className="min-w-0">
         {editing ? (
@@ -182,10 +205,10 @@ async function ProposalsTab({ clientId, selected, base }: { clientId: string; se
             <ProposalEditor key={current?.id ?? "new"} clientId={clientId} proposal={current ?? undefined} />
           </Panel>
         ) : current ? (
-          <ProposalView proposal={current} />
+          <ProposalView proposal={current} team />
         ) : (
           <Panel>
-            <p className="text-sm text-white/60">Pick a proposal, or write a new one. The client sees it once you send it, and approves it in their portal.</p>
+            <p className="jd-note">Pick a proposal, or write a new one. The client sees it once you send it, and approves it in their portal.</p>
           </Panel>
         )}
       </div>
@@ -197,7 +220,7 @@ async function PeopleTab({ clientId }: { clientId: string }) {
   const { people, invites } = await listClientPeople(clientId);
   return (
     <Panel title="People with a portal login">
-      <ClientPeople people={people} invites={invites} clientId={clientId} canManage />
+      <ClientPeople people={people} invites={invites} clientId={clientId} canManage embedded />
     </Panel>
   );
 }

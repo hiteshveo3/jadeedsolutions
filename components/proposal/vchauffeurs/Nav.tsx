@@ -43,9 +43,9 @@ export function Nav() {
   const current = NAV.find((n) => n.id === active)!;
 
   return (
-    <div className="sticky top-16 z-40 border-b border-white/[0.08] bg-[#06301D]/85 backdrop-blur-xl sm:top-[72px]">
+    <div className="rides-header sticky top-16 z-40 border-b border-white/[0.08] bg-[#ffffff]/85 backdrop-blur-xl sm:top-[72px]">
       <div className="mx-auto flex h-12 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
-        <p className="min-w-0 truncate text-sm font-bold tracking-[-.01em]">
+        <p className="min-w-0 truncate text-sm font-semibold tracking-[-.01em]">
           V Chauffeurs <span className="font-semibold text-white/60">× Jadeed Solutions</span>
         </p>
 
@@ -56,8 +56,8 @@ export function Nav() {
                 <a
                   href={`#${n.id}`}
                   aria-current={active === n.id ? "true" : undefined}
-                  className={`inline-flex h-9 items-center rounded-full px-3.5 text-[13px] font-semibold transition-colors ${
-                    active === n.id ? "bg-[#BEF70A] text-[#0B1F12]" : "text-white/70 hover:bg-white/[0.08] hover:text-white"
+                  className={`inline-flex h-9 items-center rounded-[10px] px-3.5 text-[13px] font-medium transition-colors ${
+                    active === n.id ? "bg-[#a6e22e] text-[#0b1f10]" : "text-white/70 hover:bg-white/[0.08] hover:text-white"
                   }`}
                 >
                   {n.label}
@@ -88,8 +88,8 @@ export function Nav() {
                   href={`#${n.id}`}
                   onClick={() => setOpen(false)}
                   aria-current={active === n.id ? "true" : undefined}
-                  className={`flex min-h-[44px] items-center rounded-full px-4 text-[15px] font-semibold transition-colors ${
-                    active === n.id ? "bg-[#BEF70A] text-[#0B1F12]" : "text-white/80 hover:bg-white/[0.08]"
+                  className={`flex min-h-[44px] items-center rounded-[10px] px-4 text-[15px] font-medium transition-colors ${
+                    active === n.id ? "bg-[#a6e22e] text-[#0b1f10]" : "text-white/80 hover:bg-white/[0.08]"
                   }`}
                 >
                   {n.label}

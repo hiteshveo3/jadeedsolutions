@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const card = "rounded-[26px] border border-white/[0.08] bg-white/[0.05] p-6 sm:p-8";
+const card = "rounded-[16px] border border-white/[0.08] bg-white/[0.05] p-6 sm:p-8";
 
 export default function ProposalBlocksPage() {
   return (
@@ -27,25 +27,25 @@ export default function ProposalBlocksPage() {
 
         <div className="mt-10 grid grid-cols-1 gap-4">
           <section className={card} aria-labelledby="fee-cap">
-            <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#BEF70A]">022 · Investment</p>
+            <p className="text-[11px] font-semibold tracking-[.14em] text-[#0b1f10]">022 · Investment</p>
             <h2 id="fee-cap" className="mb-6 mt-2 text-2xl tracking-[-.03em] sm:text-3xl">A success fee with an upper limit</h2>
             <SuccessFeeChart percent={2} cap={400} />
           </section>
 
           <section className={card} aria-labelledby="payback">
-            <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#BEF70A]">024 · Why a few customers are enough</p>
+            <p className="text-[11px] font-semibold tracking-[.14em] text-[#0b1f10]">024 · Why a few customers are enough</p>
             <h2 id="payback" className="mb-6 mt-2 text-2xl tracking-[-.03em] sm:text-3xl">One contract covers months of the fee</h2>
             <ContractPayback contractValue={12000} monthlyFee={350} />
           </section>
 
           <section className={card} aria-labelledby="term">
-            <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#BEF70A]">033 · Term and exit</p>
+            <p className="text-[11px] font-semibold tracking-[.14em] text-[#0b1f10]">033 · Term and exit</p>
             <h2 id="term" className="mb-6 mt-2 text-2xl tracking-[-.03em] sm:text-3xl">A clear way in, and a clear way out</h2>
             <TermSlider />
           </section>
 
           <section aria-labelledby="rivals">
-            <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#BEF70A]">035 + 036 · Who ranks today · Where you stand</p>
+            <p className="text-[11px] font-semibold tracking-[.14em] text-[#0b1f10]">035 + 036 · Who ranks today · Where you stand</p>
             <h2 id="rivals" className="mb-6 mt-2 text-2xl tracking-[-.03em] sm:text-3xl">The competition, in numbers</h2>
             <SampleAudit />
           </section>

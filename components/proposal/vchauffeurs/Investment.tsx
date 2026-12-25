@@ -16,9 +16,9 @@ export function PaymentTypes() {
   return (
     <ol className="grid gap-2 md:grid-cols-5">
       {rows.map((r, i) => (
-        <li key={r.type} className="flex flex-col rounded-[20px] bg-white/[0.05] p-5">
-          <span className="vc-num text-sm font-bold text-[#BEF70A]">{String(i + 1).padStart(2, "0")}</span>
-          <p className="mt-2 font-bold leading-snug">{r.type}</p>
+        <li key={r.type} className="flex flex-col rounded-[16px] bg-white/[0.05] p-5">
+          <span className="vc-num text-sm font-semibold text-[#0b1f10]">{String(i + 1).padStart(2, "0")}</span>
+          <p className="mt-2 font-semibold leading-snug">{r.type}</p>
           <p className="mt-2 text-sm leading-6 text-white/[0.72]">{r.what}</p>
           <p className="mt-auto pt-4 text-xs font-semibold text-white/55">
             {r.when} · {r.currency}
@@ -32,32 +32,32 @@ export function PaymentTypes() {
 /** First three months, all three models side by side. */
 export function FirstThreeMonths() {
   return (
-    <div className="rounded-[26px] border border-white/[0.08] bg-white/[0.05] p-5 sm:p-8 lg:p-10">
-      <p className={`${LABEL} text-[#BEF70A]`}>Your first three months</p>
+    <div className="rounded-[16px] border border-white/[0.08] bg-white/[0.05] p-5 sm:p-8 lg:p-10">
+      <p className={`${LABEL} text-[#0b1f10]`}>Your first three months</p>
       <h3 className="mt-2 text-[28px] leading-[1.1] sm:text-4xl">What starting costs, by model</h3>
 
       <ul className="mt-8 grid gap-3 md:grid-cols-3">
         {PLANS.map((p) => (
-          <li key={p.id} className={`rounded-[22px] p-5 sm:p-6 ${p.recommended ? "bg-white/[0.08] ring-1 ring-inset ring-[#BEF70A]" : "bg-white/[0.05]"}`}>
-            <p className="font-bold">{p.name.replace(" Partnership", "")}</p>
+          <li key={p.id} className={`rounded-[16px] p-5 sm:p-6 ${p.recommended ? "bg-white/[0.08] ring-1 ring-inset ring-[#0b1f10]" : "bg-white/[0.05]"}`}>
+            <p className="font-semibold">{p.name.replace(" Partnership", "")}</p>
             <p className="mt-4 text-xs text-white/60">Partnership fees · 3 months · GBP</p>
-            <p className="vc-num mt-1 text-[40px] font-semibold leading-none tracking-[-.04em] text-[#BEF70A]">{gbp(p.base * 3)}</p>
+            <p className="vc-num mt-1 text-[40px] font-semibold leading-none tracking-[-.04em] text-[#0b1f10]">{gbp(p.base * 3)}</p>
             <p className="vc-num mt-1 text-sm text-white/60">3 × {gbp(p.base)}</p>
             <dl className="mt-5 grid gap-2 border-t border-white/[0.08] pt-4 text-[15px]">
               <div className="flex justify-between gap-4">
                 <dt className="text-white/60">Booking bonus</dt>
-                <dd className="vc-num text-right font-bold">{p.bonus ? `${gbp(p.bonus)} each` : "None"}</dd>
+                <dd className="vc-num text-right font-semibold">{p.bonus ? `${gbp(p.bonus)} each` : "None"}</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-white/60">Setup fee</dt>
-                <dd className="vc-num font-bold">£0</dd>
+                <dd className="vc-num font-semibold">£0</dd>
               </div>
             </dl>
           </li>
         ))}
       </ul>
 
-      <div className="mt-3 grid gap-3 rounded-[22px] bg-white/[0.05] p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-8 sm:p-6">
+      <div className="mt-3 grid gap-3 rounded-[16px] bg-white/[0.05] p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-8 sm:p-6">
         <div>
           <p className="text-xs text-white/60">Same for every model · USD</p>
           <p className="vc-num mt-1 text-[32px] font-semibold leading-none tracking-[-.04em]">{usd(600)}</p>

@@ -1,9 +1,13 @@
+import { FilmButton } from "@/components/films/FilmButton";
+import { CardSection } from "@/components/cards/CardSection";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HugeiconsIcon, TagIcon, HandshakeIcon } from "@/components/icons";
+import { AppIcon, HandshakeIcon, WebsiteIcon } from "@/components/icons";
+import { services as applyServices } from "@/components/apply/catalog";
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
 import { AlphaProof } from "@/components/site/AlphaProof";
+import { EditorialImage } from "@/components/site/EditorialImage";
 import {
   ButtonLink,
   CheckList,
@@ -18,9 +22,9 @@ import {
 } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "Services — Local SEO, Websites, Apps & Google Ads",
+  title: "Services: websites, SEO, apps and ads",
   description:
-    "Local SEO from £300/mo, websites from £199, custom apps and Google Ads — built as one booking system for UK & USA local service businesses, or run on 10% of paid jobs.",
+    "Local SEO, conversion websites, apps and Google Ads built as one system for service businesses, inside a revenue-linked Growth Partnership.",
   alternates: { canonical: `${siteConfig.url}/services` },
 };
 
@@ -31,10 +35,18 @@ const flow = [
   { title: "Keep customers coming back", text: "Apps and simple automation for bookings, reminders and repeat work — only when your operation actually needs it." },
 ];
 
+/** Editorial illustration for each service row (website palette). */
+const serviceArt: Record<string, string> = {
+  seo: "seo",
+  "web-development": "website-design",
+  "app-development": "smartphone",
+  "digital-advertising": "google-ads",
+};
+
 const faqs = [
   { question: "Can I buy just one service?", answer: "Yes. SEO, websites, apps and Google Ads are all sold as separate packages. You only combine them if it makes sense for your business." },
-  { question: "What does the 10% Growth Partnership include?", answer: "Website, SEO and campaign management, paid as 10% of the full customer invoice after your customer pays, with £0 upfront. You fund any ad spend directly. It runs on a 6-month initial term, then month to month, and starts with a free audit." },
-  { question: "How quickly will I see results?", answer: "Ads can bring enquiries within days and websites launch in 1–3 weeks. SEO usually shows meaningful movement in 3–6 months, which is why SEO plans have a 6-month minimum." },
+  { question: "What does the Growth Partnership include?", answer: "Website, SEO, campaigns, software and reporting as agreed. Small and new businesses pay up to 10% of eligible revenue, larger ones 5%, on a 12-month initial term." },
+  { question: "How quickly will I see results?", answer: "Ads can bring enquiries within days and websites launch in 1–3 weeks. SEO usually shows meaningful movement in 3–6 months, which is why the partnership runs for 12 months." },
   { question: "Do you work outside the UK and USA?", answer: "Yes. Most clients are in the UK and USA, and we also work with businesses in the UAE, Pakistan and other markets — all delivered remotely." },
 ];
 
@@ -56,20 +68,21 @@ export default function ServicesPage() {
       <JsonLd data={schema} />
       <PageHero
         eyebrow="Services"
-        title={<>Four services.<span className="block text-[#BEF70A]">One system for booked jobs.</span></>}
-        lead="Local SEO, conversion websites, mobile apps and Google Ads for local service businesses. Buy one on its own, or run them together on a £0-upfront partnership: 10% of paid jobs."
+        title={<>Four services.<span className="block text-[#0b1f10]">One system for booked jobs.</span></>}
+        lead="Local SEO, conversion websites, mobile apps and Google Ads for local service businesses. We run them together in one Growth Partnership."
         actions={
           <>
-            <ButtonLink href="/contact">Get a free growth plan</ButtonLink>
+            <ButtonLink href="/contact">Apply for partnership</ButtonLink>
             <ButtonLink href="/pricing" variant="outlineLight">See pricing</ButtonLink>
+            <FilmButton film="services" />
           </>
         }
         aside={
           <FactRows
-            title="Starting prices"
+            title="How each is priced"
             rows={[
               ...services.map((service) => ({ label: service.title, value: service.atAGlance[0]?.value ?? service.priceLabel })),
-              { label: "Growth Partnership", value: "10% of paid jobs" },
+              { label: "Growth Partnership", value: "up to 10% of eligible revenue" },
             ]}
           />
         }
@@ -84,26 +97,23 @@ export default function ServicesPage() {
         />
         <div className="mt-10 border-t border-white/[0.08] md:mt-14">
           {services.map((service, index) => (
-            <article key={service.slug} className="grid gap-8 border-b border-white/[0.08] py-10 md:py-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+            <article key={service.slug} id={service.slug} className="scroll-mt-24 grid gap-8 border-b border-white/[0.08] py-10 md:py-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
               <div>
-                <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.07] text-[#BEF70A]">
-                    <HugeiconsIcon icon={service.icon} size={24} />
-                  </span>
-                  <span className="text-sm font-bold text-white/43">{String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <p className="mt-6 text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A]">{service.category}</p>
+                <p className="mt-5 text-xs font-medium text-[#0b1f10]"><span className="text-[#5a6156]">{String(index + 1).padStart(2, "0")} · </span>{service.category}</p>
                 <h3 className="mt-2 font-sans text-[28px] font-semibold leading-[1.05] tracking-[-.04em] sm:text-4xl">
-                  <Link href={`/services/${service.slug}`} className="transition-colors hover:text-[#BEF70A]">{service.title}</Link>
+                  <Link href={`/services/${service.slug}`} className="transition-colors hover:text-[#0b1f10]">{service.title}</Link>
                 </h3>
                 <p className="mt-4 max-w-md leading-7 text-white/73">{service.description}</p>
-                <p className="mt-5 text-sm font-bold text-[#BEF70A]">{service.priceLabel}</p>
+                <p className="mt-5 text-sm font-semibold text-[#0b1f10]">{service.priceLabel}</p>
                 <div className="mt-7">
                   <ButtonLink href={`/services/${service.slug}`} variant="green">See the full service</ButtonLink>
                 </div>
               </div>
               <div>
-                <p className="mb-3 text-xs font-extrabold uppercase tracking-[.15em] text-white/53">What&apos;s included</p>
+                <div className="mb-6 flex justify-center rounded-[14px] bg-[#f4f6ef] py-4">
+                  <EditorialImage name={serviceArt[service.slug] ?? "website-design"} size={192} className="h-48 w-48" />
+                </div>
+                <p className="mb-3 text-xs font-medium text-white/53">What&apos;s included</p>
                 <CheckList items={service.included.slice(0, 6)} columns={2} />
               </div>
             </article>
@@ -132,20 +142,23 @@ export default function ServicesPage() {
           tone="mint"
           eyebrow="Pricing"
           title="Two ways to pay"
-          lead="Choose a clear fixed price, or tie our fee to the bookings we generate."
+          lead="Run everything as one Growth Partnership, paid from the revenue it helps bring in, or pay a fixed price for one service or a software build."
         />
         <div className="mt-10">
           <FeatureGrid
             tone="mint"
-            columns={2}
+            columns={3}
             items={[
-              { icon: TagIcon, title: "Fixed packages", text: "SEO from £300/month, websites from £199 one-time, apps and ads quoted up front. Clear scope, clear price.", href: "/pricing", linkLabel: "See pricing" },
-              { icon: HandshakeIcon, title: "Growth Partnership", text: "Website, SEO and ad management for £0 upfront and 10% of paid jobs — a 6-month start, then month to month.", href: "/pricing#partnership-calculator", linkLabel: "Try the calculator" },
+              /* brief F13: both ways to pay are shown, with the same names and prices as the application form */
+              { icon: HandshakeIcon, title: "Growth Partnership", text: "Website, SEO and ad management for up to 10% of eligible collected revenue (5% for larger businesses), no setup or monthly fee, on a 12-month initial term.", href: "/#estimator", linkLabel: "Work out your numbers" },
+              { icon: WebsiteIcon, title: applyServices.package.name, text: `A website, local SEO or an ad campaign as a separate fixed-price project, with no ongoing share. ${applyServices.package.price}.`, href: "/apply?service=package", linkLabel: "Get a fixed quote" },
+              { icon: AppIcon, title: applyServices.software.name, text: `An app, booking system or team tool built at a fixed price. ${applyServices.software.price}.`, href: "/apply?service=software", linkLabel: "Get a software quote" },
             ]}
           />
         </div>
       </Section>
 
+      <CardSection tone="sage" kicker="One system" title="Every service, connected." cards={[9, 37, 25]} />
       <FaqSection items={faqs} />
     </>
   );

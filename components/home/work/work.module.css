@@ -1,0 +1,111 @@
+/* 02 Selected work. Tokens come from .page (v3.module.css). Container = hero container (1240px).
+   White section, one sage plate behind the screenshot, hairlines only, no shadows or frames. */
+.section { padding: 64px 0 72px; background: #fff; }
+.container { width: min(1240px, 100% - 2 * clamp(20px, 4vw, 40px)); margin-inline: auto; }
+
+.head { max-width: 640px; margin-bottom: 32px; }
+.kicker { font: 400 16px "Satoshi", sans-serif; color: var(--green); }
+.head h2 { margin-top: 8px; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.15; }
+.lead { margin-top: 10px; font-size: 17px; color: var(--sec); }
+
+/* screenshot: a pale plate, the crop sits on it with one hairline */
+.shot { margin: 0; }
+.plate { padding: clamp(14px, 2.4vw, 28px); border-radius: 16px; background: var(--sage); }
+.plate img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.cap { margin-top: 10px; font-size: 13px; color: var(--cap); }
+.shotSm .plate { padding: 14px; }
+
+/* text */
+.text { display: grid; align-content: start; }
+.meta { font-size: 14px; color: var(--cap); }
+.text h3 { margin-top: 8px; font-size: clamp(22px, 2.2vw, 26px); line-height: 1.22; }
+.body { margin-top: 10px; color: var(--sec); font-size: 16px; }
+.scope { display: grid; margin-top: 16px; border-top: 1px solid var(--line); }
+.scope li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.scope small { flex: none; font-size: 13px; color: var(--green); }
+.scope .dev { color: var(--cap); }
+.cta { display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; margin-top: 14px; color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(11, 31, 16, .3); text-underline-offset: 5px; }
+.cta svg { color: var(--green); }
+.cta:hover { color: var(--green); text-decoration-color: currentColor; }
+
+/* results: two numbers lead, two follow; then the chart */
+.results { display: grid; align-content: start; }
+.big { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.big dt { font-size: 14px; color: var(--cap); }
+.big dd { margin: 2px 0 0; font: 400 clamp(34px, 3.4vw, 42px)/1.05 "Satoshi", sans-serif; letter-spacing: -0.02em; }
+.minor { margin-top: 8px; font-size: 14px; color: var(--sec); }
+.chart { margin: 18px 0 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.grid { stroke: #edf0e8; stroke-width: 1; }
+.base { stroke: #c9d0c2; stroke-width: 1; }
+.tick { font: 400 11px var(--font-sans), "Satoshi", sans-serif; fill: var(--cap); }
+.bar { fill: #cfdcc2; }
+.avg { fill: none; stroke: var(--green); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; font-size: 12px; color: var(--cap); }
+.keyBar, .keyLine { display: inline-block; width: 12px; }
+.keyBar { height: 10px; border-radius: 2px; background: #cfdcc2; }
+.keyLine { height: 2px; margin-left: 10px; border-radius: 1px; background: var(--green); }
+.trend { margin-top: 14px; font-size: 15px; }
+.source { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--cap); }
+
+/* results as a row under the case (A): numbers and notes left, chart right */
+.resultsRow { display: grid; gap: 4px 48px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+.chartCell .chart { margin-top: 18px; }
+@media (min-width: 1000px) {
+  .resultsRow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-template-areas: "nums chart" "notes chart"; align-items: start; }
+  .resultsRow .nums { grid-area: nums; }
+  .resultsRow .chartCell { grid-area: chart; }
+  .resultsRow .chartCell .chart { margin-top: 0; }
+  .resultsRow .notes { grid-area: notes; }
+}
+
+/* A: product showcase */
+.a { display: grid; }
+.aTop { display: grid; gap: 28px; }
+.side { display: grid; align-content: start; gap: 28px; }
+@media (min-width: 1000px) {
+  .aTop { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+}
+
+/* B: three screens, one journey */
+.eco { display: grid; gap: 24px; counter-reset: none; }
+.step { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 10px; font: 400 18px "Satoshi", sans-serif; }
+.step b { font-weight: 400; font-size: 13px; color: var(--green); }
+.step span { flex-basis: 100%; font: 400 13px var(--font-sans), "Satoshi", sans-serif; color: var(--cap); }
+.app { margin: 0; }
+.app .plate { padding: 14px; }
+.app img { max-width: 300px; margin-inline: auto; }
+.bRow { display: grid; gap: 28px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+@media (min-width: 640px) { .eco { grid-template-columns: 1fr 1fr; } .ecoMain { grid-column: 1 / -1; } }
+@media (min-width: 1000px) {
+  .eco { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .ecoMain { grid-column: auto; }
+  .bRow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; }
+}
+
+/* C: results first */
+.c { display: grid; gap: 32px; }
+.c .side { gap: 18px; }
+@media (min-width: 1000px) {
+  .c { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .cChart .big dd { font-size: 52px; }
+}
+
+/* more work: three quiet rows */
+.more { margin-top: 48px; }
+.moreH { font-size: 14px; color: var(--cap); }
+.more ul { margin-top: 8px; border-top: 1px solid var(--line); }
+.more a { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.more b { font-weight: 500; }
+.more span:not(:global(.sr-only)) { grid-column: 1; font-size: 14px; color: var(--sec); }
+.more svg { grid-column: 2; grid-row: 1 / span 2; color: var(--green); }
+.more a:hover b { color: var(--green); }
+@media (min-width: 760px) {
+  .more a { grid-template-columns: 200px 1fr auto; }
+  .more span:not(:global(.sr-only)) { grid-column: 2; grid-row: 1; }
+  .more svg { grid-column: 3; grid-row: 1; }
+}
+
+/* one chart per screen size; the hidden one is display:none so screen readers skip it too */
+.chartNarrow { display: none; }
+@media (max-width: 599px) { .chartWide { display: none; } .chartNarrow { display: block; } }

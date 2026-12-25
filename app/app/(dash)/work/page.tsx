@@ -13,9 +13,9 @@ export default async function WorkPage() {
   if (!isClient(user.role) || !user.clientId) return <EmptyState icon="lock" title="Client portal" body="Work updates are shown to clients. The team posts them from each client's page." />;
   const updates = await listUpdates(user.clientId);
   return (
-    <>
-      <PageHeader title="Updates" description="What the Jadeed team did for you, why, and what comes next — in plain words." />
-      <UpdateList updates={updates} empty="No updates yet. The team posts one each week, and a short report each month." />
-    </>
+    <div className="mx-auto max-w-[760px]">
+      <PageHeader title="Updates" description="What we did, why, and what comes next." />
+      <UpdateList updates={updates} empty="No updates yet. The team's first one will appear here." />
+    </div>
   );
 }

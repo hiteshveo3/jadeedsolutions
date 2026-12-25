@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="snow" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#fffef6"/><stop offset="48%" stop-color="#f3eadb"/><stop offset="100%" stop-color="#c6b49d"/></linearGradient>
+    <linearGradient id="chalk" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#ffffff"/><stop offset="48%" stop-color="#f8f7f4"/><stop offset="100%" stop-color="#dddad4"/></linearGradient>
+    <linearGradient id="blue" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#a4d7f9"/><stop offset="48%" stop-color="#68afe8"/><stop offset="100%" stop-color="#4979bb"/></linearGradient>
+    <linearGradient id="ink" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#6986a4"/><stop offset="48%" stop-color="#385976"/><stop offset="100%" stop-color="#233d58"/></linearGradient>
+    <linearGradient id="silver" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#e6eff1"/><stop offset="48%" stop-color="#c0d0da"/><stop offset="100%" stop-color="#8e9fac"/></linearGradient>
+    <linearGradient id="coral" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#ffaf92"/><stop offset="48%" stop-color="#f78060"/><stop offset="100%" stop-color="#da503c"/></linearGradient>
+    <linearGradient id="plum" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#c1b5f4"/><stop offset="48%" stop-color="#9a85dd"/><stop offset="100%" stop-color="#755cbe"/></linearGradient>
+    <linearGradient id="apricot" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#ffdaa9"/><stop offset="48%" stop-color="#f8b47c"/><stop offset="100%" stop-color="#e3894e"/></linearGradient>
+    <linearGradient id="glass" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#e0f7fb"/><stop offset="48%" stop-color="#c0e8f4"/><stop offset="100%" stop-color="#8bc5e0"/></linearGradient>
+    <linearGradient id="kraft" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#f4c69d"/><stop offset="48%" stop-color="#cc9368"/><stop offset="100%" stop-color="#a06747"/></linearGradient>
+    <linearGradient id="rim" x1="22%" y1="0" x2="65%" y2="100%"><stop stop-color="#fff" stop-opacity=".64"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#41372c" stop-opacity=".14"/></linearGradient>
+    <filter id="raised" x="-35%" y="-35%" width="170%" height="190%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="4.8" flood-color="#162431" flood-opacity=".24"/></filter>
+  </defs>
+  <g filter="url(#raised)"><g transform="rotate(-6 155 169)"><rect x="51" y="33" width="206" height="242" rx="28" transform="translate(0 6)" fill="#aeaba9"/>
+  <rect x="51" y="33" width="206" height="242" rx="28" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  <circle cx="83" cy="67" r="16" transform="translate(0 3)" fill="#534692"/>
+  <circle cx="83" cy="67" r="16" fill="url(#plum)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="110" y="57" width="97" height="10" rx="5" fill="url(#ink)"/>
+  <rect x="110" y="73" width="55" height="8" rx="4" fill="url(#silver)"/>
+  <rect x="69" y="99" width="168" height="134" rx="16" transform="translate(0 3)" fill="#629abd"/>
+  <rect x="69" y="99" width="168" height="134" rx="16" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.4"/>
+  <g filter="url(#raised)"><path d="M118 152v-10c0-32 45-32 45 0v10" stroke="url(#kraft)" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 147H179Q184 147 185 154L190 206Q190 215 182 215H99Q91 215 91 206L97 154Q98 147 104 147Z" transform="translate(0 4)" fill="#bf6638"/>
+  <path d="M104 147H179Q184 147 185 154L190 206Q190 215 182 215H99Q91 215 91 206L97 154Q98 147 104 147Z" fill="url(#apricot)" stroke="url(#rim)" stroke-width="2.4"/>
+  <circle cx="118" cy="161" r="4" fill="url(#kraft)"/>
+  <circle cx="163" cy="161" r="4" fill="url(#kraft)"/>
+  <path d="M118 159v5c0 26 45 26 45 0v-5" stroke="url(#snow)" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M79 248Q66 236 73 230Q80 224 87 232Q94 224 101 230Q107 236 95 248L87 255Z" transform="translate(0 3)" fill="#a53d2f"/>
+  <path d="M79 248Q66 236 73 230Q80 224 87 232Q94 224 101 230Q107 236 95 248L87 255Z" fill="url(#coral)" stroke="url(#rim)" stroke-width="2.4"/>
+  <g filter="url(#raised)"><g transform="rotate(10 234 228)"><path d="M193 178H263Q290 178 290 206V225Q290 251 263 251H232L209 271Q202 276 202 267V251H193Q166 251 166 225V204Q166 178 193 178Z" transform="translate(0 5)" fill="#315794"/>
+  <path d="M193 178H263Q290 178 290 206V225Q290 251 263 251H232L209 271Q202 276 202 267V251H193Q166 251 166 225V204Q166 178 193 178Z" fill="url(#blue)" stroke="url(#rim)" stroke-width="2.4"/>
+  <circle cx="200" cy="214" r="7" transform="translate(0 2)" fill="#aeaba9"/>
+  <circle cx="200" cy="214" r="7" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  <circle cx="228" cy="214" r="7" transform="translate(0 2)" fill="#aeaba9"/>
+  <circle cx="228" cy="214" r="7" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  <circle cx="256" cy="214" r="7" transform="translate(0 2)" fill="#aeaba9"/>
+  <circle cx="256" cy="214" r="7" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  </g>
+  </g>
+  </g>
+  </g>
+</svg>

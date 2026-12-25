@@ -49,8 +49,6 @@ This guide explains the complete process.
 | **11. Place images** | Add relevant media to website pages | AI coding agent / CMS |
 | **12. Validate** | Check accessibility, performance and SEO | Browser / SEO tools |
 
-![Workflow for turning public Instagram media into SEO-ready website images](https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80)
-
 ## 1. Why This Problem Happens During Real Website Projects
 
 Website development is often described as if every project begins with perfect inputs.
@@ -154,7 +152,7 @@ That makes it useful when the goal is not:
 but instead:
 *"Create a local archive of the media currently available from this public business profile."*
 
-![Instaloader downloading public Instagram posts in Windows PowerShell](https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80)
+![instaloader](/screenshots/instaloader.webp)
 
 ## 5. Installing Python on Windows
 
@@ -188,6 +186,8 @@ pip install instaloader
 \`\`\`
 
 Using \`python -m pip\` is usually preferable when multiple Python installations exist because it makes the Python environment being used more explicit.
+
+![python-windows](/screenshots/python-windows.webp)
 
 ## 6. Downloading a Public Instagram Profile Without Logging In
 
@@ -256,8 +256,6 @@ client-media/
 
 Preserving original assets gives you a recovery point if something goes wrong later.
 
-![Folder structure for organizing downloaded website images](https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1200&q=80)
-
 ## 8. Downloading Reels
 
 Instaloader also documents a \`--reels\` option.
@@ -279,6 +277,8 @@ For many service-business projects, videos can be useful for:
 
 But do not automatically place dozens of heavy videos on a website.
 Retrieving an asset and publishing an asset are two separate decisions.
+
+![instaloader-cli](/screenshots/instaloader-cli.webp)
 
 ## 9. The Business-Profile Error We Encountered
 
@@ -369,8 +369,6 @@ If those correctly point to the active Python installation, simply use \`python 
 
 There is no reason to turn a small environment-path problem into a reinstall-everything problem.
 
-![Checking Python and pip paths in Windows PowerShell](https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80)
-
 ## 12. Downloading the Images Is Only 20% of the Job
 
 This is where the workflow becomes much more interesting.
@@ -451,7 +449,7 @@ Google describes Antigravity's agents as capable of working across the editor, t
 The important change is not simply: *AI writes Python.*
 It is: **AI can help manage an entire sequence of related development operations.**
 
-![AI-assisted workflow for organizing and optimizing hundreds of images](https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80)
+![google-antigravity](/screenshots/google-antigravity.webp)
 
 ## 15. Convert Heavy Images to WebP
 
@@ -490,6 +488,8 @@ The better workflow is:
 **Image purpose → Required dimensions → Compression → Final output**
 not:
 *Every image → 1920 px*
+
+![google-webp](/screenshots/google-webp.webp)
 
 ## 16. Do Not Confuse Image SEO With Keyword Stuffing
 
@@ -678,8 +678,6 @@ Here is what the complete project might look like:
 
 Now you no longer have 800 disconnected files. You have a structured visual content library supporting your website architecture.
 
-![Turning hundreds of unorganized images into categorized website assets](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80)
-
 ## 25. AI Can Also Help Generate Image Alt Text — But Review It
 
 Alt text has an accessibility purpose. It should communicate useful information about an image when the image cannot be perceived.
@@ -695,6 +693,8 @@ A human who understands the project might improve it to:
 The second description contains useful details because the reviewer actually knows what is visible.
 
 Do not force geographical keywords into alt text when the image does not communicate anything geographical. Do not turn alt text into a keyword container.
+
+![yt-SfC27XgelgE](/screenshots/yt-SfC27XgelgE.webp)
 
 ## 26. Preserve Context From Instagram Captions
 
@@ -819,8 +819,6 @@ Humans remain responsible for strategy, factual accuracy, permissions, customer 
 Here is the entire system in one view:
 
 **Client Website Project ↓ Existing Assets Missing ↓ Authorized Public Instagram Profile ↓ Instaloader ↓ Original Media Archive ↓ Python Inventory ↓ Duplicate / Quality Filtering ↓ AI Visual Classification ↓ Semrush Keyword Research ↓ Service + Search Intent Mapping ↓ Image-to-Page Mapping ↓ Human Approval ↓ SEO-Friendly Filenames ↓ Accurate Alt Text ↓ Resize ↓ WebP / AVIF ↓ Media Manifest ↓ Antigravity / Codex / AI Coding Agent ↓ Website Integration ↓ Performance + Accessibility Review ↓ Production**
-
-![Complete Instagram image download and SEO optimization workflow](https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80)
 `;
 
 export const articleFaqs = [

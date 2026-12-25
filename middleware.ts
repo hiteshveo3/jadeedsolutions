@@ -17,21 +17,27 @@ export function middleware(request: NextRequest) {
   const host = request.headers.get("host") ?? "";
   const onAppHost = host.startsWith("app.");
   const base = onAppHost ? "" : "/app";
-  const internalPath = onAppHost && !url.pathname.startsWith("/app") ? `/app${url.pathname === "/" ? "" : url.pathname}` : url.pathname;
+  // /applications on the dashboard host is a page, not an /app prefix.
+  const hasAppPrefix = url.pathname === "/app" || url.pathname.startsWith("/app/");
+  const internalPath = onAppHost && !hasAppPrefix ? `/app${url.pathname === "/" ? "" : url.pathname}` : url.pathname;
 
   const isLogin = internalPath === "/app/login";
   if (!isLogin && internalPath.startsWith("/app") && !request.cookies.has(SESSION_COOKIE)) {
     const login = new URL(`${base}/login`, request.url);
-    const next = onAppHost ? url.pathname : url.pathname.replace(/^\/app/, "") || "/";
+    const next = `${internalPath.slice("/app".length) || "/"}${url.search}`;
     if (next !== "/") login.searchParams.set("next", next);
     return NextResponse.redirect(login);
   }
 
+  // An expired session is only found out on the server: the page then knows where to come back to.
+  const headers = new Headers(request.headers);
+  headers.set("x-app-path", `${internalPath.slice("/app".length) || "/"}${request.nextUrl.search}`);
+
   if (onAppHost && internalPath !== url.pathname) {
     url.pathname = internalPath;
-    return NextResponse.rewrite(url);
+    return NextResponse.rewrite(url, { request: { headers } });
   }
-  return NextResponse.next();
+  return NextResponse.next({ request: { headers } });
 }
 
 export const config = {

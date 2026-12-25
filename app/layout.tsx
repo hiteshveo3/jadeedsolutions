@@ -1,49 +1,24 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { CommandSearch } from "@/components/CommandSearch";
+import { GlobalHeader } from "@/components/jadeed-global/GlobalHeader";
+import { GlobalFooter } from "@/components/jadeed-global/GlobalFooter";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { FaqMotion } from "@/components/site/FaqMotion";
 import { SiteChrome } from "@/components/site/SiteChrome";
-import { searchItems } from "@/lib/ai/knowledge";
+import { MotionDefaults } from "@/components/site/MotionDefaults";
+import { MainShell } from "@/components/site/MainShell";
 import { siteConfig } from "@/lib/site";
 
 // Fonts are self-hosted from app/fonts (latin subset, downloaded from Google Fonts)
 // so a build never depends on Google Fonts: on 2026-10-19 Vercel's build failed in
 // next/font/google while the same build passed locally.
-const dmSans = localFont({
-  src: "./fonts/dm-sans-latin-var.woff2",
-  weight: "100 1000",
-  variable: "--font-sans",
-  display: "swap",
-});
+// Typeface (owner, 19 Dec 2026): Satoshi everywhere, from Fontshare (free for commercial use).
+// Headings and body use Regular 400 (Light 300 was tried on 19 Dec and read too thin).
+// --font-sans and --font-display are set in globals.css.
+const SATOSHI = "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap";
 
-// FINAL heading font (2026-10-04): Urbanist. Body stays DM Sans.
-// Headings render at 600 (readability fix, 2026-10-19); 700/800 stay available for the
-// few bold display accents.
-const urbanist = localFont({
-  src: "./fonts/urbanist-latin-var.woff2",
-  weight: "600 800",
-  variable: "--font-display",
-  display: "swap",
-});
-
-// Small handwritten accents (≤10% of a page, Round 2).
-const caveat = localFont({
-  src: "./fonts/caveat-latin-var.woff2",
-  weight: "600 700",
-  variable: "--font-hand",
-  display: "swap",
-});
-
-// Sticker font, used rarely (1–2 stickers on the site, Round 2).
-const chewy = localFont({
-  src: "./fonts/chewy-latin-400.woff2",
-  weight: "400",
-  variable: "--font-sticker",
-  display: "swap",
-});
+// Pages are rebuilt hourly so scheduled blog articles appear on their date.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -109,22 +84,28 @@ export default function RootLayout({
     sameAs: [...Object.values(siteConfig.social), siteConfig.trustpilotUrl, siteConfig.clutchUrl, siteConfig.goodfirmsUrl],
   };
 
+  // Browser extensions add attributes to <html> and <body> before React starts; ignore only those.
   return (
-    <html lang="en" className={`${dmSans.variable} ${urbanist.variable} ${caveat.variable} ${chewy.variable}`}>
-      <body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={SATOSHI} />
+      </head>
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <FaqMotion />
         <SiteChrome>
-          <Navbar />
-          <CommandSearch items={searchItems()} />
+          <GlobalHeader />
         </SiteChrome>
-        <main>{children}</main>
+        <MotionDefaults>
+          <MainShell>{children}</MainShell>
+        </MotionDefaults>
         <SiteChrome>
-          <Footer />
-          {/* Room for the phone action bar (Jadeed AI + free audit). */}
-          <div className="h-[84px] md:hidden" aria-hidden="true" />
+          <GlobalFooter />
           <ChatWidget />
         </SiteChrome>
       </body>

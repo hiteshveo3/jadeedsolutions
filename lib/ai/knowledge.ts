@@ -1,11 +1,11 @@
-import { posts } from "@/lib/blog";
+import { livePosts } from "@/lib/blog";
 import { pricingFaqs } from "@/lib/pricing-faqs";
 import { caseStudies } from "@/lib/case-studies";
 import { comparisons } from "@/lib/comparisons";
 import { guides } from "@/lib/guides";
 import { industries } from "@/lib/industries";
 import { goodFit, notResults, partnership, partnershipCopy, partnershipTerms } from "@/lib/partnership";
-import { googleAggregate } from "@/lib/reviews";
+import { trustpilotAggregate } from "@/lib/reviews";
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
 
@@ -46,7 +46,7 @@ const strip = (md: string) =>
 const join = (...parts: (string | false | undefined | null)[]) => parts.filter(Boolean).join(" ");
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).replace(/\s+\S*$/, "")}…` : s);
 
-const FIXED = "Fixed plans: local SEO from £300 a month with no setup fee and a 6-month minimum; websites from £199; apps and paid ads are quoted up front. Ad spend is paid by the client straight to Google or Meta, never marked up.";
+const FIXED = "You can request a separate quote for SEO, a website, ad management or software through the application. Ad spend is paid by the client directly.";
 
 function coreDocs(): KnowledgeDoc[] {
   const fee = partnership.feePercent;
@@ -57,7 +57,7 @@ function coreDocs(): KnowledgeDoc[] {
       path: "/",
       group: "Pages",
       summary: siteConfig.tagline,
-      text: join(siteConfig.description, `A remote team in Narowal, Pakistan, working with clients in the UK, US, Canada and UAE.`, `Rated ${googleAggregate.score} on Google ${googleAggregate.label}. Around 10 active clients.`),
+      text: join(siteConfig.description, `A remote team in Narowal, Pakistan, working with clients in the UK, US, Canada and UAE.`, `Rated ${trustpilotAggregate.score} on Trustpilot ${trustpilotAggregate.label}, and 5.0 on Clutch from 1 review. A small, growing client list.`),
     },
     {
       id: "pricing",
@@ -65,7 +65,7 @@ function coreDocs(): KnowledgeDoc[] {
       title: "Pricing",
       path: "/pricing",
       group: "Pricing",
-      summary: "Fixed plans, or the Growth Partnership: £0 upfront and 10% of paid jobs.",
+      summary: "The Growth Partnership: up to 10% of eligible revenue, 5% for larger businesses.",
       text: join(FIXED, `Growth Partnership: ${partnershipCopy.oneLiner}`, partnershipCopy.upfront, partnershipCopy.percentageRule, partnershipCopy.flatRate),
     },
     {
@@ -84,7 +84,7 @@ function coreDocs(): KnowledgeDoc[] {
       path: "/pricing",
       group: "Pricing",
       summary: "A completed job your customer paid for — nothing less.",
-      text: join(`A result needs all three: the customer came through Jadeed, the work was completed, and the customer paid.`, `${notResults.join(", ")} are never results on their own.`, partnershipCopy.whatIsFree),
+      text: join(partnershipCopy.qualified, `${notResults.join(", ")} are never results on their own.`, partnershipCopy.notBillable, partnershipCopy.whatIsFree),
     },
     {
       id: "term",
@@ -93,7 +93,7 @@ function coreDocs(): KnowledgeDoc[] {
       path: "/pricing",
       group: "Pricing",
       summary: partnershipCopy.termShort,
-      text: join(partnershipCopy.commitment, "Fixed SEO plans have a 6-month minimum."),
+      text: join(partnershipCopy.commitment),
     },
     {
       id: "attribution",
@@ -102,16 +102,34 @@ function coreDocs(): KnowledgeDoc[] {
       path: "/pricing",
       group: "Pricing",
       summary: "Which customers count — and which never do.",
-      text: join(partnershipCopy.attributionWindow, partnershipCopy.existingCustomers, partnershipCopy.repeatCustomers, partnershipCopy.refunds),
+      text: join(partnershipCopy.attributionWindow, partnershipCopy.existingCustomers, partnershipCopy.untracked, partnershipCopy.repeatCustomers, partnershipCopy.refunds, partnershipCopy.endingTail),
     },
     {
       id: "reporting",
-      tags: "report reports reporting track tracking proof evidence bank statements invoices trust crm",
-      title: "Reporting and trust",
+      tags: "report reports reporting track tracking proof evidence bank statements statement invoices trust crm call recording whatsapp tracked number",
+      title: "Reporting, statements and proof",
       path: "/pricing",
       group: "Pricing",
-      summary: "You mark what happened; your confirmation is the report.",
-      text: join(partnershipCopy.tracking, partnershipCopy.trust, partnershipCopy.disputes, partnershipCopy.invoicing),
+      summary: "We keep the record; you only correct us.",
+      text: join(partnershipCopy.tracking, partnershipCopy.proof, partnershipCopy.statement, partnershipCopy.callLog, partnershipCopy.trust, partnershipCopy.disputes, partnershipCopy.invoicing),
+    },
+    {
+      id: "official-invoices",
+      tags: "invoice invoices fake scam fraud bank details payment link whatsapp email official",
+      title: "Official invoices only",
+      path: "/terms",
+      group: "Pricing",
+      summary: "Jadeed invoices exist only in your dashboard.",
+      text: partnershipCopy.officialInvoices,
+    },
+    {
+      id: "big-ticket",
+      tags: "furniture interiors big large high ticket lower percentage 5% custom monthly fee website cost",
+      title: "Large orders and custom agreements",
+      path: "/pricing",
+      group: "Pricing",
+      summary: "A lower percentage can work for big orders.",
+      text: join(partnershipCopy.bigTicket, partnershipCopy.customVariant, partnershipCopy.noPromise),
     },
     {
       id: "territory",
@@ -120,7 +138,7 @@ function coreDocs(): KnowledgeDoc[] {
       path: "/pricing",
       group: "Pricing",
       summary: "Your area, agreed in writing.",
-      text: join(partnershipCopy.territoryRule, "Whether your area is open is confirmed by the team after the free audit, within 24 hours.", partnershipCopy.territoryCooperation),
+      text: join(partnershipCopy.territoryRule, "Whether your area is open is confirmed by the team after reading the application.", partnershipCopy.territoryCooperation),
     },
     {
       id: "regulated",
@@ -154,8 +172,8 @@ function coreDocs(): KnowledgeDoc[] {
       title: "How it works",
       path: "/how-it-works",
       group: "Pages",
-      summary: "Free audit, fix the foundations, grow visibility, report every month.",
-      text: "Free growth plan and audit, with a reply within 24 hours. Then the foundations: Google Business Profile, tracking, mobile call routes and service pages. Then visibility: content, reviews, genuine local pages and optional ads. Monthly reporting on enquiries and booked work.",
+      summary: "Written assessment, fix the foundations, grow visibility, report every month.",
+      text: "Guided application, read by the founder. Then the foundations: Google Business Profile, tracking, mobile call routes and service pages. Then visibility: content, reviews, genuine local pages and optional ads. Monthly reporting on enquiries and booked work.",
     },
     {
       id: "contact",
@@ -163,8 +181,8 @@ function coreDocs(): KnowledgeDoc[] {
       title: "Contact Jadeed",
       path: "/contact",
       group: "Pages",
-      summary: "WhatsApp, email or a free growth plan.",
-      text: `WhatsApp or call ${siteConfig.phone}. Email ${siteConfig.email}. Address: ${siteConfig.address}. The free growth plan form is on the contact page; the team replies within 24 hours.`,
+      summary: "WhatsApp, email or a partnership application.",
+      text: `WhatsApp or call ${siteConfig.phone}. Email ${siteConfig.email}. Address: ${siteConfig.address}. Find our details at /contact/details and the guided application at /apply and /contact; Sameer reads every application himself. No reply time is promised because of time zones.`,
     },
     {
       id: "about",
@@ -187,7 +205,7 @@ function coreDocs(): KnowledgeDoc[] {
 
 function contentDocs(): KnowledgeDoc[] {
   const docs: KnowledgeDoc[] = [];
-  pricingFaqs.forEach((f, i) => docs.push({ id: `pricing-faq-${i}`, title: f.q, path: "/pricing", group: "FAQ", summary: cut(f.a, 140), text: f.a }));
+  pricingFaqs.forEach((f) => docs.push({ id: `pricing-faq-${f.id}`, title: f.q, path: `/pricing#faq-${f.id}`, group: "FAQ", summary: cut(f.a, 140), text: f.a }));
   for (const s of services) {
     const path = `/services/${s.slug}`;
     docs.push({ id: `service-${s.slug}`, title: s.title, path, group: "Services", summary: s.summary, tags: `${s.slug.replace(/-/g, " ")} ${s.category} ${s.priceLabel}`, text: join(s.summary, s.description, `Price: ${s.priceLabel}.`, `Included: ${s.included.join("; ")}.`, s.cost.paragraphs.join(" "), s.cost.note) });
@@ -210,7 +228,7 @@ function contentDocs(): KnowledgeDoc[] {
   for (const study of caseStudies.filter((x) => !x.draft)) {
     docs.push({ id: `case-${study.id}`, title: `${study.client} case study`, path: `/case-studies/${study.id}`, group: "Pages", summary: cut(study.summary, 140), text: join(`${study.client}, ${study.industry}, ${study.location}.`, study.summary, study.metrics.map((m) => `${m.value} ${m.label}`).join("; "), study.highlights.join(" ")) });
   }
-  for (const p of posts) {
+  for (const p of livePosts()) {
     docs.push({ id: `post-${p.slug}`, title: p.title, path: `/blog/${p.slug}`, group: "Blog", summary: cut(p.excerpt, 140), text: p.excerpt });
   }
   return docs;
@@ -224,9 +242,12 @@ const tokens = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-
 type Index = { docs: KnowledgeDoc[]; tf: Map<string, number>[]; len: number[]; df: Map<string, number>; avg: number };
 /* Built once per module load (a code change in dev rebuilds it). */
 let cached: Index | null = null;
+let cachedDay = "";
 
 function index(): Index {
-  if (cached) return cached;
+  const today = new Date().toISOString().slice(0, 13);
+  if (cached && cachedDay === today) return cached;
+  cachedDay = today;
   const docs = [...coreDocs(), ...contentDocs()];
   const df = new Map<string, number>();
   const tf = docs.map((d) => {

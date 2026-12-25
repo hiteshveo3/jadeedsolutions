@@ -1,3 +1,8 @@
+import { FilmButton } from "@/components/films/FilmButton";
+import { CardSection } from "@/components/cards/CardSection";
+import { ArtGrid } from "@/components/site/ArtGrid";
+import { IllustratedExamples } from "@/components/site/IllustratedExamples";
+import { serviceArt } from "@/lib/art-placements";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WhatsappIcon } from "@/components/icons";
@@ -5,7 +10,7 @@ import { services, getService } from "@/lib/services";
 import { getCaseStudiesForService } from "@/lib/case-studies";
 import { getPost } from "@/lib/blog";
 import { getGuide } from "@/lib/guides";
-import { siteConfig } from "@/lib/site";
+import { defaultOgImage, siteConfig } from "@/lib/site";
 import { AlphaProof } from "@/components/site/AlphaProof";
 import { AdsSimulator, DeviceFrames, EnquirySorter, SearchBeforeAfter, VisibilityGauge } from "@/components/jadeed/tools";
 import {
@@ -25,6 +30,20 @@ import {
   TextLink,
 } from "@/components/site/ui";
 
+/* "Get a free plan" keeps the service the visitor was reading about; they can still change it. */
+const planLabel: Record<string, string> = {
+  seo: "Request an SEO plan",
+  "web-development": "Request a website plan",
+  "digital-advertising": "Request an ads plan",
+  "app-development": "Request an app quote",
+};
+const planHref: Record<string, string> = {
+  seo: "/contact?from=contact&service=package&package=seo",
+  "web-development": "/contact?from=contact&service=package&package=website",
+  "digital-advertising": "/contact?from=contact&service=package&package=ads",
+  "app-development": "/contact?from=contact&service=software&package=app",
+};
+
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -40,7 +59,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     title: service.seoTitle,
     description: service.seoDescription,
     alternates: { canonical: url },
-    openGraph: { title: service.seoTitle, description: service.seoDescription, url },
+    openGraph: { title: service.seoTitle, description: service.seoDescription, url, images: [defaultOgImage] },
   };
 }
 
@@ -75,6 +94,13 @@ const tools: Record<string, { title: string; lead: string; panels: React.ReactNo
   },
 };
 
+const serviceCards: Record<string, number[]> = {
+  seo: [19, 11, 13],
+  "web-development": [4, 8, 50],
+  "app-development": [4, 28, 22],
+  "digital-advertising": [55, 60, 61],
+};
+
 export default async function ServiceSlugPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
   const service = getService(params.slug);
@@ -106,15 +132,31 @@ export default async function ServiceSlugPage(props: { params: Promise<{ slug: s
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.title }]}
         eyebrow={service.category}
         title={service.h1}
-        lead={service.description}
+        lead={<>{service.description}<span className="mt-3 block text-[15px] opacity-80">Requesting a plan takes a quick sign-in first. Prefer to talk? WhatsApp us below.</span></>}
         actions={
           <>
-            <ButtonLink href="/contact">Get a free plan</ButtonLink>
+            <ButtonLink href={planHref[service.slug] ?? "/contact"}>{planLabel[service.slug] ?? "Request a plan"}</ButtonLink>
             <ButtonLink href={siteConfig.whatsappHref} variant="outlineLight" icon={WhatsappIcon}>WhatsApp us</ButtonLink>
+            <FilmButton film="services" />
           </>
         }
         aside={<FactRows title="At a glance" rows={service.atAGlance} />}
       />
+
+      <nav aria-label="On this page" className="border-b border-[#e3e7dc] bg-[#ffffff]">
+        <ul className="container flex max-w-[1200px] flex-wrap gap-x-2 gap-y-1 py-3 text-[15px] font-medium">
+          <li className="flex items-center pr-2 text-[#4a544a]">On this page:</li>
+          {[
+            ["What's included", "#included-heading"],
+            ...(service.slug in tools ? [["See it working", "#see-heading"]] : []),
+            ["How it works", "#process-heading"],
+            ["Pricing", "#cost-heading"],
+            ["FAQs", "#faq-heading"],
+          ].map(([label, href]) => (
+            <li key={href}><a href={href} className="inline-flex min-h-11 items-center rounded-full px-3 text-[#0b1f10] underline decoration-[#98ab96] underline-offset-4 hover:bg-[#eef2e7]">{label}</a></li>
+          ))}
+        </ul>
+      </nav>
 
       <Section tone="cream" labelledBy="overview-heading">
         <SectionHeader id="overview-heading" eyebrow={service.tagline} title={service.overview.heading} />
@@ -132,21 +174,27 @@ export default async function ServiceSlugPage(props: { params: Promise<{ slug: s
           <SectionHeader id="see-heading" tone="green" eyebrow="See it working" title={tools[service.slug].title} lead={tools[service.slug].lead} />
           <div className="mt-10 grid gap-4 lg:grid-cols-2">
             {tools[service.slug].panels.map((panel, i) => (
-              <div key={i} className={`rounded-[26px] border border-white/[0.08] bg-white/[0.05] p-6 sm:p-8 ${tools[service.slug].panels.length === 1 ? "lg:col-span-2" : ""}`}>{panel}</div>
+              <div key={i} className={`min-w-0 surface rounded-[16px] p-5 sm:p-8 ${tools[service.slug].panels.length === 1 ? "lg:col-span-2" : ""}`}>{panel}</div>
             ))}
           </div>
+          {service.slug === "app-development" && (
+            <div className="mt-6">
+              <TextLink href="/our-approach">See how we hand a store over to its owner</TextLink>
+            </div>
+          )}
         </Section>
       )}
 
+      {service.slug === "app-development" && <IllustratedExamples story="app" />}
       <Section tone="white" labelledBy="included-heading">
         <SectionHeader id="included-heading" eyebrow="The package" title="What's included — and who it's for" />
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_.75fr] lg:gap-16">
           <div>
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[.15em] text-white/53">Included</p>
+            <p className="mb-3 text-xs font-medium text-white/53">Included</p>
             <CheckList items={service.included} columns={2} />
           </div>
           <div>
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[.15em] text-white/53">Ideal for</p>
+            <p className="mb-3 text-xs font-medium text-white/53">Ideal for</p>
             <CheckList items={service.idealFor} />
           </div>
         </div>
@@ -183,14 +231,14 @@ export default async function ServiceSlugPage(props: { params: Promise<{ slug: s
             </div>
             <p className="mt-6 rounded-[16px] bg-white/[0.06] px-4 py-3 text-sm leading-6 text-white/83">{service.cost.note}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-6">
-              <TextLink href="/pricing" tone="mint">Compare pricing models</TextLink>
+              <TextLink href="/pricing" tone="mint">See partnership pricing</TextLink>
               <TextLink href="/profit-share-handbook" tone="mint">How performance deals work</TextLink>
             </div>
           </div>
           <div className="space-y-10">
             <FactRows tone="mint" title="Price guide" rows={service.cost.rows} />
             <div>
-              <p className="mb-3 text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A]">What affects the price</p>
+              <p className="mb-3 text-xs font-medium text-[#0b1f10]">What affects the price</p>
               <CheckList tone="mint" items={service.priceFactors} />
             </div>
           </div>
@@ -216,6 +264,8 @@ export default async function ServiceSlugPage(props: { params: Promise<{ slug: s
         </div>
       </Section>
 
+      {(serviceArt[service.slug] ?? []).map((set, i) => <ArtGrid key={set.id} set={set} tone={i % 2 ? "sage" : "white"} />)}
+      <CardSection tone="sage" kicker="At a glance" title="How this works with us." cards={serviceCards[service.slug] ?? [8, 26, 50]} />
       <FaqSection items={service.faqs} />
 
       {reading.length > 0 && (

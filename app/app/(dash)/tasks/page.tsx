@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { EmptyState, PageHeader, Panel } from "@/components/system/Page";
-import { NewTaskForm, TaskList } from "@/components/system/TaskList";
+import { EmptyState, PageHeader } from "@/components/system/Page";
+import { NewTaskButton, TaskTabs } from "@/components/system/TaskList";
 import { listStaff, listTasks } from "@/lib/system/data";
 import { appBase, isStaff, requireUser } from "@/lib/system/session";
 
@@ -19,24 +19,9 @@ export default async function TasksPage() {
   const done = tasks.filter((task) => task.status === "done").slice(0, 20);
 
   return (
-    <>
-      <PageHeader title="Tasks" description="Small, clear to-dos. Tie one to a lead from the lead's page." />
-      <div className="space-y-4">
-        <Panel title="New task">
-          <NewTaskForm staff={staff} />
-        </Panel>
-        <Panel title={`Mine · ${mine.length}`}>
-          <TaskList tasks={mine} base={base} empty="Nothing on your list." />
-        </Panel>
-        <Panel title={`Everyone else · ${others.length}`}>
-          <TaskList tasks={others} base={base} empty="Nothing open for the rest of the team." />
-        </Panel>
-        {done.length ? (
-          <Panel title="Done recently">
-            <TaskList tasks={done} base={base} empty="" />
-          </Panel>
-        ) : null}
-      </div>
-    </>
+    <div className="mx-auto max-w-[760px]">
+      <PageHeader title="Tasks" actions={<NewTaskButton staff={staff} main />} />
+      <TaskTabs mine={mine} others={others} done={done} base={base} />
+    </div>
   );
 }

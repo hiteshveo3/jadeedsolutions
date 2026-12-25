@@ -5,7 +5,7 @@ import { InlineMarkdown, LongformMarkdown } from "@/components/longform/Markdown
 import { AskPanel, HeroButton, LongformBody, LongformHero, LongformSection, Pill } from "@/components/longform/Layout";
 import { formatDate } from "@/lib/blog";
 import { comparisons, getComparison } from "@/lib/comparisons";
-import { siteConfig } from "@/lib/site";
+import { defaultOgImage, siteConfig } from "@/lib/site";
 import { FaqCards, LinkRows } from "@/components/site/ui";
 
 export function generateStaticParams() {
@@ -23,7 +23,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     title: page.seoTitle,
     description: page.seoDescription,
     alternates: { canonical: url },
-    openGraph: { type: "article", title: page.h1, description: page.seoDescription, url, modifiedTime: page.updated },
+    openGraph: { type: "article", title: page.h1, description: page.seoDescription, url, modifiedTime: page.updated, images: [defaultOgImage] },
   };
 }
 
@@ -32,11 +32,11 @@ const plain = (markdown: string) => markdown.replace(/\[([^\]]*)\]\([^)]*\)/g, "
 function ChoiceList({ title, items, tone }: { title: string; items: string[]; tone: "them" | "us" }) {
   return (
     <div>
-      <p className={`mb-3 text-xs font-extrabold uppercase tracking-[.14em] ${tone === "us" ? "text-[#BEF70A]" : "text-white/58"}`}>{title}</p>
+      <p className={`mb-3 text-xs font-medium ${tone === "us" ? "text-[#0b1f10]" : "text-white/58"}`}>{title}</p>
       <ul className="border-t border-white/[0.08] text-[15px] leading-6">
         {items.map((item) => (
           <li key={item} className="flex gap-3 border-b border-white/[0.08] py-3.5">
-            <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${tone === "us" ? "bg-transparent text-[#BEF70A]" : "bg-transparent text-white/68"}`} aria-hidden="true">
+            <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${tone === "us" ? "bg-transparent text-[#0b1f10]" : "bg-transparent text-white/68"}`} aria-hidden="true">
               <HugeiconsIcon icon={CheckIcon} size={12} strokeWidth={2.6} />
             </span>
             <span className="text-white/83">{item}</span>
@@ -163,7 +163,7 @@ export default async function ComparePage(props: { params: Promise<{ slug: strin
         />
 
         <div className="mt-12">
-          <p className="mb-4 text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A]">Other comparisons</p>
+          <p className="mb-4 text-xs font-medium text-[#0b1f10]">Other comparisons</p>
           <LinkRows items={others.map((c) => ({ href: `/compare/${c.slug}`, label: c.h1 }))} />
         </div>
       </LongformBody>

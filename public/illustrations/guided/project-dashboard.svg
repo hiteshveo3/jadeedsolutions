@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <linearGradient id="snow" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#fffef6"/><stop offset="48%" stop-color="#f3eadb"/><stop offset="100%" stop-color="#c6b49d"/></linearGradient>
+    <linearGradient id="chalk" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#ffffff"/><stop offset="48%" stop-color="#f8f7f4"/><stop offset="100%" stop-color="#dddad4"/></linearGradient>
+    <linearGradient id="blue" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#a4d7f9"/><stop offset="48%" stop-color="#68afe8"/><stop offset="100%" stop-color="#4979bb"/></linearGradient>
+    <linearGradient id="teal" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#8de0d7"/><stop offset="48%" stop-color="#42b8b7"/><stop offset="100%" stop-color="#30868b"/></linearGradient>
+    <linearGradient id="ink" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#6986a4"/><stop offset="48%" stop-color="#385976"/><stop offset="100%" stop-color="#233d58"/></linearGradient>
+    <linearGradient id="coral" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#ffaf92"/><stop offset="48%" stop-color="#f78060"/><stop offset="100%" stop-color="#da503c"/></linearGradient>
+    <linearGradient id="apricot" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#ffdaa9"/><stop offset="48%" stop-color="#f8b47c"/><stop offset="100%" stop-color="#e3894e"/></linearGradient>
+    <linearGradient id="glass" x1="20%" y1="0%" x2="65%" y2="100%"><stop offset="0" stop-color="#e0f7fb"/><stop offset="48%" stop-color="#c0e8f4"/><stop offset="100%" stop-color="#8bc5e0"/></linearGradient>
+    <linearGradient id="rim" x1="22%" y1="0" x2="65%" y2="100%"><stop stop-color="#fff" stop-opacity=".64"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#41372c" stop-opacity=".14"/></linearGradient>
+    <filter id="raised" x="-35%" y="-35%" width="170%" height="190%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="4.8" flood-color="#162431" flood-opacity=".24"/></filter>
+  </defs>
+  <g filter="url(#raised)"><g transform="rotate(-3 160 160)"><rect x="25" y="51" width="270" height="211" rx="24" transform="translate(0 6)" fill="#1b2d42"/>
+  <rect x="25" y="51" width="270" height="211" rx="24" fill="url(#ink)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="39" y="65" width="242" height="184" rx="14" fill="url(#chalk)"/>
+  <rect x="55" y="81" width="96" height="13" rx="6.5" fill="url(#ink)"/>
+  <rect x="203" y="81" width="54" height="13" rx="6.5" fill="url(#teal)"/>
+  <g transform="translate(54 111)"><rect x="0" y="0" width="65" height="119" rx="9" transform="translate(0 2)" fill="#a5907a"/>
+  <rect x="0" y="0" width="65" height="119" rx="9" fill="url(#snow)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="6" y="9" width="53" height="11" rx="5.5" fill="url(#blue)"/>
+  <rect x="7" y="30" width="51" height="19" rx="6" transform="translate(0 2)" fill="#aeaba9"/>
+  <rect x="7" y="30" width="51" height="19" rx="6" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="7" y="57" width="51" height="19" rx="6" transform="translate(0 2)" fill="#aeaba9"/>
+  <rect x="7" y="57" width="51" height="19" rx="6" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="7" y="84" width="51" height="19" rx="6" transform="translate(0 2)" fill="#aeaba9"/>
+  <rect x="7" y="84" width="51" height="19" rx="6" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  </g>
+  <g transform="translate(126 111)"><rect x="0" y="0" width="65" height="119" rx="9" transform="translate(0 2)" fill="#a5907a"/>
+  <rect x="0" y="0" width="65" height="119" rx="9" fill="url(#snow)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="6" y="9" width="53" height="11" rx="5.5" fill="url(#coral)"/>
+  <rect x="7" y="30" width="51" height="19" rx="6" transform="translate(0 2)" fill="#aeaba9"/>
+  <rect x="7" y="30" width="51" height="19" rx="6" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="7" y="57" width="51" height="19" rx="6" transform="translate(0 2)" fill="#aeaba9"/>
+  <rect x="7" y="57" width="51" height="19" rx="6" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  </g>
+  <g transform="translate(198 111)"><rect x="0" y="0" width="65" height="119" rx="9" transform="translate(0 2)" fill="#a5907a"/>
+  <rect x="0" y="0" width="65" height="119" rx="9" fill="url(#snow)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="6" y="9" width="53" height="11" rx="5.5" fill="url(#teal)"/>
+  <rect x="7" y="30" width="51" height="19" rx="6" transform="translate(0 2)" fill="#aeaba9"/>
+  <rect x="7" y="30" width="51" height="19" rx="6" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  </g>
+  <g filter="url(#raised)"><rect x="163" y="150" width="124" height="112" rx="20" transform="translate(0 6)" fill="#315794"/>
+  <rect x="163" y="150" width="124" height="112" rx="20" fill="url(#blue)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="179" y="212" width="23" height="32" rx="8" transform="translate(0 2)" fill="#629abd"/>
+  <rect x="179" y="212" width="23" height="32" rx="8" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="212" y="191" width="23" height="53" rx="8" transform="translate(0 2)" fill="#aeaba9"/>
+  <rect x="212" y="191" width="23" height="53" rx="8" fill="url(#chalk)" stroke="url(#rim)" stroke-width="2.4"/>
+  <rect x="245" y="170" width="23" height="74" rx="8" transform="translate(0 2)" fill="#bf6638"/>
+  <rect x="245" y="170" width="23" height="74" rx="8" fill="url(#apricot)" stroke="url(#rim)" stroke-width="2.4"/>
+  </g>
+  </g>
+  </g>
+</svg>

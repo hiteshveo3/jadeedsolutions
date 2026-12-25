@@ -46,9 +46,9 @@ export const growthServiceMeta: Record<
     blurb: "Optional paid traffic — you fund spend; we can manage campaigns.",
   },
   partnership: {
-    label: "Growth Partnership (10%)",
-    href: "/pricing#calculator",
-    blurb: "Website, SEO and optional ads — £0 upfront and 10% of the paid jobs we generate, on a 6-month start, then month to month.",
+    label: "Growth Partnership",
+    href: "/pricing",
+    blurb: "Website, SEO and optional ads in one partnership: up to 10% of eligible collected revenue for small and new businesses, 5% for larger ones, on a 12-month initial term.",
   },
 };
 
@@ -164,7 +164,7 @@ export const growthQuestions: GrowthQuestion[] = [
     answers: [
       {
         id: "percent",
-        label: "10% of paid jobs you bring in sounds fair",
+        label: "A share of the revenue you bring in sounds fair",
         scores: { partnership: 5 },
       },
       {
@@ -179,7 +179,7 @@ export const growthQuestions: GrowthQuestion[] = [
       },
       {
         id: "mix",
-        label: "Start fixed, maybe move to 10% later",
+        label: "Start with a fixed price, maybe a partnership later",
         scores: { seo: 2, website: 2, partnership: 3 },
       },
     ],
@@ -209,4 +209,33 @@ export function scoreGrowth(
   return (Object.keys(totals) as GrowthServiceKey[])
     .map((key) => ({ key, score: totals[key] }))
     .sort((a, b) => b.score - a.score);
+}
+
+/* Ranking with priorities (brief F09, 21 Dec 2026). The points above say how much each service fits; the
+   visitor's own goal and their answer about ads then lead, so a mobile-jobs goal can put the app first and
+   wasted ad spend can put Google Ads first. Equal scores are marked `tied`, shown as an equal fit rather
+   than an invented 01 / 02 order. */
+const goalLead: Record<string, GrowthServiceKey> = { calls: "partnership", brand: "website", scale: "partnership", ops: "app" };
+const adsLead: Record<string, [GrowthServiceKey, number]> = { waste: ["ads", 9], want: ["ads", 2] };
+
+export function rankGrowth(answers: Record<string, string>): { key: GrowthServiceKey; score: number; tied: boolean }[] {
+  const fixed = answers.model === "fixed";
+  const lead = goalLead[answers.bookings];
+  const bonus: Partial<Record<GrowthServiceKey, number>> = {};
+  if (lead) bonus[lead === "partnership" && fixed ? "seo" : lead] = 7;
+  const ads = adsLead[answers.ads];
+  if (ads) bonus[ads[0]] = (bonus[ads[0]] ?? 0) + ads[1];
+  const order: GrowthServiceKey[] = ["website", "seo", "app", "ads", "partnership"];
+  const scored = scoreGrowth(answers)
+    .map((r) => ({ key: r.key, score: r.score + (bonus[r.key] ?? 0) }))
+    .filter((r) => !(fixed && r.key === "partnership"))
+    .sort((a, b) => b.score - a.score || (a.key === lead ? -1 : b.key === lead ? 1 : order.indexOf(a.key) - order.indexOf(b.key)));
+  return scored.map((r, i) => ({ ...r, tied: scored.some((o, j) => j !== i && o.score === r.score && r.score > 0) }));
+}
+
+/* Where a fixed-price result goes: software for the app, a package for the rest. */
+export function fixedQuoteHref(key: GrowthServiceKey | undefined) {
+  if (key === "app") return "/contact?from=contact&service=software&package=app";
+  const pkg = key === "website" || key === "ads" ? key : "seo";
+  return `/contact?from=contact&service=package&package=${pkg}`;
 }

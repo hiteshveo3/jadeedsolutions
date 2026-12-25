@@ -1,3 +1,7 @@
+import { CardSection } from "@/components/cards/CardSection";
+import { ArtGrid } from "@/components/site/ArtGrid";
+import { JobExamples } from "@/components/industries/JobExamples";
+import { industriesArt } from "@/lib/art-placements";
 import type { Metadata } from "next";
 import { WhatsappIcon } from "@/components/icons";
 import { niches } from "@/lib/niches";
@@ -19,9 +23,9 @@ import {
 } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "Industries — Local Service Businesses We Help Grow",
+  title: "Industries we help grow",
   description:
-    "SEO, websites and apps for plumbers, movers, cleaners and other local service businesses across 100 UK & USA cities. From £300/mo or 10% of paid jobs.",
+    "SEO, websites and apps for movers, cleaners, joiners, plumbers and other service businesses, run as a revenue-linked Growth Partnership.",
   alternates: { canonical: `${siteConfig.url}/industries` },
 };
 
@@ -33,11 +37,11 @@ export default function IndustriesHubPage() {
     <>
       <PageHero
         eyebrow="Industries"
-        title={<>Built for local<span className="block text-[#BEF70A]">service businesses.</span></>}
+        title={<>Built for local<span className="block text-[#0b1f10]">service businesses.</span></>}
         lead="Plumbers, cleaners, movers and other local services across the UK and USA — solo operators through multi-crew firms. One goal: more bookings from Google and your website."
         actions={
           <>
-            <ButtonLink href="/contact">Get a free growth plan</ButtonLink>
+            <ButtonLink href="/contact">Apply for partnership</ButtonLink>
             <ButtonLink href="/how-it-works" variant="outlineLight">See how it works</ButtonLink>
           </>
         }
@@ -67,12 +71,15 @@ export default function IndustriesHubPage() {
         </div>
       </section>
 
+      <JobExamples />
+
       <Section tone="cream" labelledBy="trades-heading">
         <SectionHeader id="trades-heading" eyebrow="Trades we serve" title="Start with your trade" lead="Each playbook covers what we do for that trade, how we work and city pages across both markets." />
         <div className="mt-10 md:mt-14">
           <FeatureGrid
             columns={2}
             items={niches.map((niche) => ({
+              art: ({ "seo-for-plumbers": "plumbing", "seo-for-cleaners": "cleaning" } as Record<string, string>)[niche.slug],
               eyebrow: `${cities.length} city pages`,
               title: niche.navLabel,
               text: niche.intro,
@@ -82,6 +89,10 @@ export default function IndustriesHubPage() {
           />
         </div>
       </Section>
+
+      <ArtGrid set={industriesArt} tone="sage" />
+
+      <p className="mx-auto max-w-[1200px] px-6 py-8">Interior design studios: <a className="underline underline-offset-4" href="/interior-design-marketing-london">marketing in London</a> and <a className="underline underline-offset-4" href="/interior-design-marketing-dubai">marketing in Dubai</a>.</p>
 
       <Section tone="white" labelledBy="goals-heading">
         <SectionHeader id="goals-heading" eyebrow="By goal" title="Already know what you need?" lead="Buyer-language pages for the most common requests." />
@@ -97,6 +108,7 @@ export default function IndustriesHubPage() {
         </div>
       </Section>
 
+      <CardSection kicker="Built for trades" title="Real service work, one system." cards={[16, 3, 27]} />
       <AlphaProof />
 
       <Section tone="mint" labelledBy="trade-cta-heading">

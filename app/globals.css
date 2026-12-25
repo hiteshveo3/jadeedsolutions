@@ -2,22 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Jadeed Solutions — full-dark brand system (owner decisions, 2026-10-04):
-   every section sits on the brand radial gradient (never flat black), lime
-   #BEF70A is the only accent, light colours appear only on real "paper"
-   (receipts, invoices). Headings: Urbanist 800. Body: DM Sans. */
+/* Jadeed Solutions editorial system (owner, 8 Dec 2026). Master reference: the "Beyond Google"
+   research article. White page, forest ink #0b1f10, secondary text #4a544a, captions #5a6156,
+   lines #e3e7dc, sage #f4f6ef / #e6ecdc for quiet surfaces and active states, deep green #2e7d3c
+   for accents and data, forest #143c1f for dark bands. Lime #a6e22e is ONLY the primary action
+   button (hover #98d420). Headings: Satoshi 500. Body: Satoshi. Icons: Iconsax Linear. */
 :root {
-  --glow: #0b561c;
-  --forest: #06301d;
-  --deep: #051b1e;
-  --lime: #bef70a;
-  --lime-hover: #abde09;
-  --on-lime: #0b1f12;
-  --grad: radial-gradient(120% 120% at 50% 0%, #0b561c 0%, #06301d 48%, #051b1e 100%);
-  /* No pure white on dark (owner, 5 Oct 2026): text and headings use a soft off-white. */
-  --white: #eef2e7;
-  --read: rgba(238, 242, 231, 0.84);
-  color-scheme: dark;
+  --glow: #f4f6ef;
+  --forest: #ffffff;
+  --deep: #f4f6ef;
+  --lime: #a6e22e;
+  --lime-hover: #98d420;
+  --on-lime: #0b1f10;
+  --sage: #e6ecdc;
+  --sage-soft: #f4f6ef;
+  --line: #e3e7dc;
+  --leaf: #2e7d3c;
+  --forest-dark: #143c1f;
+  --muted: #4a544a;
+  --caption: #5a6156;
+  --grad: linear-gradient(#ffffff, #ffffff);
+  /* "white" is ink: text-white and friends resolve to --w (see tailwind.config.ts). */
+  --w: 11 31 16;
+  --white: #0b1f10;
+  --read: #2f3a2f;
+  /* Only two typefaces: Satoshi headings, Satoshi body. The old hand/sticker accents use the heading face. */
+  --font-sans: "Satoshi";
+  --font-display: "Satoshi";
+  --font-hand: "Satoshi";
+  --font-sticker: "Satoshi";
+  color-scheme: light;
 }
 
 @layer base {
@@ -43,15 +57,12 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(120% 55% at 50% 0%, rgba(11, 86, 28, 0.55) 0%, rgba(11, 86, 28, 0) 100%),
-      radial-gradient(120% 55% at 50% 100%, rgba(11, 86, 28, 0.35) 0%, rgba(11, 86, 28, 0) 100%),
-      #06301d;
+    background: #ffffff;
   }
 
   ::selection {
-    background: var(--lime);
-    color: var(--on-lime);
+    background: #d9e3cc;
+    color: #0b1f10;
   }
 
   /* One focus style: a lime ring for keyboard users only — never the browser's
@@ -60,7 +71,7 @@
     outline: none;
   }
   :focus-visible {
-    outline: 2px solid var(--lime);
+    outline: 2px solid #2e7d3c;
     outline-offset: 3px;
   }
   svg :focus-visible {
@@ -72,25 +83,36 @@
    a readable placeholder and a lime focus ring. Beats utility classes on purpose. */
 input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not(.bg-transparent),
 textarea:not(.bg-transparent),
-select:not(.bg-transparent) {
-  background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: var(--white);
+select:not(.bg-transparent),
+button[aria-haspopup="listbox"]:not(.border-red-400):not([aria-expanded="true"]) {
+  background-color: #ffffff;
+  /* 3.4:1 on white, so the field edge meets WCAG 1.4.11 (non-text contrast). */
+  border-color: #858f80;
+  color: #0b1f10;
+}
+/* 2px field borders everywhere, like the sign-in form (owner, 9 Dec 2026). Only fields that already
+   draw a border (Tailwind `border` class) get thicker; borderless fields such as search stay borderless. */
+input.border:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+textarea.border,
+select.border,
+button[aria-haspopup="listbox"].border {
+  border-width: 2px;
 }
 input::placeholder,
 textarea::placeholder {
-  color: rgba(255, 255, 255, 0.55) !important;
+  color: #5a6156 !important;
 }
 /* Focus is one colour only — a lime border, no second glow ring (owner, 5 Oct 2026). */
-input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not(.bg-transparent):focus,
+/* Same :not() chain as the rule above, so the focus colour wins (it used to lose on specificity). */
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not(.bg-transparent):focus,
 textarea:not(.bg-transparent):focus,
 select:not(.bg-transparent):focus {
-  border-color: var(--lime);
+  border-color: #2e7d3c;
   box-shadow: none;
 }
 select option {
-  background: var(--forest);
-  color: var(--white);
+  background: #ffffff;
+  color: #0b1f10;
 }
 
 @layer components {
@@ -103,28 +125,28 @@ select option {
   }
 
   .eyebrow {
-    @apply inline-flex w-fit items-center gap-2 self-start text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A];
+    @apply inline-flex w-fit items-center gap-2 self-start text-[13px] font-medium tracking-normal text-[#2f6a38];
   }
 
   /* Cards: translucent fill with a faint line — no bright borders (owner, 5 Oct 2026). */
   .card {
-    @apply rounded-[22px] border border-white/[0.08] bg-white/[0.06];
+    @apply rounded-[14px] border border-[#e3e7dc] bg-white;
   }
 
   /* A section that carries its own brand glow on top of the page gradient. */
   .bg-glow {
-    background: radial-gradient(90% 120% at 50% 0%, rgba(11, 86, 28, 0.95) 0%, rgba(6, 48, 29, 0.55) 52%, rgba(5, 27, 30, 0) 100%);
+    background: transparent;
   }
 
   .hand {
-    font-family: var(--font-hand), cursive;
-    font-weight: 700;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 400;
     letter-spacing: 0;
   }
 
   .select-custom {
     @apply appearance-none bg-[length:16px] bg-[right_0.85rem_center] bg-no-repeat pr-10;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23ffffff' stroke-opacity='.7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%230b1f10' stroke-opacity='.7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   .link-underline {
@@ -133,7 +155,7 @@ select option {
 
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    scrollbar-color: rgba(11, 31, 16, 0.22) transparent;
   }
   .custom-scrollbar::-webkit-scrollbar {
     width: 5px;
@@ -142,11 +164,11 @@ select option {
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(11, 31, 16, 0.22);
     border-radius: 9999px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(190, 247, 10, 0.55);
+    background: rgba(11, 31, 16, 0.45);
   }
 
   /* Fix 1 — long reading on dark: 84% white, 17–18px, airy lines, ~66-character column. */
@@ -165,7 +187,7 @@ select option {
     color: var(--white);
   }
   .read :where(a) {
-    color: var(--lime);
+    color: #0b1f10;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -175,37 +197,36 @@ select option {
 .prose {
   --tw-prose-body: var(--read);
   --tw-prose-headings: var(--white);
-  --tw-prose-lead: rgba(255, 255, 255, 0.8);
-  --tw-prose-links: var(--lime);
+  --tw-prose-lead: #4a544a;
+  --tw-prose-links: #0b1f10;
   --tw-prose-bold: var(--white);
-  --tw-prose-counters: rgba(255, 255, 255, 0.6);
-  --tw-prose-bullets: var(--lime);
-  --tw-prose-hr: rgba(255, 255, 255, 0.14);
+  --tw-prose-counters: #5a6156;
+  --tw-prose-bullets: #2e7d3c;
+  --tw-prose-hr: #e3e7dc;
   --tw-prose-quotes: var(--white);
   --tw-prose-quote-borders: transparent;
-  --tw-prose-captions: rgba(255, 255, 255, 0.6);
+  --tw-prose-captions: #5a6156;
   --tw-prose-code: var(--white);
   --tw-prose-pre-code: var(--white);
-  --tw-prose-pre-bg: rgba(0, 0, 0, 0.3);
-  --tw-prose-th-borders: rgba(238, 242, 231, 0.14);
-  --tw-prose-td-borders: rgba(238, 242, 231, 0.08);
+  --tw-prose-pre-bg: #f4f6ef;
+  --tw-prose-th-borders: #c9d0c2;
+  --tw-prose-td-borders: #e3e7dc;
   line-height: 1.75;
 }
 
 .text-gradient {
-  @apply text-[#BEF70A];
+  @apply text-[#0b1f10];
 }
 
 .bg-hero-glow {
   @apply bg-glow;
 }
 
-/* Tables: one look everywhere, after the homepage "How we're different" table —
-   no boxes or grid lines, faint row rules, a muted uppercase header (owner, 5 Oct 2026). */
+/* Tables: one look everywhere — no boxes or grid lines, fine row rules, a quiet sentence-case header
+   (editorial system, 8 Dec 2026). */
 .jt-wrap {
   overflow-x: auto;
-  margin-inline: -1.25rem;
-  padding-inline: 1.25rem;
+  max-width: 100%;
 }
 @media (min-width: 640px) {
   .jt-wrap {
@@ -222,47 +243,46 @@ select option {
 }
 .jt thead th {
   padding: 0.9rem 1rem;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(238, 242, 231, 0.5);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #5a6156;
   white-space: nowrap;
 }
 .jt tbody tr {
-  border-top: 1px solid rgba(238, 242, 231, 0.1);
+  border-top: 1px solid #e3e7dc;
 }
 .jt tbody td,
 .jt tbody th {
   padding: 0.95rem 1rem;
   vertical-align: top;
-  color: rgba(238, 242, 231, 0.82);
+  color: #2f3a2f;
 }
 .jt tbody th,
 .jt tbody td:first-child {
   font-size: 14px;
-  font-weight: 600;
-  color: rgba(238, 242, 231, 0.62);
+  font-weight: 500;
+  color: #4a544a;
 }
 /* The Jadeed column, when a table has one: lime tint, like the homepage. */
 .jt .jt-us {
-  background: rgba(190, 247, 10, 0.07);
+  background: #f4f6ef;
   color: var(--white);
-  font-weight: 600;
+  font-weight: 500;
 }
 .jt thead .jt-us {
-  background: rgba(190, 247, 10, 0.12);
-  color: var(--lime);
-  border-radius: 16px 16px 0 0;
+  background: #e6ecdc;
+  color: #0b1f10;
+  border-radius: 14px 14px 0 0;
 }
 .jt tbody tr:last-child .jt-us {
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 14px 14px;
 }
 
 /* Notes and quotes in long-form text: a soft lime-tinted panel, never a side bar. */
 .prose blockquote {
-  border-radius: 20px;
-  background: rgba(190, 247, 10, 0.07);
+  border-radius: 14px;
+  background: #e6ecdc;
   padding: 1rem 1.25rem;
   font-style: normal;
 }
@@ -271,19 +291,19 @@ select option {
   content: none;
 }
 
-/* Range sliders (calculators) — lime on dark. */
+/* Range sliders (calculators) — lime fill on a warm track. */
 .calc-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 0.5rem;
   border-radius: 9999px;
-  background: linear-gradient(to right, var(--lime) 0%, var(--lime) var(--calc-pct, 0%), rgba(255, 255, 255, 0.16) var(--calc-pct, 0%), rgba(255, 255, 255, 0.16) 100%);
+  background: linear-gradient(to right, #2e7d3c 0%, #2e7d3c var(--calc-pct, 0%), #e3e7dc var(--calc-pct, 0%), #e3e7dc 100%);
   outline: none;
   cursor: pointer;
 }
 .calc-range:focus-visible {
-  outline: 3px solid rgba(190, 247, 10, 0.35);
+  outline: 2px solid #2e7d3c;
   outline-offset: 4px;
 }
 .calc-range::-webkit-slider-runnable-track {
@@ -298,8 +318,8 @@ select option {
   height: 1.375rem;
   margin-top: -0.4375rem;
   border-radius: 9999px;
-  border: 3px solid var(--forest);
-  background: var(--lime);
+  border: 3px solid #ffffff;
+  background: #2e7d3c;
   cursor: grab;
 }
 .calc-range:active::-webkit-slider-thumb {
@@ -308,62 +328,53 @@ select option {
 .calc-range::-moz-range-track {
   height: 0.5rem;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: #e3e7dc;
 }
 .calc-range::-moz-range-progress {
   height: 0.5rem;
   border-radius: 9999px;
-  background: var(--lime);
+  background: #2e7d3c;
 }
 .calc-range::-moz-range-thumb {
   width: 1.375rem;
   height: 1.375rem;
   border-radius: 9999px;
-  border: 3px solid var(--forest);
-  background: var(--lime);
+  border: 3px solid #ffffff;
+  background: #2e7d3c;
   cursor: grab;
 }
 
-/* Final heading font: Urbanist on every heading, whatever font utility the element carries.
-   Readability fix (owner, 19 Oct 2026): 800 everywhere with tight tracking and ~1.0 leading
-   made letters touch and lines crowd. Each level now gets its own weight, a gentler
-   letter-spacing and real line height. !important on purpose, so the hundreds of older
-   tracking-[-.04em] / leading-[1.02] utilities on headings fall in line from here. */
+/* Headings: Satoshi Medium everywhere (owner, 22 Dec 2026: regular weight was far too thin to read).
+   Hierarchy comes from size. !important on purpose, so the many older
+   font-bold / tracking-[-.04em] / leading-[1.02] utilities on headings fall in line from here. */
 h1, h2, h3 {
   font-family: var(--font-display), system-ui, sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  font-synthesis: none;
   text-wrap: balance;
 }
-/* Weights stepped down again (owner, 19 Oct 2026: "too bold, especially on desktop"):
-   light text on the dark green gradient already looks heavier than it is (irradiation),
-   and big desktop headlines magnify it. 600 on every level keeps Urbanist's character
-   without the glow; hierarchy comes from size, not thickness. */
-h1 {
-  font-weight: 600 !important;
-  letter-spacing: -0.015em !important;
-  line-height: 1.08 !important;
+h1 { line-height: 1.15 !important; }
+h2 { line-height: 1.22 !important; }
+h3 { line-height: 1.3 !important; }
+/* Display-font text outside h1–h3 (big numbers, card headlines) follows the same weight. */
+.font-display {
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
 }
-h2 {
-  font-weight: 600 !important;
-  letter-spacing: -0.01em !important;
-  line-height: 1.12 !important;
-}
-h3 {
-  font-weight: 600 !important;
-  letter-spacing: 0em !important;
-  line-height: 1.25 !important;
-}
-/* Display-font text outside h1–h3 (big quotes, card headlines) follows the same ceiling. */
-.font-display.font-extrabold,
-.font-display.font-black {
-  font-weight: 600 !important;
-}
+
+/* FAQ marker (editorial system): the article's plain plus that turns into a minus. */
+.pm { position: relative; flex: none; width: 14px; height: 14px; }
+.pm::before, .pm::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: #0b1f10; }
+.pm::after { transform: rotate(90deg); transition: transform 0.25s ease; }
+details[open] > summary .pm::after { transform: rotate(0deg); }
 
 /* Fix 3 — print / PDF (proposals): the screen stays dark, paper turns light automatically. */
 @media print {
   html,
   body {
     background: #ffffff !important;
-    color: #0b1f12 !important;
+    color: #0b1f10 !important;
   }
   body::before,
   [data-site-header],
@@ -372,8 +383,9 @@ h3 {
   .no-print {
     display: none !important;
   }
-  * {
-    color: #0b1f12 !important;
+  /* Pages that are already light and carry colour-coded charts opt out with data-print="keep". */
+  *:not(:where([data-print="keep"], [data-print="keep"] *)) {
+    color: #0b1f10 !important;
     background: transparent !important;
     border-color: #d9dccf !important;
     box-shadow: none !important;
@@ -407,12 +419,153 @@ h3 {
   to { opacity: 1; }
 }
 @keyframes pulse-lime {
-  0% { box-shadow: 0 0 0 0 rgba(190, 247, 10, 0.55); }
-  100% { box-shadow: 0 0 0 16px rgba(190, 247, 10, 0); }
+  0%, 100% { box-shadow: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
+
+/* Article data tables, Best One "clean" look (Dec 2026): a soft sage tray, white rows as separate
+   rounded strips, quiet header, tabular numbers. Wide tables still scroll sideways on phones. */
+.jt-wrap:has(> .jt-band) {
+  background: #f6f7f2;
+  border: 1px solid #e3e7dc;
+  border-radius: 16px;
+  padding: 4px 8px 6px;
+}
+.jt.jt-band {
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font-size: 16px;
+}
+.jt.jt-band thead th {
+  padding: 0.7rem 1rem 0.15rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5a6156;
+}
+.jt.jt-band tbody tr { border-top: 0; }
+.jt.jt-band tbody td,
+.jt.jt-band tbody th {
+  background: #ffffff;
+  padding: 0.95rem 1rem;
+  vertical-align: middle;
+  color: #0b1f10;
+  font-variant-numeric: tabular-nums;
+}
+.jt.jt-band tbody th { font-size: 15px; font-weight: 500; color: #2f3a2f; }
+.jt.jt-band tbody tr > :first-child { border-radius: 10px 0 0 10px; }
+.jt.jt-band tbody tr > :last-child { border-radius: 0 10px 10px 0; }
+.jt.jt-band tbody tr > :only-child { border-radius: 10px; }
+.jt.jt-band td.num { text-align: right; white-space: nowrap; }
+.jt.jt-band thead th.num { text-align: right; }
+/* Phones: tighter cells, so a table of up to three columns fits without its last column being cut. */
+@media (max-width: 479px) {
+  .jt-wrap:has(> .jt-band) { padding: 4px 5px 5px; }
+  .jt.jt-band { font-size: 15px; }
+  .jt.jt-band thead th { padding-inline: 0.5rem; }
+  .jt.jt-band tbody td,
+  .jt.jt-band tbody th { padding: 0.85rem 0.5rem; }
+  .jt.jt-band tbody th { font-size: 14px; }
+}
+/* Thin, quiet scrollbar (no arrows) when a wide table must scroll on a phone. */
+.jt-wrap { scrollbar-width: thin; scrollbar-color: #cfd8c4 transparent; }
+.jt-wrap::-webkit-scrollbar { height: 6px; }
+.jt-wrap::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.jt-wrap::-webkit-scrollbar-track { background: transparent; }
+.jt-wrap::-webkit-scrollbar-thumb { background: #cfd8c4; border-radius: 6px; }
+
+/* Figure motion: plays once when a figure scrolls into view (FigureSwitch removes .is-pending).
+   Under reduced motion FigureSwitch never sets .is-pending, so everything is drawn at once. */
+.fig-motion .m-grow-x { transform-origin: left center; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+.fig-motion .m-fade { transition: opacity 0.6s ease var(--d, 0ms); }
+.fig-motion .m-pop { transform-box: fill-box; transform-origin: center; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+.fig-motion .m-draw:not([stroke-dasharray]) { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1s ease var(--d, 0ms); }
+.fig-motion .m-draw[stroke-dasharray] { transition: opacity 0.8s ease var(--d, 0ms); }
+.fig-motion.is-pending .m-grow-x { transform: scaleX(0); }
+.fig-motion.is-pending .m-fade { opacity: 0; }
+.fig-motion.is-pending .m-pop { transform: scale(0); }
+.fig-motion.is-pending .m-draw:not([stroke-dasharray]) { stroke-dashoffset: 1; }
+.fig-motion.is-pending .m-draw[stroke-dasharray] { opacity: 0; }
+
+/* FAQ motion, sitewide (Dec 2026): answers open and close over 240ms (components/site/FaqMotion.tsx
+   animates the height); the plus turns into a minus on the same curve. While a panel is closing it
+   carries data-closing, so the icon starts turning back at once. */
+details[data-faq] > summary { list-style: none; cursor: pointer; }
+details[data-faq] > summary::-webkit-details-marker { display: none; }
+.pm::after { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+details[open]:not([data-closing]) > summary .pm::after { transform: rotate(0deg); }
+details[data-closing] > summary .pm::after { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .pm::after,
+  .fig-motion .m-grow-x,
+  .fig-motion .m-fade,
+  .fig-motion .m-pop,
+  .fig-motion .m-draw { transition: none !important; }
+}
+
+/* Label tag (category, "Verified", "Recommended"): pale lime, a stronger edge of the same hue, ink text. */
+.tint-tag { border: 1px solid #a3cf5a; background: #e3f4c3; color: #0b1f10; }
+
+/* Card surfaces (owner, 19 Dec 2026): a card never has the colour of what it sits on.
+   On a white section a card is soft sage; on a sage section, or inside a sage card, it is white.
+   --card is the next card's colour and --card-in the colour of anything nested in that card. */
+:root { --card: #f4f6ef; --card-in: #ffffff; }
+.surface { background-color: var(--card); }
+:where(.surface) > *,
+:where(.site-main :is(.bg-white\/\[0\.04\], .bg-white\/\[0\.05\], .bg-white\/\[0\.06\], .bg-white\/\[0\.07\])) > * { --card: var(--card-in); }
+:where(.bg-\[\#f4f6ef\], .bg-\[\#e6ecdc\]) { --card: #ffffff; --card-in: #f4f6ef; }
+:where(.bg-\[\#ffffff\]) { --card: #f4f6ef; --card-in: #ffffff; }
+/* The old translucent ink greys follow the same rule on public pages. */
+.site-main :is(.bg-white\/\[0\.04\], .bg-white\/\[0\.05\], .bg-white\/\[0\.06\], .bg-white\/\[0\.07\]) { background-color: var(--card); }
+
+/* Public linked cards share a visible hover and keyboard-focus response. */
+.card-lift, .site-main a.surface {
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s ease, background-color .24s ease;
+}
+.card-lift img[src*="/illustrations/"], .site-main a.surface img[src*="/illustrations/"] {
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-lift:hover, .site-main a.surface:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px -16px rgba(20, 60, 31, .42), 0 0 0 1px #a3cf5a;
+  }
+  .card-lift:hover img[src*="/illustrations/"], .site-main a.surface:hover img[src*="/illustrations/"] {
+    transform: scale(1.06);
+  }
+}
+.card-lift:focus-visible, .site-main a.surface:focus-visible { outline: 2px solid #2e7d3c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .card-lift, .site-main a.surface, .card-lift img[src*="/illustrations/"], .site-main a.surface img[src*="/illustrations/"] { transition: none; }
+}
+
+/* Shown while a route segment is loading. */
+.route-loading { min-height: 40vh; display: grid; place-items: center; color: #1f5a2c; }
+.route-loading-label { font-size: 16px; }
+.route-loading-bar { position: fixed; z-index: 100; top: 0; left: 0; width: 35%; height: 3px; background: #a6e22e; animation: route-loading 1.2s ease-in-out infinite alternate; }
+@keyframes route-loading { from { transform: translateX(-90%); } to { transform: translateX(275%); } }
+@media (prefers-reduced-motion: reduce) { .route-loading-bar { width: 100%; animation: none; } }
+
+/* Jadeed illustrations inside a tinted icon tile fill the tile (owner, 19 Dec 2026: the icons
+   are fine, they were too small inside the visual tiles). Buttons and links keep their size. */
+:is(span, div)[class*="bg-"]:is(.place-items-center, .justify-center) > img.jg:only-child,
+:is(span, div)[class*="bg-"]:is(.place-items-center, .justify-center) > .jgw:only-child {
+  width: 100% !important;
+  height: 100% !important;
+}
+:is(span, div)[class*="bg-"]:is(.place-items-center, .justify-center) > .jgw:only-child > img.jg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* In-page links land with the heading clear of the sticky header (audit, 21 Dec 2026). */
+[id$="-heading"] { scroll-margin-top: 96px; }

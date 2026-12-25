@@ -13,11 +13,9 @@ export default async function PeoplePage() {
   if (!isClient(user.role) || !user.clientId) return <EmptyState icon="lock" title="Client portal" body="The team manages client logins on each client's page." />;
   const { people, invites } = await listClientPeople(user.clientId);
   return (
-    <>
-      <PageHeader title="Your team" description="People from your business who can use this portal." />
-      <div className="max-w-3xl">
-        <ClientPeople people={people} invites={invites} canManage={user.role === "client"} />
-      </div>
-    </>
+    <div className="mx-auto max-w-[760px]">
+      <PageHeader title="Your team" description="Staff see results, updates and messages, but not invoices or fees." />
+      <ClientPeople people={people} invites={invites} canManage={user.role === "client"} />
+    </div>
   );
 }

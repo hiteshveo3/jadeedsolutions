@@ -18,14 +18,8 @@ export type ClientReview = {
   >;
 };
 
-/** Live aggregates — update when they change */
-export const googleAggregate = {
-  score: "5.0",
-  count: 35,
-  label: "from 35 Google reviews",
-  url: "https://share.google/sM4TWgJGFe1bkMcjA",
-} as const;
-
+/** Live aggregates — update when they change. The Google Business Profile (5.0 from 35 reviews) was
+ *  deleted on 19 Dec 2026, so no Google rating is shown anywhere. */
 export const trustpilotAggregate = {
   score: "4.0",
   count: 3,
@@ -38,7 +32,7 @@ export const trustpilotAggregate = {
  * without inventing claims. Local service businesses are tagged `local-service`
  * and ranked first when selecting for service pages.
  */
-export const clientReviews: ClientReview[] = [
+const allReviews: ClientReview[] = [
   // —— Local service (priority) ——
   // Just Shine / cleaning clients: hold until cleaning niche goes live
   {
@@ -197,6 +191,10 @@ export const clientReviews: ClientReview[] = [
     tags: ["seo"],
   },
 ];
+
+/** Reviews that can still be checked in public. Quotes from the deleted Google profile are kept above
+ *  for the record but are not shown, because nobody can verify them any more. */
+export const clientReviews: ClientReview[] = allReviews.filter((r) => r.source !== "Google");
 
 /** @deprecated use clientReviews */
 export type GoogleReview = ClientReview;

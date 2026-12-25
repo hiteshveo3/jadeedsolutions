@@ -24,7 +24,17 @@ A successful local marketing strategy understands this difference and builds the
 
 The modern local customer journey can look like this:
 
-**Google Search → Local results / Ads → Business Profile or Website → Call / Form → Qualified Lead → Appointment → Completed Job → Review → Referral**
+\`\`\`chain
+Google Search
+Local results / Ads
+Business Profile or Website
+Call / Form
+Qualified Lead
+Appointment
+Completed Job
+Review
+Referral
+\`\`\`
 
 Every stage matters.
 
@@ -82,20 +92,14 @@ But high intent does not automatically produce revenue. The business still needs
 
 That requires four things:
 
-### 1. Visibility
-The customer must find you.
-
-### 2. Relevance
-Your business must appear to solve the problem they have.
-
-### 3. Trust
-The customer must believe that you are legitimate and capable.
-
-### 4. Frictionless conversion
-The customer must be able to contact or book you easily.
-
-We can summarize this as:
-**Visibility × Relevance × Trust × Conversion = Local Growth**
+\`\`\`factors
+Visibility | The customer must find you.
+Relevance | Your business must appear to solve the problem they have.
+Trust | The customer must believe that you are legitimate and capable.
+Frictionless conversion | The customer must be able to contact or book you easily.
+> We can summarize this as:
+= Visibility × Relevance × Trust × Conversion = Local Growth
+\`\`\`
 
 If any one component approaches zero, the entire system becomes weaker.
 
@@ -103,37 +107,28 @@ If any one component approaches zero, the entire system becomes weaker.
 
 Consider a customer who needs a house cleaning service. Their journey might look like this:
 
-**Stage 1: Problem**
-"I need my house cleaned before the weekend."
-
-**Stage 2: Search**
-They search: "house cleaning service near me."
-
-**Stage 3: Discovery**
-They see: Local Map results, Search advertisements, Organic results, Review information.
-
-**Stage 4: Evaluation**
-They compare: rating; reviews; service descriptions; price expectations; location; availability; website; photographs.
-
-**Stage 5: Contact**
-They: call; submit a form; request a quote; send a message.
-
-**Stage 6: Sales**
-The company responds.
-
-**Stage 7: Booking**
-The customer accepts the quote.
-
-**Stage 8: Service**
-The job is completed.
-
-**Stage 9: Reputation**
-The customer leaves a review.
+\`\`\`stages
+Stage 1: Problem | "I need my house cleaned before the weekend."
+Stage 2: Search | They search: "house cleaning service near me."
+Stage 3: Discovery | They see: Local Map results, Search advertisements, Organic results, Review information.
+Stage 4: Evaluation | They compare: rating; reviews; service descriptions; price expectations; location; availability; website; photographs.
+Stage 5: Contact | They: call; submit a form; request a quote; send a message.
+Stage 6: Sales | The company responds.
+Stage 7: Booking | The customer accepts the quote.
+Stage 8: Service | The job is completed.
+Stage 9: Reputation | The customer leaves a review.
+\`\`\`
 
 This creates a powerful flywheel:
-**More visibility → More customers → More reviews → More trust → Better local presence → More customers**
 
-![The High-Converting Local Customer Acquisition Journey](https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80)
+\`\`\`loop
+More visibility
+More customers
+More reviews
+More trust
+Better local presence
+More customers
+\`\`\`
 
 But the flywheel only works when the service itself is good. Marketing cannot permanently compensate for poor customer experience.
 
@@ -152,6 +147,8 @@ This gives us three strategic questions:
 *   **Prominence:** Does the business have evidence that it is established, trusted, and known?
 
 These concepts should shape the entire local SEO strategy.
+
+![yt-WpCeu4ezaeI](/screenshots/yt-WpCeu4ezaeI.webp)
 
 ## 4. Google Business Profile: Your Local Search Storefront
 
@@ -174,7 +171,7 @@ This is especially important because many customers will encounter the Business 
 
 That is effectively a mini landing page.
 
-![Google Business Profile and Map Pack Optimization Visual](https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80)
+![3d-google-business-profile](/screenshots/3d-google-business-profile.webp)
 
 ## 5. Google Business Profile Optimization Checklist
 
@@ -210,6 +207,8 @@ This matters because a service-area business should not simply create fake store
 * which customers it serves.
 
 The SEO strategy should then support those legitimate markets with useful content.
+
+![yt-STLeSj_hc6I](/screenshots/yt-STLeSj_hc6I.webp)
 
 ## 7. Build Service Pages Before Building Hundreds of Location Pages
 
@@ -261,8 +260,6 @@ If a visitor cannot answer those questions quickly, the page needs work.
 *   **Section 8: FAQs** — Answer common client objections.
 *   **Section 9: Final CTA** — Secondary opportunity to book before bouncing.
 
-![High-Converting Local Landing Page Wireframe and Anatomy](https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80)
-
 ## 10. Local Keyword Research: Stop Treating All Searches Equally
 
 A keyword list is not a strategy. Intent is what matters.
@@ -285,10 +282,12 @@ The last few searches are especially valuable because the customer is much close
 
 A useful framework is:
 
-*   **Informational:** The customer wants information (*how to prepare for a move, how often should carpets be cleaned, signs of a plumbing leak*).
-*   **Commercial Investigation:** The customer is evaluating options (*best moving companies, cleaning company reviews, plumber prices*).
-*   **Transactional:** The customer is looking to buy (*moving company near me, house cleaning service, electrician in Islamabad*).
-*   **Urgent Transactional:** The customer needs immediate assistance (*emergency plumber, 24 hour electrician, urgent water damage cleanup*).
+\`\`\`levels
+Level 1 | Informational | The customer wants information (*how to prepare for a move, how often should carpets be cleaned, signs of a plumbing leak*).
+Level 2 | Commercial Investigation | The customer is evaluating options (*best moving companies, cleaning company reviews, plumber prices*).
+Level 3 | Transactional | The customer is looking to buy (*moving company near me, house cleaning service, electrician in Islamabad*).
+Level 4 | Urgent Transactional | The customer needs immediate assistance (*emergency plumber, 24 hour electrician, urgent water damage cleanup*).
+\`\`\`
 
 The higher the intent, the more directly the page and advertisement should focus on conversion.
 
@@ -328,6 +327,8 @@ Google also recommends using Smart Bidding with match types and notes that broad
 This means the old rule: *"Broad match is always bad"* is too simplistic.
 A more accurate rule is: **The broader the targeting, the stronger your conversion data, bidding strategy, negative keyword management, and measurement need to be.**
 
+![google-ads-match-types](/screenshots/google-ads-match-types.webp)
+
 ## 14. Building a Precision Search Campaign
 
 Imagine a moving company wants more residential customers. Instead of placing every keyword into one giant campaign, organize around customer intent.
@@ -339,8 +340,6 @@ Imagine a moving company wants more residential customers. Instead of placing ev
 *   **Ad Group: Furniture Moving** — Keywords: [furniture movers], "furniture moving service"
 
 Group related intent together so advertisements and landing pages can be highly relevant.
-
-![Google Ads Campaign Structure & Negative Keyword Filtration](https://images.unsplash.com/photo-1533750516457-a7f992034fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80)
 
 ## 15. The Search → Ad → Landing Page Connection
 
@@ -369,11 +368,21 @@ A plumber may see: plumbing jobs, plumbing course, plumbing certification, plumb
 
 These searches can consume advertising budget without producing valuable leads. Google allows advertisers to use negative keywords to prevent ads from showing for searches containing specific terms.
 
+![3d-negative-keywords](/screenshots/3d-negative-keywords.webp)
+
 ## 17. The Negative Keyword System
 
 Do not create a negative keyword list once and forget about it.
 Use a continuous process:
-**Launch campaign ↓ Collect search terms ↓ Identify irrelevant searches ↓ Add negatives ↓ Review again ↓ Repeat**
+
+\`\`\`chain
+Launch campaign
+Collect search terms
+Identify irrelevant searches
+Add negatives
+Review again
+Repeat
+\`\`\`
 
 **Useful Negative Categories**
 
@@ -475,7 +484,17 @@ A customer may perceive Company B as more established. That does not mean review
 ## 25. The Review Flywheel
 
 A strong process can look like:
-**Excellent Service ↓ Customer Satisfaction ↓ Review Request ↓ Authentic Review ↓ Greater Trust ↓ Higher Conversion Potential ↓ More Customers ↓ More Opportunities for Reviews**
+
+\`\`\`loop
+Excellent Service
+Customer Satisfaction
+Review Request
+Authentic Review
+Greater Trust
+Higher Conversion Potential
+More Customers
+More Opportunities for Reviews
+\`\`\`
 
 The most sustainable review strategy is simply: **Deliver excellent work and make it easy for satisfied customers to talk about it.**
 
@@ -490,7 +509,16 @@ This is why call tracking is essential for businesses where phone conversations 
 ## 27. Track the Entire Lead Journey
 
 Do not stop at: *Lead generated*
-Track: **Lead → Qualified → Appointment → Customer → Revenue**
+
+Track:
+
+\`\`\`chain
+Lead
+Qualified
+Appointment
+Customer
+Revenue
+\`\`\`
 
 For example:
 
@@ -510,11 +538,21 @@ This is one area where the modern Google Ads environment has changed significant
 
 The system can use first-party information such as email addresses or phone numbers, in hashed form, alongside identifiers such as GCLIDs to connect leads with later outcomes.
 
-A customer: Clicks Ad ↓ Submits Lead ↓ Information enters CRM ↓ Salesperson contacts customer ↓ Customer books ↓ Revenue is recorded ↓ Conversion information is sent back.
+A customer:
 
-![Multi-Touch Lead Tracking and CRM Revenue Attribution](https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80)
+\`\`\`chain
+Clicks Ad
+Submits Lead
+Information enters CRM
+Salesperson contacts customer
+Customer books
+Revenue is recorded
+Conversion information is sent back
+\`\`\`
 
 This creates a much stronger feedback loop than optimizing purely for clicks.
+
+![yt-vOPz2s7qm4A](/screenshots/yt-vOPz2s7qm4A.webp)
 
 ## 29. Important 2026 Tracking Change
 
@@ -526,8 +564,11 @@ This matters because an implementation designed around older tutorials may not r
 
 One of the biggest mistakes in digital advertising is obsessing over CPC.
 
-Campaign A: CPC: $2, 100 clicks, 5 leads, 1 customer
-Campaign B: CPC: $5, 100 clicks, 15 leads, 5 customers
+\`\`\`campaigns
+currency: $
+Campaign A | 2 | 100 | 5 | 1
+Campaign B | 5 | 100 | 15 | 5
+\`\`\`
 
 Campaign A appears cheaper. Campaign B produces five times as many customers.
 The question is therefore not: *"Which campaign has the cheapest click?"*
@@ -535,11 +576,13 @@ It is: *"Which campaign produces customers at an acceptable cost?"*
 
 ## 31. The Local Marketing KPI Hierarchy
 
-*   **Level 1 — Attention:** impressions, reach, clicks.
-*   **Level 2 — Engagement:** website sessions, calls, forms, messages.
-*   **Level 3 — Lead Quality:** qualified leads, estimates, appointments.
-*   **Level 4 — Sales:** booked jobs, completed jobs, customers.
-*   **Level 5 — Economics:** revenue, gross profit, CAC, ROAS, customer lifetime value.
+\`\`\`levels
+Level 1 | Attention | impressions, reach, clicks.
+Level 2 | Engagement | website sessions, calls, forms, messages.
+Level 3 | Lead Quality | qualified leads, estimates, appointments.
+Level 4 | Sales | booked jobs, completed jobs, customers.
+Level 5 | Economics | revenue, gross profit, CAC, ROAS, customer lifetime value.
+\`\`\`
 
 ## 32. Customer Acquisition Cost
 
@@ -571,7 +614,16 @@ A first-time customer may not be the end of the relationship. A customer books a
 
 A mature local marketing strategy should not treat SEO and paid advertising as enemies. They serve different functions.
 
-**The Strategic Loop:** Google Ads discovers profitable searches ↓ Business identifies profitable services ↓ SEO creates long-term content around those services ↓ Organic visibility grows ↓ Paid spend can become more selective ↓ More budget becomes available for new opportunities.
+**The Strategic Loop:**
+
+\`\`\`loop
+Google Ads discovers profitable searches
+Business identifies profitable services
+SEO creates long-term content around those services
+Organic visibility grows
+Paid spend can become more selective
+More budget becomes available for new opportunities
+\`\`\`
 
 ## 37. Use Paid Search Data to Inform SEO
 
@@ -624,16 +676,11 @@ A good marketing system does not require constant random changes. Instead, use a
 
 ## 47. The 90-Day Local Growth Framework
 
-**Days 1–30: Foundation**
-Audit Google Business Profile, audit technical SEO, improve mobile UX, create core service pages, audit Google Ads campaigns, identify high-intent keywords.
-
-**Days 31–60: Optimization**
-Improve service pages, build legitimate location content, add negative keywords, test ad messaging, evaluate conversion quality, measure call answer rate.
-
-**Days 61–90: Scale**
-By the third month, the business should begin identifying patterns. Which services produce the best customers? Which locations are most profitable? That is the transition from marketing activity to marketing optimization.
-
-![90-Day Local Service Business Scaling Roadmap](https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80)
+\`\`\`phases
+Days 1–30 | Foundation | Audit Google Business Profile, audit technical SEO, improve mobile UX, create core service pages, audit Google Ads campaigns, identify high-intent keywords.
+Days 31–60 | Optimization | Improve service pages, build legitimate location content, add negative keywords, test ad messaging, evaluate conversion quality, measure call answer rate.
+Days 61–90 | Scale | By the third month, the business should begin identifying patterns. Which services produce the best customers? Which locations are most profitable? That is the transition from marketing activity to marketing optimization.
+\`\`\`
 
 ## 50. Common Local Marketing Mistakes
 
@@ -657,9 +704,15 @@ By the third month, the business should begin identifying patterns. Which servic
 
 ## 52. The Most Important Equation in Local Marketing
 
-**Traffic × Conversion Rate × Lead Quality × Close Rate × Customer Value = Revenue Potential**
+\`\`\`equation
+Traffic × Conversion Rate × Lead Quality × Close Rate × Customer Value = Revenue Potential
+\`\`\`
 
 A one-percentage-point conversion improvement can produce a substantial revenue increase without increasing traffic. That is the power of funnel optimization.
+
+\`\`\`calculator
+revenue
+\`\`\`
 
 ## 53. How to Decide What to Fix First
 
@@ -682,7 +735,18 @@ There is no universally correct ratio. The budget should follow economics accord
 
 ## 57. The Local Growth Flywheel
 
-More relevant visibility → More qualified customers → More completed jobs → More authentic reviews → Greater trust → Better conversion → More customers → More revenue → More marketing investment → More visibility.
+\`\`\`loop
+More relevant visibility
+More qualified customers
+More completed jobs
+More authentic reviews
+Greater trust
+Better conversion
+More customers
+More revenue
+More marketing investment
+More visibility
+\`\`\`
 
 ## 58. What "Precision" Really Means
 
@@ -711,12 +775,14 @@ export const articleFaqs = [
 export const articlePart2 = `
 ## 60. The Ultimate Local Marketing Checklist
 
-*   Google Business Profile claimed and verified
-*   Accurate website technical SEO and fast mobile load
-*   Targeted keyword research & search intent mapping
-*   Precision Google Ads campaign structure with negative keywords
-*   CRM integration & real-time Lead qualification
-*   Offline conversion tracking & call attribution
+\`\`\`checklist
+Google Business Profile claimed and verified
+Accurate website technical SEO and fast mobile load
+Targeted keyword research & search intent mapping
+Precision Google Ads campaign structure with negative keywords
+CRM integration & real-time Lead qualification
+Offline conversion tracking & call attribution
+\`\`\`
 
 ## 61. Final Takeaway
 

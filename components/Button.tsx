@@ -11,22 +11,21 @@ type Variant =
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEF70A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06301D] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-[10px] font-medium transition-colors duration-200 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2e7d3c] disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-[#BEF70A] text-[#0B1F12] hover:bg-[#ABDE09]",
-  secondary:
-    "bg-white/[0.08] text-white hover:bg-white/[0.14]",
-  ghost: "text-white hover:bg-white/[0.08]",
-  white: "bg-white text-[#0B1F12] hover:bg-white/90",
-  outlineWhite: "bg-white/[0.08] text-white hover:bg-white/[0.14]",
-  glass: "bg-white/15 text-white backdrop-blur-md hover:bg-white/25",
+  primary: "bg-[#a6e22e] text-[#0b1f10] hover:bg-[#98d420]",
+  secondary: "border border-[#c9d0c2] bg-[#ffffff] text-[#0b1f10] hover:border-[#0b1f10]",
+  ghost: "text-[#0b1f10] hover:bg-[#f4f6ef]",
+  white: "border border-[#c9d0c2] bg-[#ffffff] text-[#0b1f10] hover:border-[#0b1f10]",
+  outlineWhite: "border border-[#c9d0c2] bg-[#ffffff] text-[#0b1f10] hover:border-[#0b1f10]",
+  glass: "border border-[#c9d0c2] bg-[#ffffff] text-[#0b1f10] hover:border-[#0b1f10]",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-base",
+  sm: "h-10 px-4 text-sm",
+  md: "h-11 px-5 text-[15px]",
+  lg: "h-12 px-6 text-[15px]",
 };
 
 type CommonProps = {

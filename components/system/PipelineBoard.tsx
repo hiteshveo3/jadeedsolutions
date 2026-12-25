@@ -41,11 +41,11 @@ export function PipelineBoard({ cards, base }: { cards: PipelineCard[]; base: st
   return (
     <>
       {error ? (
-        <p role="alert" className="mb-3 rounded-[14px] bg-white/[0.06] p-3 text-sm text-[#ffb4a8]">
+        <p role="alert" className="jd-say bad mb-3">
           {error}
         </p>
       ) : null}
-      <div className="relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 custom-scrollbar sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:-mx-8 lg:scroll-px-8 lg:px-8">
+      <div className="relative -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 lg:-mx-10 lg:scroll-px-10 lg:px-10">
         {COLUMNS.map((status) => {
           const column = items.filter((item) => item.status === status);
           return (
@@ -64,11 +64,11 @@ export function PipelineBoard({ cards, base }: { cards: PipelineCard[]; base: st
                 setDragging(null);
                 if (id) move(id, status);
               }}
-              className={cn("flex w-[17rem] shrink-0 snap-start flex-col rounded-[20px] p-2.5 transition-colors", over === status ? "bg-[#BEF70A]/[0.1]" : "bg-white/[0.04]")}
+              className={cn("flex w-[17rem] shrink-0 snap-start flex-col rounded-[16px] p-2.5 transition-colors", over === status ? "bg-[#cbdcb9]" : "bg-[#e9eee1]")}
             >
-              <h2 className="flex items-center justify-between px-1.5 pb-2.5 pt-1 text-sm text-white">
+              <h2 className="flex items-center justify-between px-1.5 pb-2.5 pt-1 text-[15px]">
                 {LEAD_STATUS_LABEL[status]}
-                <span className={cn("rounded-full px-2 py-0.5 font-sans text-xs font-bold", status === "won" ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.08] text-white/60")}>{column.length}</span>
+                <span className="text-[14px] font-normal text-[#4a544a]">{column.length}</span>
               </h2>
               <ul className="space-y-2">
                 {column.map((card) => (
@@ -81,15 +81,15 @@ export function PipelineBoard({ cards, base }: { cards: PipelineCard[]; base: st
                       setDragging(card.id);
                     }}
                     onDragEnd={() => setDragging(null)}
-                    className={cn("cursor-grab rounded-[16px] border border-white/[0.08] bg-[#06301D]/70 p-3 active:cursor-grabbing", dragging === card.id && "opacity-50")}
+                    className={cn("cursor-grab rounded-[12px] bg-[#ffffff] p-3 active:cursor-grabbing", dragging === card.id && "opacity-50")}
                   >
                     <div className="flex items-start gap-2.5">
                       <div className="min-w-0 flex-1">
-                        <Link href={`${base}/leads/${card.id}`} className="block truncate text-sm font-semibold text-white hover:text-[#BEF70A]">
+                        <Link href={`${base}/leads/${card.id}`} className="-my-3 block truncate py-3 text-[15px] font-medium hover:text-[#2e7d3c]">
                           {card.name}
                         </Link>
-                        <p className="truncate text-xs text-white/50">{card.detail}</p>
-                        <p className="mt-0.5 text-xs text-white/40">{card.age}</p>
+                        <p className="truncate text-[14px] text-[#5a6156]">{card.detail}</p>
+                        <p className="mt-0.5 text-[13px] text-[#5a6156]">{card.age}</p>
                       </div>
                       <ScoreBadge score={card.score} />
                     </div>
@@ -105,7 +105,7 @@ export function PipelineBoard({ cards, base }: { cards: PipelineCard[]; base: st
                     </div>
                   </li>
                 ))}
-                {column.length === 0 ? <li className="rounded-[16px] border border-dashed border-white/[0.12] px-3 py-6 text-center text-xs text-white/40">Drop a lead here</li> : null}
+                {column.length === 0 ? <li className="px-3 py-6 text-center text-[14px] text-[#4a544a]">None</li> : null}
               </ul>
             </section>
           );

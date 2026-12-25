@@ -37,9 +37,9 @@ const METRICS: Metric[] = [
       "Utilize edge caching and server-side pre-rendering",
     ],
     theme: {
-      color: "text-[#BEF70A]",
-      pill: "bg-white/[0.07] text-[#BEF70A] border-white/[0.08]",
-      bar: "bg-[#BEF70A]",
+      color: "text-[#0b1f10]",
+      pill: "bg-white/[0.07] text-[#0b1f10] border-white/[0.08]",
+      bar: "bg-[#e6ecdc]",
     },
   },
   {
@@ -73,26 +73,26 @@ const METRICS: Metric[] = [
       "Use font-display: swap with fallback size adjustments",
     ],
     theme: {
-      color: "text-purple-700",
-      pill: "bg-purple-50 text-purple-700 border-purple-200",
-      bar: "bg-purple-500",
+      color: "text-[#1f5a2c]",
+      pill: "bg-[#f4f6ef] text-[#1f5a2c] border-[#c9d4c5]",
+      bar: "bg-[#f4f6ef]0",
     },
   },
 ];
 
 export function CoreWebVitalsMeter() {
   return (
-    <div className="my-8 overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white p-6 shadow-md md:p-8">
+    <div className="my-8 overflow-hidden rounded-[18px] bg-[#f4f6ef] text-[#0b1f10] p-6 md:p-8">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#BEF70A]/20 text-emerald-300 border border-[#BEF70A]/30 px-3 py-1 text-xs font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6ecdc] text-[#1f5a2c] border border-[#c9d4c5] px-3 py-1 text-xs font-semibold">
             <HugeiconsIcon icon={SparklesIcon} size={14} />
             web.dev Official Standards
           </span>
-          <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white">
+          <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white">
             Core Web Vitals Thresholds for Local SEO
           </h3>
-          <p className="mt-1 text-xs text-white/70">
+          <p className="mt-1 text-xs text-[#4a544a]">
             Google uses real-world Chrome User Experience (CrUX) field data to evaluate page experience.
           </p>
         </div>
@@ -102,33 +102,33 @@ export function CoreWebVitalsMeter() {
         {METRICS.map((metric) => (
           <div
             key={metric.acronym}
-            className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-800/80 p-5 backdrop-blur-sm"
+            className="flex flex-col justify-between rounded-2xl bg-[#ffffff] p-5"
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-display text-2xl font-extrabold text-white">
+                <span className="font-display text-2xl font-semibold text-white">
                   {metric.acronym}
                 </span>
-                <span className="rounded-full bg-[#BEF70A]/20 text-emerald-300 border border-[#BEF70A]/30 px-2.5 py-0.5 text-xs font-bold font-mono">
+                <span className="rounded-full bg-[#e6ecdc] text-[#1f5a2c] border border-[#c9d4c5] px-2.5 py-0.5 text-xs font-semibold font-mono">
                   {metric.target}
                 </span>
               </div>
-              <h4 className="mt-1 font-display text-xs font-semibold text-white/70">
+              <h4 className="mt-1 font-display text-xs font-semibold text-[#4a544a]">
                 {metric.name}
               </h4>
-              <p className="mt-2 text-xs text-white/52 leading-relaxed">
+              <p className="mt-2 text-xs text-[#5a6156] leading-relaxed">
                 {metric.description}
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-700/80">
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-white/52">
+            <div className="mt-4 pt-3 border-t border-[#e3e7dc]">
+              <span className="block text-xs font-semibold text-[#5a6156]">
                 Key Fixes:
               </span>
-              <ul className="mt-1.5 space-y-1 text-xs text-white/70">
+              <ul className="mt-1.5 space-y-1 text-xs text-[#4a544a]">
                 {metric.optimizationLevers.map((lever, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="text-emerald-400 font-bold">✓</span>
+                    <span className="text-[#2e7d3c] font-semibold">✓</span>
                     <span>{lever}</span>
                   </li>
                 ))}

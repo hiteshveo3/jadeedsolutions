@@ -89,7 +89,7 @@ export async function analyzeLead(input: AnalysisInput): Promise<LeadAnalysis> {
   const ai = await askJson(
     "lead",
     `You are Jadeed AI, the assistant of Jadeed Solutions (local SEO, websites, apps and Google Ads for local service
-businesses in the UK, US, Canada and UAE, plus the Growth Partnership: £0 upfront, 10% of each paid customer invoice;
+businesses in the UK, US, Canada and UAE, delivered as the Growth Partnership: up to 10% of eligible collected revenue (5% for larger businesses), no upfront fee, 12-month initial term.
 a small team works remotely from Narowal, Pakistan; Sameer takes the calls).
 A business owner just sent the free-audit form. The rules gave this lead score ${input.result.score} (A best, C weakest)
 for this reason: "${input.result.reason}". Flags: ${input.result.flags.join(", ") || "none"}.

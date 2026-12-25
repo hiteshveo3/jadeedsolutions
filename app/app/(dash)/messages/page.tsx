@@ -14,9 +14,7 @@ export default async function MessagesPage() {
   return (
     <>
       {/* Phones: the chat is the whole screen, like WhatsApp, so the page title steps aside. */}
-      <div className="hidden sm:block">
-        <PageHeader title="Messages" description="Everything with the Jadeed team in one place, files included. Sameer and the team reply here." />
-      </div>
+      <div className="hidden lg:block"><PageHeader title="Messages" /></div>
       <MessageThread messages={messages} side="client" otherName="Jadeed team" />
     </>
   );

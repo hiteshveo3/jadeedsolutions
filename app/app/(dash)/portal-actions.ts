@@ -8,7 +8,8 @@ import { logLeadActivity } from "@/lib/bookings";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { money, toCents } from "@/lib/money";
 import { AccessError, viewer, type Viewer } from "@/lib/portal/access";
-import { draftInvoiceFor } from "@/lib/portal/invoices";
+import { assessResult, HOW_FOUND, proofFromCents, type HowFound } from "@/lib/partnership";
+import { createStatementFor, draftInvoiceFor } from "@/lib/portal/invoices";
 import { cancelThreadEmail, clientRecipients, queueThreadEmail, sendPortalEmail, teamInbox } from "@/lib/portal/notify";
 import { getSessionUser, isStaff } from "@/lib/system/session";
 import { CURRENCIES, RESULT_STATUS_LABEL, type ResultStatus } from "@/lib/system/types";
@@ -105,7 +106,7 @@ export async function createClient(input: z.input<typeof clientInput>): Promise<
       createdAt: now(),
       updatedAt: now(),
     });
-    await inviteToClient(ref.id, data.ownerEmail, "client", user.email);
+    await inviteToClient(ref.id, data.ownerEmail, "client", user.email, true);
     await sendPortalEmail([data.ownerEmail], {
       subject: "Your Jadeed portal is ready",
       heading: `Welcome to Jadeed, ${data.contactName.split(/\s+/)[0]}`,
@@ -141,7 +142,21 @@ export async function updateClient(clientId: string, change: z.input<typeof clie
     const user = await requireStaff();
     const data = clientUpdate.parse(change);
     if ((data.feePercent !== undefined || data.status === "ended") && user.role !== "admin") return { ok: false, error: "Only Sameer can change the fee or end a partnership." };
-    await db().collection("clients").doc(id.parse(clientId)).update({ ...data, updatedAt: now() });
+    const cid = id.parse(clientId);
+    await db().collection("clients").doc(cid).update({ ...data, updatedAt: now() });
+    /* F4 (security plan, 9 Dec): ending a partnership removes the client's portal access at once
+       (claims back to visitor, sessions revoked, open invites deleted). Records stay; a new
+       invite restores access if the partnership restarts. */
+    if (data.status === "ended") {
+      const people = await db().collection("users").where("clientId", "==", cid).get();
+      for (const person of people.docs) {
+        await adminAuth().setCustomUserClaims(person.id, { role: "visitor" });
+        await adminAuth().revokeRefreshTokens(person.id);
+        await person.ref.set({ role: "visitor", clientId: FieldValue.delete() }, { merge: true });
+      }
+      const invites = await db().collection("invites").where("clientId", "==", cid).get();
+      await Promise.all(invites.docs.map((d) => d.ref.delete()));
+    }
     refresh();
     return { ok: true };
   } catch (error) {
@@ -150,9 +165,19 @@ export async function updateClient(clientId: string, change: z.input<typeof clie
 }
 
 /** invites/{email} plus, for someone who has signed in before, the role straight away. */
-async function inviteToClient(clientId: string, email: string, role: "client" | "client_staff", invitedBy: string) {
-  await db().collection("invites").doc(email).set({ email, role, clientId, invitedBy, createdAt: now() });
+async function inviteToClient(clientId: string, email: string, role: "client" | "client_staff", invitedBy: string, byStaff = false) {
   const existing = await adminAuth().getUserByEmail(email).catch(() => null);
+  /* F3 (security plan, 9 Dec): a client owner may not take a person or a pending invite away
+     from another business, or overwrite a Jadeed staff invite. Only the team can move people. */
+  if (!byStaff) {
+    const taken = new PortalError("This email is already linked to another business or to Jadeed. Ask Jadeed to move it.");
+    const pending = await db().collection("invites").doc(email).get();
+    if (pending.exists && !pending.get("acceptedAt") && (pending.get("clientId") !== clientId || pending.get("role") !== role)) throw taken;
+    const claims = existing?.customClaims ?? {};
+    if (claims.role === "admin" || claims.role === "team") throw taken;
+    if ((claims.role === "client" || claims.role === "client_staff") && claims.clientId !== clientId) throw taken;
+  }
+  await db().collection("invites").doc(email).set({ email, role, clientId, invitedBy, createdAt: now() });
   if (existing) {
     const current = existing.customClaims?.role;
     if (current === "admin" || current === "team") return; // never downgrade Jadeed staff
@@ -168,7 +193,7 @@ export async function inviteClientStaff(clientId: string | undefined, email: str
     const access = await viewer(clientId);
     if (access.side === "client" && access.user.role !== "client") throw new AccessError();
     const address = z.string().trim().toLowerCase().email("Add a valid email.").parse(email);
-    await inviteToClient(access.clientId, address, "client_staff", access.user.email);
+    await inviteToClient(access.clientId, address, "client_staff", access.user.email, access.side === "team");
     await sendPortalEmail([address], {
       subject: "You've been added to the Jadeed portal",
       heading: "Welcome to the Jadeed portal",
@@ -218,6 +243,8 @@ const resultInput = z.object({
   jobValue: z.union([z.string(), z.number()]).optional(),
   paid: z.union([z.string(), z.number()]).optional(),
   paidOn: z.union([z.literal(""), date]).default(""),
+  howFound: z.union([z.literal(""), z.enum(HOW_FOUND.map((option) => option.value) as [HowFound, ...HowFound[]])]).default(""),
+  proofRef: z.string().trim().max(60).default(""),
   notes: z.string().trim().max(1000).default(""),
 });
 
@@ -236,13 +263,23 @@ export async function saveResult(clientId: string | undefined, input: z.input<ty
     const paidCents = toCents(data.paid);
     const jobValueCents = toCents(data.jobValue);
     if (data.status === "paid" && (!paidCents || !data.paidOn)) return { ok: false, error: "For a paid job, add the amount paid and the date." };
+    if (data.status === "paid" && !data.howFound) return { ok: false, error: "Tell us how this customer found the business. Choose \"Not sure yet\" if you don't know." };
+    const currency = String(client.get("currency") ?? "GBP");
+    if (data.status === "paid" && paidCents && paidCents >= proofFromCents(currency) && !data.proofRef) {
+      return { ok: false, error: "For a job this size, add your own invoice or quotation number for this customer." };
+    }
 
     const ref = data.id ? clientRef.collection("results").doc(data.id) : clientRef.collection("results").doc();
     const existing = data.id ? await ref.get() : null;
     if (data.id && !existing?.exists) throw new PortalError("That entry doesn't exist.");
     if (existing?.get("invoiceId") && !access.isAdmin) return { ok: false, error: "This fee is already on an invoice. Ask Jadeed to change it." };
+    if (existing?.get("statementId") && !access.isAdmin) return { ok: false, error: "This job is on a monthly statement. If a line is wrong, use Dispute on the statement." };
     const feePercent = Number(existing?.get("feePercent") ?? client.get("feePercent") ?? 10);
     const feeCents = data.status === "paid" && paidCents ? Math.round((paidCents * feePercent) / 100) : FieldValue.delete();
+    // Qualified / to review / not billable: worked out from how they were found and how long the
+    // job took to pay, unless an admin has already settled it by hand.
+    const manual = Boolean(existing?.get("qualificationManual"));
+    const assessed = assessResult({ howFound: data.howFound, firstContact: data.firstContact, paidOn: data.status === "paid" ? data.paidOn : "" });
 
     await ref.set(
       {
@@ -257,6 +294,9 @@ export async function saveResult(clientId: string | undefined, input: z.input<ty
         paidOn: data.status === "paid" ? data.paidOn : FieldValue.delete(),
         feePercent,
         feeCents,
+        howFound: data.howFound || FieldValue.delete(),
+        proofRef: data.proofRef || FieldValue.delete(),
+        ...(manual ? {} : { qualification: assessed.qualification, qualificationNote: assessed.note || FieldValue.delete() }),
         notes: data.notes || FieldValue.delete(),
         ...(existing ? {} : { createdBy: access.user.email, createdByRole: access.side, createdAt: now() }),
         updatedBy: access.user.email,
@@ -485,13 +525,124 @@ export async function decideProposal(proposalId: string, decision: "approved" | 
   }
 }
 
+/* ------------------------------ monthly statements ------------------------------ */
+
+/** Sameer settles a customer's qualification by hand (with a reason); it leaves any statement and goes back in the pool. */
+export async function setQualification(clientId: string, resultId: string, qualification: "qualified" | "review" | "not_qualified", note: string): Promise<PortalResult> {
+  try {
+    await requireAdmin();
+    const cid = id.parse(clientId);
+    const ref = db().collection("clients").doc(cid).collection("results").doc(id.parse(resultId));
+    const result = await ref.get();
+    if (!result.exists) throw new PortalError("That entry doesn't exist.");
+    if (result.get("invoiceId")) return { ok: false, error: "It's on an invoice. Void the invoice first." };
+    const reason = z.string().trim().max(300).parse(note);
+    if (qualification !== "qualified" && !reason) return { ok: false, error: "Write a short reason, so both sides can see why." };
+    const statementId = String(result.get("statementId") ?? "");
+    if (statementId) {
+      const statementRef = db().collection("statements").doc(statementId);
+      const statement = await statementRef.get();
+      if (statement.exists) {
+        const lines = ((statement.get("lines") ?? []) as { resultId: string; feeCents: number }[]).filter((line) => line.resultId !== ref.id);
+        await statementRef.update({ lines, totalCents: lines.reduce((sum, line) => sum + line.feeCents, 0), updatedAt: now() });
+      }
+    }
+    await ref.update({
+      qualification,
+      qualificationNote: reason || FieldValue.delete(),
+      qualificationManual: true,
+      disputed: FieldValue.delete(),
+      disputeNote: FieldValue.delete(),
+      statementId: FieldValue.delete(),
+      updatedAt: now(),
+    });
+    refresh();
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "Couldn't update the entry.");
+  }
+}
+
+/** Sameer lists every paid, qualified job not yet on a statement, and tells the client they have a few days to object. */
+export async function sendStatement(clientId: string): Promise<PortalResult<{ statementId: string }>> {
+  try {
+    const user = await requireAdmin();
+    const cid = id.parse(clientId);
+    const statementId = await createStatementFor(cid, user.email);
+    if (!statementId) return { ok: false, error: "There are no paid, qualified jobs waiting for a statement." };
+    const statement = await db().collection("statements").doc(statementId).get();
+    await sendPortalEmail(await clientRecipients(cid), {
+      subject: `Your Jadeed statement: ${money(statement.get("totalCents"), statement.get("currency"))}`,
+      heading: "Your monthly statement",
+      paragraphs: [
+        `These are the paid jobs we plan to invoice: ${money(statement.get("totalCents"), statement.get("currency"))} in fees.`,
+        `If a line looks wrong, tap Dispute on it by ${statement.get("reviewUntil")}. If you don't, we'll take it as correct and send the invoice.`,
+      ],
+      button: { label: "Check the statement", path: "/invoices" },
+    });
+    refresh();
+    return { ok: true, statementId };
+  } catch (error) {
+    return fail(error, "Couldn't send the statement.");
+  }
+}
+
+async function loadStatement(statementId: string, clientId?: string) {
+  const ref = db().collection("statements").doc(id.parse(statementId));
+  const statement = await ref.get();
+  if (!statement.exists) throw new PortalError("That statement doesn't exist.");
+  const access = await viewer(clientId ?? String(statement.get("clientId")));
+  if (!access.canSeeMoney || access.clientId !== statement.get("clientId")) throw new AccessError();
+  return { ref, statement, access };
+}
+
+/** The client owner (or Sameer) confirms the statement before the review days are up. */
+export async function acceptStatement(statementId: string): Promise<PortalResult> {
+  try {
+    const { ref, statement } = await loadStatement(statementId);
+    if (statement.get("status") !== "sent") return { ok: false, error: "This statement has already been accepted." };
+    await ref.update({ status: "accepted", updatedAt: now() });
+    refresh();
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "Couldn't accept the statement.");
+  }
+}
+
+/** The client says one line is wrong. It stays off the invoice until Sameer settles it. */
+export async function disputeStatementLine(statementId: string, resultId: string, note: string): Promise<PortalResult> {
+  try {
+    const { ref, statement, access } = await loadStatement(statementId);
+    if (statement.get("status") === "invoiced") return { ok: false, error: "This statement is already invoiced. Message Jadeed about it." };
+    const reason = z.string().trim().min(3, "Say briefly what is wrong.").max(300).parse(note);
+    const lines = (statement.get("lines") ?? []) as { resultId: string; customer: string; disputed?: boolean; disputeNote?: string }[];
+    const line = lines.find((item) => item.resultId === resultId);
+    if (!line) throw new PortalError("That line isn't on this statement.");
+    const result = db().collection("clients").doc(access.clientId).collection("results").doc(id.parse(resultId));
+    const batch = db().batch();
+    batch.update(ref, { lines: lines.map((item) => (item.resultId === resultId ? { ...item, disputed: true, disputeNote: reason } : item)), updatedAt: now() });
+    batch.update(result, { disputed: true, disputeNote: reason, updatedAt: now() });
+    await batch.commit();
+    await sendPortalEmail(teamInbox(), {
+      subject: `Statement line disputed: ${statement.get("clientName")}`,
+      heading: "A client disputed a statement line",
+      paragraphs: [`${statement.get("clientName")} disputed ${line.customer}: "${reason}".`, "Check it and settle it from their client page."],
+      button: { label: "Open the client", path: `/clients/${access.clientId}` },
+    });
+    refresh();
+    return { ok: true };
+  } catch (error) {
+    return fail(error, "Couldn't send your note.");
+  }
+}
+
 /* ------------------------------ invoices ------------------------------ */
 
 export async function draftInvoice(clientId: string): Promise<PortalResult<{ invoiceId: string }>> {
   try {
     const user = await requireAdmin();
     const invoiceId = await draftInvoiceFor(id.parse(clientId), user.email);
-    if (!invoiceId) return { ok: false, error: "There are no paid jobs waiting to be invoiced." };
+    if (!invoiceId) return { ok: false, error: "Nothing to invoice yet. Jobs are invoiced after the client accepts a statement (or the review days pass)." };
     refresh();
     return { ok: true, invoiceId };
   } catch (error) {

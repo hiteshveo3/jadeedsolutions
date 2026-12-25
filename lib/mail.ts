@@ -42,21 +42,21 @@ export function noticeEmail(input: {
 }): Mail {
   const paragraphs = input.paragraphs.filter(Boolean);
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(input.subject)}</title></head>
-<body style="margin:0;background:#E9EDE2;font-family:Arial,Helvetica,sans-serif;color:#0B1F12">
+<body style="margin:0;background:#f4f6ef;font-family:Arial,Helvetica,sans-serif;color:#0b1f10">
 <span style="display:none;max-height:0;overflow:hidden">${esc(input.preheader ?? paragraphs[0] ?? "")}</span>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E9EDE2;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6ef;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="background:#06301D;border-radius:18px 18px 0 0;padding:22px 28px">
-<span style="font-size:18px;font-weight:800;color:#EEF2E7;letter-spacing:-0.3px">Jadeed <span style="color:#BEF70A">Solutions</span></span>
-${input.badge ? `<span style="float:right;margin-top:2px;background:#BEF70A;color:#0B1F12;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700">${esc(input.badge)}</span>` : ""}
+<tr><td style="background:#10331a;border-radius:18px 18px 0 0;padding:22px 28px">
+<span style="font-size:18px;font-weight:500;color:#ffffff;letter-spacing:-0.3px">Jadeed <span style="color:#a6e22e">Solutions</span></span>
+${input.badge ? `<span style="float:right;margin-top:2px;background:#a6e22e;color:#0b1f10;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:500">${esc(input.badge)}</span>` : ""}
 </td></tr>
-<tr><td style="background:#F5F6EF;border-radius:0 0 18px 18px;padding:28px">
-<h1 style="margin:0 0 14px;font-size:22px;line-height:1.3;color:#0B1F12">${esc(input.heading)}</h1>
-${paragraphs.map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#22382A">${esc(p)}</p>`).join("")}
-${input.button ? `<p style="margin:22px 0 6px"><a href="${esc(input.button.href)}" style="display:inline-block;background:#0B561C;color:#EEF2E7;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:12px 22px">${esc(input.button.label)} &rarr;</a></p>` : ""}
-${input.footer ? `<p style="margin:22px 0 0;padding-top:14px;border-top:1px solid #DCE2D3;font-size:12px;line-height:1.5;color:#5A6B5E">${esc(input.footer)}</p>` : ""}
+<tr><td style="background:#ffffff;border-radius:0 0 18px 18px;padding:28px">
+<h1 style="margin:0 0 14px;font-size:22px;font-weight:500;line-height:1.3;color:#0b1f10">${esc(input.heading)}</h1>
+${paragraphs.map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#4a544a">${esc(p)}</p>`).join("")}
+${input.button ? `<p style="margin:22px 0 6px"><a href="${esc(input.button.href)}" style="display:inline-block;background:#a6e22e;color:#0b1f10;text-decoration:none;font-size:15px;border-radius:12px;padding:12px 22px">${esc(input.button.label)}</a></p>` : ""}
+${input.footer ? `<p style="margin:22px 0 0;padding-top:14px;border-top:1px solid #e3e7dc;font-size:13px;line-height:1.5;color:#5a6156">${esc(input.footer)}</p>` : ""}
 </td></tr>
-<tr><td style="padding:14px 8px;font-size:11px;color:#5A6B5E;text-align:center">${esc(siteConfig.name)} · ${esc(siteConfig.url.replace(/^https?:\/\//, ""))}</td></tr>
+<tr><td style="padding:14px 8px;font-size:13px;color:#5a6156;text-align:center">${esc(siteConfig.name)} · ${esc(siteConfig.url.replace(/^https?:\/\//, ""))}</td></tr>
 </table></td></tr></table></body></html>`;
   const text = [input.heading, "", ...paragraphs, input.button ? `\n${input.button.label}: ${input.button.href}` : "", input.footer ? `\n${input.footer}` : ""].join("\n");
   return { subject: input.subject, html, text };
@@ -74,7 +74,7 @@ export function textEmail(subject: string, text: string): Mail {
 export async function sendMail(
   to: string | string[],
   mail: Mail,
-  options: { replyTo?: string; scheduledAt?: string } = {}
+  options: { replyTo?: string; scheduledAt?: string; idempotencyKey?: string; timeoutMs?: number } = {}
 ): Promise<{ id: string | null; sent: boolean }> {
   const recipients = (Array.isArray(to) ? to : [to]).filter(Boolean);
   if (!recipients.length) return { id: null, sent: false };
@@ -89,9 +89,12 @@ export async function sendMail(
         text: mail.text,
         ...(options.replyTo ? { replyTo: options.replyTo } : {}),
         ...(options.scheduledAt ? { scheduledAt: options.scheduledAt } : {}),
+      }, {
+        ...(options.idempotencyKey ? { idempotencyKey: options.idempotencyKey } : {}),
+        ...(options.timeoutMs ? { signal: AbortSignal.timeout(options.timeoutMs) } : {}),
       });
       if (result.error) {
-        console.error("[mail] Resend failed", result.error);
+        console.error("[mail] Resend failed", options.idempotencyKey ? result.error.name : result.error);
         return { id: null, sent: false };
       }
       return { id: result.data?.id ?? null, sent: true };
@@ -107,6 +110,8 @@ export async function sendMail(
         port: Number(process.env.SMTP_PORT || 587),
         secure: Number(process.env.SMTP_PORT) === 465,
         auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+        ...(options.timeoutMs ? { connectionTimeout: options.timeoutMs, greetingTimeout: options.timeoutMs,
+          socketTimeout: options.timeoutMs, dnsTimeout: options.timeoutMs } : {}),
       });
       await transporter.sendMail({ from, to: recipients.join(", "), replyTo: options.replyTo, subject: mail.subject, text: mail.text, html: mail.html });
       return { id: null, sent: true };
@@ -114,7 +119,8 @@ export async function sendMail(
     console.info("[mail] Email not configured — logged only", { to: recipients, subject: mail.subject });
     return { id: null, sent: false };
   } catch (error) {
-    console.error("[mail] Sending failed", error instanceof Error ? error.message : error);
+    if (options.idempotencyKey) console.error("[mail] Application email attempt failed");
+    else console.error("[mail] Sending failed", error instanceof Error ? error.message : error);
     return { id: null, sent: false };
   }
 }

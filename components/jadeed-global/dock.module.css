@@ -1,0 +1,64 @@
+/* Bottom tab bar + menu sheet for phones and tablets (MobileDock.tsx). AFS Removals layout,
+   Jadeed palette. Hidden from 1180px, where the desktop header takes over. */
+
+.dock { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 8px env(safe-area-inset-bottom); border-top: 1px solid #e3e7dc; background: #f8f9f4; font-family: var(--font-sans), "Satoshi", sans-serif; }
+.tab { display: flex; min-width: 0; height: 68px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; border: 0; background: none; color: #5a6156; font: 400 14px/1.2 var(--font-sans), "Satoshi", sans-serif; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tab span { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+.tab[aria-current] { color: #2e7d3c; }
+.tab:focus-visible { outline: 2px solid #2e7d3c; outline-offset: -4px; }
+
+
+/* Menu sheet */
+.layer { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+.layer[data-open] { pointer-events: auto; }
+.scrim { position: absolute; inset: 0; background: rgb(11 31 16 / 0.5); opacity: 0; transition: opacity 240ms cubic-bezier(0.3, 0, 0.8, 1); }
+.layer[data-open] .scrim { opacity: 1; }
+.sheet { position: absolute; inset-inline: 0; bottom: 0; display: flex; max-height: 90dvh; flex-direction: column; overflow: hidden; border-radius: 20px 20px 0 0; background: #ffffff; box-shadow: 0 -12px 40px -12px rgb(11 31 16 / 0.35); font-family: var(--font-sans), "Satoshi", sans-serif; color: #0b1f10; visibility: hidden; transform: translateY(calc(100% + 6rem)); transition: transform 240ms cubic-bezier(0.3, 0, 0.8, 1), visibility 240ms; }
+.layer[data-open] .sheet { visibility: visible; transform: none; }
+
+.sheetHead { display: flex; height: 64px; flex: none; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #e3e7dc; }
+.brand { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: #0b1f10; font-size: 17px; font-weight: 500; text-decoration: none; }
+.close { display: inline-grid; width: 44px; height: 44px; margin-right: -8px; place-items: center; border: 0; border-radius: 10px; background: none; color: #0b1f10; cursor: pointer; }
+.close:hover { background: #f4f6ef; }
+
+.body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); }
+.top { display: grid; gap: 12px; padding: 16px; border-bottom: 1px solid #e3e7dc; }
+.find { display: flex; height: 46px; align-items: center; gap: 10px; padding: 0 14px; border: 2px solid #e3e7dc; border-radius: 10px; background: #ffffff; color: #5a6156; font: inherit; font-size: 16px; text-align: left; cursor: pointer; transition: border-color 160ms ease; }
+.find svg { color: #2e7d3c; }
+.find:hover { border-color: #c9d0c2; }
+.find span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portal { display: flex; min-height: 64px; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: #f4f6ef; color: #0b1f10; text-decoration: none; }
+.portal > svg { flex: none; color: #2e7d3c; }
+.portalTile { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 12px; background: #ffffff; color: #2e7d3c; }
+.portalText { min-width: 0; flex: 1; }
+.portalText b { display: block; font-size: 17px; font-weight: 500; }
+.portalText small { display: block; font-size: 15px; color: #4a544a; }
+
+.list { margin: 0; padding: 0; list-style: none; }
+.list > li { border-bottom: 1px solid #edf0e8; }
+/* Rows are full width with square edges, so the hover fills the row edge to edge. */
+.row { display: flex; width: 100%; min-height: 56px; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-radius: 0; background: none; color: #0b1f10; font: 500 17px var(--font-sans), "Satoshi", sans-serif; text-align: left; text-decoration: none; cursor: pointer; transition: background-color 160ms ease; }
+.row:hover { background: #f4f6ef; }
+.row > svg { flex: none; color: #5a6156; transition: transform 160ms cubic-bezier(0.3, 0, 0.8, 1); }
+.row[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.tile { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 1px solid #e3e7dc; border-radius: 12px; background: #ffffff; color: #2e7d3c; }
+.label { flex: 1; }
+.sub { margin: 0; padding: 0 0 8px; list-style: none; }
+.sub[hidden] { display: none; }
+.sub a { display: flex; min-height: 48px; align-items: center; padding: 0 16px 0 68px; border-radius: 0; color: #3f4a3f; font-size: 16px; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
+.sub a:hover { background: #f4f6ef; color: #0b1f10; }
+.row:focus-visible, .sub a:focus-visible, .find:focus-visible, .portal:focus-visible, .close:focus-visible, .cta:focus-visible, .wa:focus-visible, .brand:focus-visible { outline: 2px solid #2e7d3c; outline-offset: -2px; }
+
+.foot { display: grid; gap: 4px; padding: 16px; }
+.cta { display: flex; min-height: 52px; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; background: #a6e22e; color: #0b1f10; font-size: 16px; font-weight: 500; text-decoration: none; transition: background-color 160ms ease; }
+.cta:hover { background: #98d420; }
+.wa { display: flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; color: #2e7d3c; font-size: 16px; text-decoration: none; }
+
+@media (min-width: 1180px) { .dock, .layer { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scrim, .sheet, .row > svg { transition: none; } }
+@media print { .dock, .layer { display: none !important; } }
+
+/* Hide and seek, together with the header (useQuietBars.ts). */
+.dock { transition: transform .38s cubic-bezier(.22, 1, .36, 1); }
+:is(:global([data-bars="away"]), :global([data-immersive])) .dock:not(:has([aria-expanded="true"], :focus-visible)) { transform: translateY(100%); }
+@media (prefers-reduced-motion: reduce) { .dock { transition: none; } }

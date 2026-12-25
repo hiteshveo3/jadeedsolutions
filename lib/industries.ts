@@ -94,7 +94,7 @@ export const industries: Industry[] = [
     capabilities: p.howWeHelp,
     whoFor: p.whoFor,
     outcomes: p.outcomes,
-    trustSignals: ["5.0 on Google from 35 reviews", "Around 10 active clients — small, hands-on team", "Every account set up in your business’s name", "0% markup on ad spend"],
+    trustSignals: ["Public reviews on Trustpilot and Clutch", "Small, hands-on team with a growing client list", "Every account set up in your business’s name", "0% markup on ad spend"],
     process: defaultProcess,
     playbook: industryPlaybooks[p.slug] ?? [],
     faqs: p.faqs,

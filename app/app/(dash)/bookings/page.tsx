@@ -3,26 +3,23 @@ import Link from "next/link";
 import { Icon } from "@/components/system/Icon";
 import { CallActions } from "@/components/system/LeadActions";
 import { CallSummary } from "@/components/system/LeadViews";
-import { EmptyState, PageHeader, Panel } from "@/components/system/Page";
-import { textLink } from "@/components/system/ui";
+import { EmptyState, PageHeader } from "@/components/system/Page";
 import { listBookings } from "@/lib/system/data";
 import { appBase, isStaff, requireUser } from "@/lib/system/session";
-import type { Booking } from "@/lib/system/types";
-import { cn, isPast } from "@/lib/utils";
+import { BOOKING_STATUS_LABEL, type Booking } from "@/lib/system/types";
+import { isPast, pkTime } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Bookings" };
 
-function CallRow({ booking, base, actions }: { booking: Booking; base: string; actions: "upcoming" | "unmarked" | "none" }) {
+function CallCard({ booking, base, past = false }: { booking: Booking; base: string; past?: boolean }) {
   return (
-    <li className="py-4 first:pt-0 last:pb-0">
-      <Link href={`${base}/leads/${booking.leadId}`} className={cn(textLink, "text-sm")}>
-        {booking.businessName || booking.contact?.name || "Lead"}
+    <li className="jd-card jd-pad">
+      <Link href={`${base}/leads/${booking.leadId}`} className="block hover:text-[#2e7d3c]">
+        <h3>{booking.businessName || booking.contact?.name || "Lead"}</h3>
+        <p className="jd-note">{[booking.contact?.name, booking.contact?.email].filter(Boolean).join(" · ")}</p>
       </Link>
-      <p className="text-xs text-white/50">{[booking.contact?.name, booking.contact?.email].filter(Boolean).join(" · ")}</p>
-      <div className="mt-2.5">
-        <CallSummary booking={booking} />
-      </div>
-      {actions !== "none" ? <CallActions bookingId={booking.id} past={actions === "unmarked"} /> : null}
+      <CallSummary booking={booking} />
+      <CallActions bookingId={booking.id} past={past} />
     </li>
   );
 }
@@ -41,44 +38,40 @@ export default async function BookingsPage() {
 
   return (
     <>
-      <PageHeader title="Bookings" description="Calls with Sameer, one a day at most. To block time, add it to Google Calendar: busy times are never offered." />
-      <div className="space-y-4">
-        <Panel title={`Coming up · ${upcoming.length}`}>
-          {upcoming.length ? (
-            <ul className="divide-y divide-white/[0.06]">
-              {upcoming.map((booking) => (
-                <CallRow key={booking.id} booking={booking} base={base} actions="upcoming" />
-              ))}
-            </ul>
-          ) : (
-            <EmptyState icon="calendar" title="No calls booked" body="A and B leads book a call from their private audit page." />
-          )}
-        </Panel>
-
+      <PageHeader title="Bookings" description="One call a day at most, in Pakistan time. Busy times in Google Calendar are never offered." />
+      <div className="jd-stack">
         {toMark.length ? (
-          <Panel title={`Did these happen? · ${toMark.length}`}>
-            <ul className="divide-y divide-white/[0.06]">
-              {toMark.map((booking) => (
-                <CallRow key={booking.id} booking={booking} base={base} actions="unmarked" />
-              ))}
-            </ul>
-          </Panel>
+          <section aria-label="Did these happen?">
+            <h2 className="mb-3 text-[16px]">Did these happen?</h2>
+            <ul className="jd-cards">{toMark.map((booking) => <CallCard key={booking.id} booking={booking} base={base} past />)}</ul>
+          </section>
         ) : null}
+
+        <section aria-label="Coming up">
+          <h2 className="mb-3 text-[16px]">Coming up</h2>
+          {upcoming.length ? (
+            <ul className="jd-cards">{upcoming.map((booking) => <CallCard key={booking.id} booking={booking} base={base} />)}</ul>
+          ) : (
+            <p className="jd-card jd-empty !px-5">No calls booked. A and B leads book a call from their private audit page.</p>
+          )}
+        </section>
 
         {history.length ? (
-          <Panel title="Past and cancelled">
-            <ul className="divide-y divide-white/[0.06]">
+          <section className="jd-card jd-pad !pb-2" aria-label="Past and cancelled">
+            <div className="jd-h2"><h2>Past and cancelled</h2></div>
+            <ul className="jd-rows">
               {history.map((booking) => (
-                <CallRow key={booking.id} booking={booking} base={base} actions="none" />
+                <li key={booking.id}>
+                  <Link href={`${base}/leads/${booking.leadId}`} className="jd-row">
+                    <span className="g"><span>{booking.businessName || booking.contact?.name || "Lead"}</span><small>{pkTime(booking.startsAt)}</small></span>
+                    <span className="jd-pill grey">{BOOKING_STATUS_LABEL[booking.status]}</span>
+                    <Icon name="chevronRight" size={18} className="end" />
+                  </Link>
+                </li>
               ))}
             </ul>
-          </Panel>
+          </section>
         ) : null}
-
-        <p className="flex items-center gap-1.5 text-xs text-white/45">
-          <Icon name="info" size={14} />
-          Times are Pakistan time. Visitors see their own time with Pakistan time alongside.
-        </p>
       </div>
     </>
   );

@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Jadeed Solutions",
   shortName: "Jadeed",
-  tagline: "More booked jobs for local service businesses",
+  tagline: "Business growth and technology partner",
   description:
-    "Jadeed Solutions helps local service businesses in the UK, US, Canada and UAE grow through connected SEO, paid acquisition, websites, apps and revenue attribution, with performance, tiered and flat commercial structures.",
+    "Jadeed Solutions helps local service businesses in the UK, US, Canada and UAE grow through connected SEO, paid acquisition, websites, apps and revenue attribution, delivered as a revenue-linked Growth Partnership.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.jadeedsolutions.com",
   email: "info@jadeedsolutions.com",
   phone: "+92 316 7669343",
@@ -12,10 +12,8 @@ export const siteConfig = {
   whatsappHref: "https://wa.me/923167669343",
   address: "House No. 5, Street No. 1, New Lahore Road, Pejowali Kalan, Narowal 51600, Pakistan",
   addressLine: "Pejowali Kalan, Narowal 51600, Pakistan · Serving clients worldwide",
-  googleBusinessUrl: "https://g.page/r/CR8o8gDknX_AEBM/review",
-  /** Embed for contact page map */
-  googleMapsEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.8138231574435!2d74.81080087425822!3d32.047230420925814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39195300c6b42b1b%3A0xc07f9de400f2281f!2sJadeed%20Solutions!5e0!3m2!1sen!2s!4v1787677187097!5m2!1sen!2s",
+  /** Contact page map: a plain location embed (the Google Business Profile was deleted 19 Dec 2026). */
+  googleMapsEmbedUrl: "https://www.google.com/maps?q=32.0472304,74.8108009&z=15&output=embed",
   trustpilotUrl: "https://www.trustpilot.com/review/jadeedsolutions.com",
   clutchUrl: "https://clutch.co/profile/jadeed-solutions",
   goodfirmsUrl: "https://www.goodfirms.co/company/jadeed-solutions",
@@ -33,15 +31,15 @@ export const siteConfig = {
 /**
  * Call-to-action wording by intent, after Jadeed Marketing (siteConfig.cta), so not every
  * button says the same thing. All of them keep the visitor on the site: they lead to the
- * free audit form (/contact) or to Jadeed AI — never out to WhatsApp (owner, 5 Oct 2026).
+ * written assessment form (/contact) or to Jadeed AI — never out to WhatsApp (owner, 5 Oct 2026).
  */
 export const cta = {
   fit: "See if we're a fit",
-  plan: "Get a free growth plan",
+  plan: "Apply for partnership",
   area: "Check my area",
   partnership: "Discuss a Growth Partnership",
   review: "Request a growth review",
-  audit: "Get my free audit",
+  audit: "Get my written assessment",
 } as const;
 
 export const navLinks = [
@@ -57,8 +55,17 @@ export const navLinks = [
 
 /** Honest homepage / about stats — no inflated client counts */
 export const stats = [
-  { value: 5, suffix: ".0", label: "Google rating (35 reviews)" },
-  { value: 10, suffix: "", label: "Active clients (approx.)" },
-  { value: 10, suffix: "%", label: "Of bookings we generate" },
-  { value: 6, suffix: " mo", label: "Minimum on SEO plans" },
+  { value: 2024, suffix: "", label: "Founded, in Narowal" },
+  { value: 0, suffix: "%", label: "Markup on ad spend" },
+  { value: 10, suffix: "%", label: "Up to, of eligible revenue" },
+  { value: 12, suffix: " mo", label: "Initial partnership" },
 ] as const;
+
+/** Default share image (app/opengraph-image.tsx). Pages that set their own openGraph object must
+ *  list it, because a page-level openGraph replaces the inherited one, image included. */
+export const defaultOgImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Jadeed Solutions: business growth and technology partner for service businesses",
+};

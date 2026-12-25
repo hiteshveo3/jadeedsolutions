@@ -4,16 +4,16 @@ import { siteConfig } from "@/lib/site";
 import { ButtonLink, FeatureGrid, PageHero, Section, SectionHeader } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "Compare Jadeed — vs Fiverr, Upwork, Hostinger & Agencies",
+  title: "Jadeed vs Fiverr, Upwork and agencies",
   description:
-    "See why local service businesses choose Jadeed Solutions over Fiverr, Upwork, DIY website builders and traditional agencies — full growth stack with an optional £0-upfront model: 10% of paid jobs.",
+    "How Jadeed Solutions compares with Fiverr, Upwork, DIY website builders and agencies for a local service business, and when each one is the better choice.",
   alternates: { canonical: `${siteConfig.url}/compare` },
 };
 
 const matrix: { label: string; values: [string, string, string, string] }[] = [
   { label: "Website, SEO & apps from one team", values: ["Rarely", "No", "Often", "Yes"] },
   { label: "Built around local service bookings", values: ["Varies", "No", "Varies", "Yes"] },
-  { label: "Optional fee tied to bookings", values: ["No", "No", "Rarely", "10% model"] },
+  { label: "Optional fee tied to bookings", values: ["No", "No", "Rarely", "Up to 10%, or 5% for larger firms"] },
   { label: "Ongoing SEO & monthly reporting", values: ["Varies", "No", "Yes", "Yes"] },
   { label: "Who manages the work", values: ["You", "You", "Account manager", "Founder-led team"] },
 ];
@@ -25,11 +25,11 @@ export default function CompareHubPage() {
     <>
       <PageHero
         eyebrow="Compare"
-        title={<>Jadeed vs<span className="block text-[#BEF70A]">the usual alternatives.</span></>}
+        title={<>Jadeed vs<span className="block text-[#0b1f10]">the usual alternatives.</span></>}
         lead="Honest comparisons with freelancers, DIY website builders and traditional agencies — and why a remote, founder-led team works for UK & USA local services."
         actions={
           <>
-            <ButtonLink href="/contact">Get a free growth plan</ButtonLink>
+            <ButtonLink href="/contact">Apply for partnership</ButtonLink>
             <ButtonLink href="/pricing" variant="outlineLight">See pricing</ButtonLink>
           </>
         }

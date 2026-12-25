@@ -2,8 +2,9 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 import { loadChat } from "@/lib/jadeed-ai/store";
 import { summarizeChat } from "@/lib/jadeed-ai/summary";
+import { retryApplicationNotifications } from "@/lib/leads/application-notifications";
 import { money } from "@/lib/money";
-import { draftInvoiceFor } from "@/lib/portal/invoices";
+import { autoAcceptDueStatements, createStatementFor, draftInvoiceFor } from "@/lib/portal/invoices";
 import { clientRecipients, sendPortalEmail, teamInbox } from "@/lib/portal/notify";
 import { pkToday } from "@/lib/utils";
 
@@ -11,7 +12,8 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 /* The one daily job (vercel.json, 06:00 Pakistan time; from Jadeed Marketing):
-   1. On the 1st of the month, draft invoices from every client's paid jobs and tell Sameer.
+   1. On the 1st of the month, send each client a statement of their paid, qualified jobs. Every day,
+      statements with no objection after the review days are accepted and an invoice is drafted.
    2. Summarise chats whose "chat ended" beacon never arrived.
    3. Remind clients once about invoices more than three days overdue.
    Vercel calls it with "Authorization: Bearer CRON_SECRET". */
@@ -23,26 +25,61 @@ export async function GET(request: Request) {
   const today = pkToday();
   const report: string[] = [];
 
-  // 1. Monthly invoice drafts.
+  // Recover application mail left pending by a provider outage or an interrupted request.
+  try {
+    const due = await retryApplicationNotifications();
+    report.push(`Application notifications checked: ${due}`);
+  } catch {
+    console.error("[cron] Could not check pending application notifications");
+  }
+
+  // 1a. On the 1st: a statement for every client with paid, qualified jobs. The client has a few
+  //     days to say a line is wrong; silence counts as acceptance.
   if (today.endsWith("-01")) {
-    const clients = await db.collection("clients").where("status", "in", ["active", "onboarding", "paused"]).get();
-    const drafted: string[] = [];
+    const clients = await db.collection("clients").where("status", "in", ["active", "onboarding", "paused", "ended"]).get();
+    const listed: string[] = [];
     for (const client of clients.docs) {
-      const id = await draftInvoiceFor(client.id, "monthly job").catch((error) => {
-        console.error("[cron] Invoice draft failed", client.id, error instanceof Error ? error.message : error);
+      const statementId = await createStatementFor(client.id, "monthly job").catch((error) => {
+        console.error("[cron] Statement failed", client.id, error instanceof Error ? error.message : error);
         return null;
       });
-      if (id) drafted.push(String(client.get("businessName")));
+      if (!statementId) continue;
+      listed.push(String(client.get("businessName")));
+      const statement = await db.collection("statements").doc(statementId).get();
+      await sendPortalEmail(await clientRecipients(client.id), {
+        subject: `Your Jadeed statement: ${money(statement.get("totalCents"), statement.get("currency"))}`,
+        heading: "Your monthly statement",
+        paragraphs: [
+          `These are the paid jobs we plan to invoice: ${money(statement.get("totalCents"), statement.get("currency"))} in fees.`,
+          `If a line looks wrong, tap Dispute on it by ${statement.get("reviewUntil")}. If you don't, we'll take it as correct and send the invoice.`,
+        ],
+        button: { label: "Check the statement", path: "/invoices" },
+      }).catch(() => null);
     }
-    report.push(`Invoice drafts: ${drafted.length}${drafted.length ? ` (${drafted.join(", ")})` : ""}`);
-    if (drafted.length) {
-      await sendPortalEmail(teamInbox(), {
-        subject: `${drafted.length} invoice ${drafted.length === 1 ? "draft is" : "drafts are"} ready to check`,
-        heading: "Monthly invoice drafts",
-        paragraphs: [`Drafted from last month's paid jobs: ${drafted.join(", ")}.`, "Check each one, then press Send."],
-        button: { label: "Open invoices", path: "/invoices" },
-      });
-    }
+    report.push(`Statements sent: ${listed.length}${listed.length ? ` (${listed.join(", ")})` : ""}`);
+  }
+
+  // 1b. Every day: statements nobody objected to become accepted, and an invoice draft is made for them.
+  const acceptedClients = await autoAcceptDueStatements();
+  const drafted: string[] = [];
+  const draftFor = new Set([...acceptedClients]);
+  const waiting = await db.collection("statements").where("status", "==", "accepted").get();
+  for (const doc of waiting.docs) draftFor.add(String(doc.get("clientId")));
+  for (const clientId of draftFor) {
+    const id = await draftInvoiceFor(clientId, "monthly job").catch((error) => {
+      console.error("[cron] Invoice draft failed", clientId, error instanceof Error ? error.message : error);
+      return null;
+    });
+    if (id) drafted.push(String((await db.collection("clients").doc(clientId).get()).get("businessName")));
+  }
+  report.push(`Invoice drafts: ${drafted.length}${drafted.length ? ` (${drafted.join(", ")})` : ""}`);
+  if (drafted.length) {
+    await sendPortalEmail(teamInbox(), {
+      subject: `${drafted.length} invoice ${drafted.length === 1 ? "draft is" : "drafts are"} ready to check`,
+      heading: "Invoice drafts from accepted statements",
+      paragraphs: [`Drafted from accepted statements: ${drafted.join(", ")}.`, "Check each one, then press Send."],
+      button: { label: "Open invoices", path: "/invoices" },
+    });
   }
 
   // 2. Chats that ended without a summary.

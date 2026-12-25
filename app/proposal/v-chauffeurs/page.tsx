@@ -20,7 +20,7 @@ import {
 } from "@/components/icons";
 import { ButtonLink, FaqCards, PageHero, Section, StatRow } from "@/components/site/ui";
 import { siteConfig } from "@/lib/site";
-import { clientReviews, googleAggregate, trustpilotAggregate } from "@/lib/reviews";
+import { clientReviews, trustpilotAggregate } from "@/lib/reviews";
 import { FAQS } from "@/components/proposal/vchauffeurs/data";
 import { Nav } from "@/components/proposal/vchauffeurs/Nav";
 import { Ecosystem } from "@/components/proposal/vchauffeurs/Ecosystem";
@@ -209,7 +209,7 @@ export default function VChauffeursProposal() {
           eyebrow="Private partnership proposal"
           title={
             <>
-              One connected digital business for <span className="text-[#BEF70A]">V Chauffeurs</span>.
+              One connected digital business for <span className="text-[#0b1f10]">V Chauffeurs</span>.
             </>
           }
           lead="Website, booking system, customer and chauffeur apps, admin dashboard, SEO, AI search and marketing, delivered by one team over 24 months with no setup or development fee."
@@ -263,13 +263,13 @@ export default function VChauffeursProposal() {
             </ul>
           </div>
           <div className="flex justify-center" aria-hidden="true">
-            <span className="grid h-12 w-12 rotate-90 place-items-center rounded-full bg-[#BEF70A] text-[#0B1F12] lg:rotate-0">
+            <span className="grid h-12 w-12 rotate-90 place-items-center rounded-full bg-[#e6ecdc] text-[#0b1f10] lg:rotate-0">
               <HugeiconsIcon icon={ArrowRightIcon} size={18} />
             </span>
           </div>
-          <div className="rounded-[22px] border border-[#BEF70A] bg-white/[0.07] p-5 sm:p-7">
-            <p className={`${LABEL} text-[#BEF70A]`}>With Jadeed Solutions</p>
-            <p className="mt-3 font-display text-[28px] font-bold leading-[1.12] tracking-[-.015em]">One partner. One monthly fee. £0 setup.</p>
+          <div className="rounded-[16px] border border-[#0b1f10] bg-white/[0.07] p-5 sm:p-7">
+            <p className={`${LABEL} text-[#0b1f10]`}>With Jadeed Solutions</p>
+            <p className="mt-3 font-display text-[28px] font-semibold leading-[1.12] tracking-[-.015em]">One partner. One monthly fee. £0 setup.</p>
             <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {ALL_IN_ONE.map((s) => (
                 <Tick key={s}>{s}</Tick>
@@ -309,7 +309,7 @@ export default function VChauffeursProposal() {
         {/* 1 · Website + SEO: Alpha Movers */}
         <div className="vc-reveal mt-12 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
           <figure>
-            <div className="overflow-hidden rounded-[18px] border border-white/[0.08] bg-[#051B1E]">
+            <div className="overflow-hidden rounded-[18px] border border-white/[0.08] bg-[#ffffff]">
               <div className="flex items-center gap-1.5 px-4 py-3" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-white/[0.18]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/[0.18]" />
@@ -337,7 +337,7 @@ export default function VChauffeursProposal() {
               ]}
             />
             <figure className="mt-8">
-              <div className="overflow-hidden rounded-[18px] border border-white/[0.08] bg-white p-2">
+              <div className="overflow-hidden rounded-[18px] border border-white/[0.08] bg-[#ffffff] p-2">
                 <Image
                   src="/case-studies/alpha-movers/gsc-3-months-19-oct-2026.webp"
                   alt="Alpha Movers Google Search Console, last 3 months, captured 19 October 2026: 885 clicks and 273K impressions"
@@ -360,7 +360,7 @@ export default function VChauffeursProposal() {
         {/* 2 · A booking app we built: the same building blocks V Chauffeurs needs */}
         <div className="vc-reveal mt-20 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
-            <p className={`${LABEL} text-[#BEF70A]`}>A booking app we built</p>
+            <p className={`${LABEL} text-[#0b1f10]`}>A booking app we built</p>
             <h3 className="mt-3 text-[28px] leading-[1.1] sm:text-4xl">Booking, assigning and tracking, already working for a UAE service business.</h3>
             <p className="mt-4 leading-7 text-white/[0.72]">IHR Dream Cleaning&apos;s app (Abu Dhabi): customers book in three steps, and the office assigns staff, sees payment status and knows where each booking came from.</p>
             <ul className="mt-6 grid gap-2.5">
@@ -373,8 +373,8 @@ export default function VChauffeursProposal() {
                 <Tick key={s}>{s}</Tick>
               ))}
             </ul>
-            <p className="mt-6 rounded-[18px] bg-[#BEF70A]/[0.08] p-4 text-[15px] leading-6 text-white/85">
-              <strong className="font-bold text-white">For V Chauffeurs:</strong> the same blocks become journey booking, assigning a chauffeur, payment status and booking sources.
+            <p className="mt-6 rounded-[18px] bg-[#f4f6ef] p-4 text-[15px] leading-6 text-white/85">
+              <strong className="font-semibold text-white">For V Chauffeurs:</strong> the same blocks become journey booking, assigning a chauffeur, payment status and booking sources.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:gap-6">
@@ -383,8 +383,8 @@ export default function VChauffeursProposal() {
               { src: "/case-studies/apps/cleaning-bookings-admin.webp", alt: "Bookings management screen of the IHR Dream Cleaning app built by Jadeed Solutions, customer details blurred", cap: "Office: assign and track" },
             ].map((s, i) => (
               <figure key={s.src} className={i === 1 ? "mt-10" : ""}>
-                <div className="overflow-hidden rounded-[28px] border-[6px] border-[#051B1E] bg-[#051B1E] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]">
-                  <Image src={s.src} alt={s.alt} width={576} height={1280} sizes="(min-width: 1024px) 260px, 45vw" className="h-auto w-full rounded-[22px]" />
+                <div className="overflow-hidden rounded-[16px] border-[6px] border-[#ffffff] bg-[#ffffff] ">
+                  <Image src={s.src} alt={s.alt} width={576} height={1280} sizes="(min-width: 1024px) 260px, 45vw" className="h-auto w-full rounded-[16px]" />
                 </div>
                 <figcaption className="mt-3 text-center text-[13px] text-white/60">{s.cap}</figcaption>
               </figure>
@@ -397,28 +397,25 @@ export default function VChauffeursProposal() {
         <div className="vc-reveal mt-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className={`${LABEL} text-[#BEF70A]`}>What clients say</p>
+              <p className={`${LABEL} text-[#0b1f10]`}>What clients say</p>
               <h3 className="mt-3 text-[28px] leading-[1.1] sm:text-4xl">Rated by the businesses we work with.</h3>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href={googleAggregate.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-sm font-bold transition-colors hover:bg-white/[0.14]">
-                <span className="inline-flex items-center gap-1 text-[#BEF70A]"><HugeiconsIcon icon={StarIcon} size={15} variant="Bold" /> {googleAggregate.score}</span> Google · {googleAggregate.count} reviews
-              </a>
-              <a href={trustpilotAggregate.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-sm font-bold transition-colors hover:bg-white/[0.14]">
-                <span className="inline-flex items-center gap-1 text-[#BEF70A]"><HugeiconsIcon icon={StarIcon} size={15} variant="Bold" /> {trustpilotAggregate.score}</span> Trustpilot · {trustpilotAggregate.count} reviews
+              <a href={trustpilotAggregate.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-sm font-semibold transition-colors hover:bg-white/[0.14]">
+                <span className="inline-flex items-center gap-1 text-[#0b1f10]"><HugeiconsIcon icon={StarIcon} size={15} variant="Bold" /> {trustpilotAggregate.score}</span> Trustpilot · {trustpilotAggregate.count} reviews
               </a>
             </div>
           </div>
           <ul className="mt-8 grid gap-3 md:grid-cols-3">
             {PROOF_REVIEWS.map((r) => (
               <li key={r.name} className={`flex flex-col ${CARD} p-6`}>
-                <p className="flex gap-0.5 text-[#BEF70A]" role="img" aria-label="5 out of 5 stars">
+                <p className="flex gap-0.5 text-[#0b1f10]" role="img" aria-label="5 out of 5 stars">
                   {[0, 1, 2, 3, 4].map((i) => (
                     <HugeiconsIcon key={i} icon={StarIcon} size={16} variant="Bold" />
                   ))}
                 </p>
                 <blockquote className="mt-3 flex-1 leading-7 text-white/85">“{r.quote}”</blockquote>
-                <p className="mt-5 font-bold">{r.name}</p>
+                <p className="mt-5 font-semibold">{r.name}</p>
                 <p className="text-sm text-white/55">{r.source} review</p>
               </li>
             ))}
@@ -435,7 +432,7 @@ export default function VChauffeursProposal() {
           <ol className="border-t border-white/[0.08]">
             {OUTCOMES.map(([from, to], i) => (
               <li key={from} className="vc-reveal grid gap-2 border-b border-white/[0.08] py-6 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-6 sm:py-8">
-                <span className="vc-num text-3xl font-semibold leading-none tracking-[-.05em] text-[#BEF70A]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="vc-num text-3xl font-semibold leading-none tracking-[-.05em] text-[#0b1f10]">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <p className={`${LABEL} text-white/55`}>{from}</p>
                   <p className="mt-2 text-xl font-semibold leading-snug tracking-[-.02em] sm:text-2xl">{to}</p>
@@ -483,17 +480,17 @@ export default function VChauffeursProposal() {
         <p className="mt-3 text-sm text-white/60">Step 5 feeds back into step 2, every month of the partnership.</p>
 
         {/* Progressive disclosure: the four areas stay scannable, the full checklist is one tap away. */}
-        <details className="group mt-12 rounded-[22px] border border-white/[0.08] bg-white/[0.06] open:bg-white/[0.07]">
+        <details className="group mt-12 rounded-[16px] border border-white/[0.08] bg-white/[0.06] open:bg-white/[0.07]">
           <summary className="flex cursor-pointer list-none flex-col gap-4 p-5 sm:p-7 lg:flex-row lg:items-center lg:justify-between [&::-webkit-details-marker]:hidden">
             <ul className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-6">
               {SEO_PILLARS.map(({ icon, title }) => (
-                <li key={title} className="flex items-center gap-2.5 font-bold">
-                  <HugeiconsIcon icon={icon} size={24} className="text-[#BEF70A]" />
+                <li key={title} className="flex items-center gap-2.5 font-semibold">
+                  <HugeiconsIcon icon={icon} size={24} className="text-[#0b1f10]" />
                   {title}
                 </li>
               ))}
             </ul>
-            <span className="inline-flex h-10 w-fit shrink-0 items-center gap-2 rounded-full bg-[#BEF70A]/[0.13] px-4 text-sm font-bold text-[#BEF70A]">
+            <span className="inline-flex h-10 w-fit shrink-0 items-center gap-2 rounded-full bg-[#e6ecdc] px-4 text-sm font-semibold text-[#0b1f10]">
               <span className="group-open:hidden">See the full SEO checklist</span>
               <span className="hidden group-open:inline">Hide the checklist</span>
               <HugeiconsIcon icon={PlusIcon} size={14} className="transition-transform group-open:rotate-45" />
@@ -515,7 +512,7 @@ export default function VChauffeursProposal() {
 
         <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div className={`vc-reveal ${CARD} p-6 sm:p-8`}>
-            <p className={`${LABEL} text-[#BEF70A]`}>AI search optimisation</p>
+            <p className={`${LABEL} text-[#0b1f10]`}>AI search optimisation</p>
             <h3 className="mt-3 text-2xl leading-snug tracking-[-.03em]">Clear enough for Google, AI Overviews and ChatGPT search to understand.</h3>
             <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 sm:gap-x-6">
               {["Consistent business information", "Well-organised service and area content", "Relevant structured data", "Direct answers to real questions", "Accurate brand details across platforms", "Updates as search technology changes"].map((s) => (
@@ -525,7 +522,7 @@ export default function VChauffeursProposal() {
             <p className="mt-6 text-sm leading-6 text-white/60">AI optimisation improves how well your business is understood. It cannot guarantee inclusion, recommendations or rankings in third-party AI systems.</p>
           </div>
           <div className={`vc-reveal ${CARD} p-6 sm:p-8`}>
-            <p className={`${LABEL} text-[#BEF70A]`}>When to expect results</p>
+            <p className={`${LABEL} text-[#0b1f10]`}>When to expect results</p>
             <ol className="mt-5 grid gap-5">
               {[
                 ["Months 1–3", "Foundations built and implemented."],
@@ -533,16 +530,16 @@ export default function VChauffeursProposal() {
                 ["Longer term", "Competitive rankings and steady organic bookings can take considerably longer."],
               ].map(([w, d], i) => (
                 <li key={w} className="grid grid-cols-[14px_minmax(0,1fr)] gap-4">
-                  <span className={`mt-1.5 h-3.5 w-3.5 rounded-full ${i === 0 ? "bg-[#BEF70A]" : i === 1 ? "bg-[#BEF70A]/50" : "bg-white/[0.18]"}`} aria-hidden="true" />
+                  <span className={`mt-1.5 h-3.5 w-3.5 rounded-full ${i === 0 ? "bg-[#e6ecdc]" : i === 1 ? "bg-[#e6ecdc]" : "bg-white/[0.18]"}`} aria-hidden="true" />
                   <div>
-                    <p className="font-bold">{w}</p>
+                    <p className="font-semibold">{w}</p>
                     <p className="mt-0.5 text-[15px] leading-6 text-white/[0.72]">{d}</p>
                   </div>
                 </li>
               ))}
             </ol>
             <p className="mt-6 border-t border-white/[0.08] pt-4 text-sm leading-6 text-white/75">
-              <strong className="font-bold text-white">No responsible provider can guarantee first position on Google.</strong> We aim for strong, sustainable visibility, not temporary rankings.
+              <strong className="font-semibold text-white">No responsible provider can guarantee first position on Google.</strong> We aim for strong, sustainable visibility, not temporary rankings.
             </p>
           </div>
         </div>
@@ -563,9 +560,9 @@ export default function VChauffeursProposal() {
             <ul className="grid grid-cols-4 gap-2 sm:gap-3" aria-label="Example video themes">
               {VIDEO_THEMES.map((t, i) => (
                 <li key={t} className="flex flex-col">
-                  <div className={`flex aspect-[9/16] flex-col justify-between rounded-[18px] p-2.5 sm:p-4 ${i === 0 ? "bg-[#BEF70A] text-[#0B1F12]" : "bg-white/[0.06] text-white"}`}>
-                    <HugeiconsIcon icon={VideoIcon} size={22} className={i === 0 ? "" : "text-[#BEF70A]"} />
-                    <span className="text-[11px] font-bold leading-tight sm:text-sm">{t}</span>
+                  <div className={`flex aspect-[9/16] flex-col justify-between rounded-[18px] p-2.5 sm:p-4 ${i === 0 ? "bg-[#e6ecdc] text-[#0b1f10]" : "bg-white/[0.06] text-white"}`}>
+                    <HugeiconsIcon icon={VideoIcon} size={22} className={i === 0 ? "" : "text-[#0b1f10]"} />
+                    <span className="text-[11px] font-semibold leading-tight sm:text-sm">{t}</span>
                   </div>
                   <span className="vc-num mt-2 text-center text-xs text-white/55">~0:30</span>
                 </li>
@@ -582,7 +579,7 @@ export default function VChauffeursProposal() {
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ONGOING.map(({ icon, title, items }) => (
             <div key={title} className={`vc-reveal ${CARD} p-6 md:p-7`}>
-              <HugeiconsIcon icon={icon} size={30} className="text-[#BEF70A]" />
+              <HugeiconsIcon icon={icon} size={30} className="text-[#0b1f10]" />
               <h3 className="mt-6 text-xl tracking-[-.03em]">{title}</h3>
               <ul className="mt-4 grid gap-2.5">
                 {items.map((it) => (
@@ -595,14 +592,14 @@ export default function VChauffeursProposal() {
 
         <div className={`vc-reveal mt-3 ${CARD} p-5 sm:p-8 lg:p-10`}>
           <div className="max-w-[660px]">
-            <p className={`${LABEL} text-[#BEF70A]`}>How we will measure success</p>
+            <p className={`${LABEL} text-[#0b1f10]`}>How we will measure success</p>
             <h3 className="mt-2 text-2xl leading-snug tracking-[-.03em] sm:text-[28px]">Not traffic for its own sake. The questions your monthly report answers.</h3>
           </div>
           <ol className="mt-8 grid gap-2">
             {FUNNEL.map(([stage, q], i) => (
               <li key={stage} className="grid grid-cols-[112px_minmax(0,1fr)] items-stretch gap-3 sm:grid-cols-[minmax(0,32%)_minmax(0,1fr)] sm:gap-6">
                 <div className="flex justify-center">
-                  <div className="flex items-center justify-center rounded-full bg-[#BEF70A] px-2 py-3 text-[15px] font-bold text-[#0B1F12]" style={{ width: `${100 - i * 11}%` }}>
+                  <div className="flex items-center justify-center rounded-full bg-[#e6ecdc] px-2 py-3 text-[15px] font-semibold text-[#0b1f10]" style={{ width: `${100 - i * 11}%` }}>
                     {stage}
                   </div>
                 </div>
@@ -627,7 +624,7 @@ export default function VChauffeursProposal() {
         <div className="vc-reveal mt-12">
           <ol className="grid grid-cols-12 gap-1 lg:grid-cols-[repeat(24,minmax(0,1fr))]" aria-hidden="true">
             {Array.from({ length: 24 }, (_, m) => (
-              <li key={m} className={`h-9 rounded-lg ${m < 3 ? "bg-[#BEF70A]" : m === 23 ? "border-2 border-[#BEF70A]" : "bg-white/[0.1]"}`} />
+              <li key={m} className={`h-9 rounded-lg ${m < 3 ? "bg-[#e6ecdc]" : m === 23 ? "border-2 border-[#0b1f10]" : "bg-white/[0.1]"}`} />
             ))}
           </ol>
           <div className="vc-num mt-2 flex justify-between text-[13px] text-white/55" aria-hidden="true">
@@ -640,8 +637,8 @@ export default function VChauffeursProposal() {
             {PHASES.map((p, i) => (
               <li key={p.tag} className={`${CARD} p-6 md:p-7`}>
                 <div className="flex items-center gap-3">
-                  <span className={`h-3 w-6 rounded-sm ${i === 0 ? "bg-[#BEF70A]" : i === 1 ? "bg-white/[0.2]" : "border-2 border-[#BEF70A]"}`} aria-hidden="true" />
-                  <span className={`${LABEL} text-[#BEF70A]`}>{p.tag}</span>
+                  <span className={`h-3 w-6 rounded-sm ${i === 0 ? "bg-[#e6ecdc]" : i === 1 ? "bg-white/[0.2]" : "border-2 border-[#0b1f10]"}`} aria-hidden="true" />
+                  <span className={`${LABEL} text-[#0b1f10]`}>{p.tag}</span>
                 </div>
                 <h3 className="mt-4 text-xl tracking-[-.03em]">{p.name}</h3>
                 <p className="mt-2 leading-7 text-white/[0.72]">{p.text}</p>
@@ -653,7 +650,7 @@ export default function VChauffeursProposal() {
         <ol className="mt-14 grid gap-x-12 border-t border-white/[0.08] sm:grid-cols-2">
           {REASONS.map(([t, d], i) => (
             <li key={t} className="vc-reveal border-b border-white/[0.08] py-6">
-              <p className="vc-num text-sm font-bold text-[#BEF70A]">{String(i + 1).padStart(2, "0")}</p>
+              <p className="vc-num text-sm font-semibold text-[#0b1f10]">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-2 text-xl tracking-[-.03em]">{t}</h3>
               <p className="mt-1.5 leading-7 text-white/[0.72]">{d}</p>
             </li>
@@ -666,7 +663,7 @@ export default function VChauffeursProposal() {
         <Head eyebrow="Our working relationship" title="Clear roles. Your business stays yours." intro="We build and support the digital infrastructure. We will not act as your transport operator or take over customer journeys." />
         <div className="vc-reveal mt-12 grid gap-3 lg:grid-cols-2">
           <div className={`${CARD} p-6 sm:p-8`}>
-            <p className={`${LABEL} text-[#BEF70A]`}>Jadeed Solutions handles</p>
+            <p className={`${LABEL} text-[#0b1f10]`}>Jadeed Solutions handles</p>
             <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 sm:gap-x-6">
               {WE_DO.map((s) => (
                 <Tick key={s}>{s}</Tick>
@@ -691,7 +688,7 @@ export default function VChauffeursProposal() {
             <h3 className="text-2xl tracking-[-.03em]">Ownership and access</h3>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <div className={`${SOFT} p-5`}>
-                <p className="text-sm font-bold text-[#BEF70A]">Always yours</p>
+                <p className="text-sm font-semibold text-[#0b1f10]">Always yours</p>
                 <ul className="mt-3 grid gap-2">
                   {["Business information", "Customer records", "Your domain", "Company-owned service accounts"].map((s) => (
                     <Tick key={s}>{s}</Tick>
@@ -699,7 +696,7 @@ export default function VChauffeursProposal() {
                 </ul>
               </div>
               <div className={`${SOFT} p-5`}>
-                <p className="text-sm font-bold text-white/70">Stays with us</p>
+                <p className="text-sm font-semibold text-white/70">Stays with us</p>
                 <ul className="mt-3 grid gap-2">
                   {["Our agency subscriptions", "Our reusable internal tools"].map((s) => (
                     <Tick key={s}>{s}</Tick>
@@ -747,11 +744,11 @@ export default function VChauffeursProposal() {
 
         <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className={`vc-reveal ${CARD} p-6 sm:p-8`}>
-            <p className={`${LABEL} text-[#BEF70A]`}>How booking bonuses work · Balanced and Performance</p>
+            <p className={`${LABEL} text-[#0b1f10]`}>How booking bonuses work · Balanced and Performance</p>
             <h3 className="mt-2 text-2xl leading-snug tracking-[-.03em]">A flat fee per completed, paid booking from our channels.</h3>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
               <div>
-                <p className="text-sm font-bold">Counts</p>
+                <p className="text-sm font-semibold">Counts</p>
                 <ul className="mt-3 grid gap-2.5">
                   {COUNTS.map((s) => (
                     <Tick key={s}>{s}</Tick>
@@ -759,7 +756,7 @@ export default function VChauffeursProposal() {
                 </ul>
               </div>
               <div>
-                <p className="text-sm font-bold">Never counts</p>
+                <p className="text-sm font-semibold">Never counts</p>
                 <ul className="mt-3 grid gap-2.5">
                   {DOESNT.map((s) => (
                     <Cross key={s}>{s}</Cross>
@@ -771,7 +768,7 @@ export default function VChauffeursProposal() {
           </div>
 
           <div className={`vc-reveal flex flex-col ${CARD} p-6 sm:p-8`}>
-            <p className={`${LABEL} text-[#BEF70A]`}>No percentage of journey value</p>
+            <p className={`${LABEL} text-[#0b1f10]`}>No percentage of journey value</p>
             <p className="mt-2 text-white/[0.72]">Example under the Performance Partnership:</p>
             <div className="mt-6 grid grid-cols-2 gap-2">
               {["£150", "£2,000"].map((v) => (
@@ -780,7 +777,7 @@ export default function VChauffeursProposal() {
                   <p className="mt-1 text-[13px] text-white/55">journey</p>
                   <div className="mt-4 border-t border-white/[0.08] pt-3">
                     <p className="text-xs text-white/55">Success fee</p>
-                    <p className="vc-num text-2xl font-semibold tracking-[-.04em] text-[#BEF70A]">£20</p>
+                    <p className="vc-num text-2xl font-semibold tracking-[-.04em] text-[#0b1f10]">£20</p>
                   </div>
                 </div>
               ))}
@@ -790,7 +787,7 @@ export default function VChauffeursProposal() {
         </div>
 
         <div className={`vc-reveal mt-3 ${CARD} p-6 sm:p-8`}>
-          <p className={`${LABEL} text-[#BEF70A]`}>Payment arrangements</p>
+          <p className={`${LABEL} text-[#0b1f10]`}>Payment arrangements</p>
           <ol className="mt-6 grid gap-6 md:grid-cols-3">
             {[
               ["Before work begins", "First monthly partnership fee, paid in advance."],
@@ -800,7 +797,7 @@ export default function VChauffeursProposal() {
               <li key={t} className="flex gap-4 md:block">
                 <Num n={i + 1} />
                 <div className="md:mt-4">
-                  <p className="font-bold">{t}</p>
+                  <p className="font-semibold">{t}</p>
                   <p className="mt-1 text-[15px] leading-6 text-white/[0.72]">{d}</p>
                 </div>
               </li>
@@ -808,7 +805,7 @@ export default function VChauffeursProposal() {
           </ol>
           <ul className="mt-8 flex flex-wrap gap-2 border-t border-white/[0.08] pt-6">
             {["No website setup fee", "No app development fee for agreed core features", "No SEO setup fee", "No charge for our design and video tools"].map((s) => (
-              <li key={s} className="rounded-full bg-[#BEF70A]/[0.13] px-4 py-2 text-sm font-semibold text-[#BEF70A]">
+              <li key={s} className="rounded-full bg-[#e6ecdc] px-4 py-2 text-sm font-semibold text-[#0b1f10]">
                 {s}
               </li>
             ))}
@@ -832,9 +829,9 @@ export default function VChauffeursProposal() {
         </div>
 
         <div className="vc-reveal mt-3 grid gap-3 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <div className="flex flex-col rounded-[22px] border border-[#BEF70A] bg-white/[0.07] p-6 sm:p-8">
-            <p className={`${LABEL} text-[#BEF70A]`}>Included in our partnership</p>
-            <p className="mt-3 font-display text-[28px] font-bold leading-[1.12] tracking-[-.015em]">Covered by your monthly fee.</p>
+          <div className="flex flex-col rounded-[16px] border border-[#0b1f10] bg-white/[0.07] p-6 sm:p-8">
+            <p className={`${LABEL} text-[#0b1f10]`}>Included in our partnership</p>
+            <p className="mt-3 font-display text-[28px] font-semibold leading-[1.12] tracking-[-.015em]">Covered by your monthly fee.</p>
             <ul className="mt-6 grid gap-3">
               {INCLUDED.map((s) => (
                 <Tick key={s}>{s}</Tick>
@@ -861,7 +858,7 @@ export default function VChauffeursProposal() {
                     <span className="font-semibold">{c.name}</span>
                     <span className="rounded-full bg-white/[0.08] px-2.5 py-0.5 text-[11px] font-semibold text-white/70">{c.kind}</span>
                   </div>
-                  <span className="vc-num font-bold text-[#BEF70A] sm:row-span-2 sm:self-center sm:text-right">{c.price}</span>
+                  <span className="vc-num font-semibold text-[#0b1f10] sm:row-span-2 sm:self-center sm:text-right">{c.price}</span>
                   <p className="text-sm leading-6 text-white/60">{c.note}</p>
                 </li>
               ))}
@@ -873,7 +870,7 @@ export default function VChauffeursProposal() {
           <FirstThreeMonths />
         </div>
         <p className="mt-6 max-w-[760px] leading-7 text-white/80">
-          <strong className="font-bold text-white">The main benefit:</strong> V Chauffeurs can start building its complete digital system without a large, separate website or app development invoice.
+          <strong className="font-semibold text-white">The main benefit:</strong> V Chauffeurs can start building its complete digital system without a large, separate website or app development invoice.
         </p>
       </Section>
 
@@ -898,18 +895,18 @@ export default function VChauffeursProposal() {
               eyebrow="Our recommendation"
               title={
                 <>
-                  Fixed Partnership, <span className="text-[#BEF70A]">£300 a month</span> for 24 months.
+                  Fixed Partnership, <span className="text-[#0b1f10]">£300 a month</span> for 24 months.
                 </>
               }
               intro="A predictable payment, and future booking growth carries no per-booking success fee. Balanced and Performance remain fully available if a lower base and a results-linked structure suit you better. All three carry the same commitment and service."
             />
             <dl className="mt-8 grid gap-3 sm:grid-cols-2">
               <div className={`${SOFT} p-5`}>
-                <dt className="font-bold">Why this is good value</dt>
+                <dt className="font-semibold">Why this is good value</dt>
                 <dd className="mt-1.5 text-[15px] leading-6 text-white/[0.72]">Website and custom app development are usually separate costs, and UK SEO alone can carry substantial monthly fees. Here they all sit with one partner.</dd>
               </div>
               <div className={`${SOFT} p-5`}>
-                <dt className="font-bold">What we are honest about</dt>
+                <dt className="font-semibold">What we are honest about</dt>
                 <dd className="mt-1.5 text-[15px] leading-6 text-white/[0.72]">We are not promising to outperform every major international chauffeur brand immediately. We grow your presence in the markets you genuinely serve.</dd>
               </div>
             </dl>
@@ -931,11 +928,11 @@ export default function VChauffeursProposal() {
             </p>
           </div>
           <div className={`${CARD} p-6 sm:p-8 lg:self-start`}>
-            <p className={`${LABEL} text-[#BEF70A]`}>Once you choose a model</p>
+            <p className={`${LABEL} text-[#0b1f10]`}>Once you choose a model</p>
             <ol className="mt-5 border-t border-white/[0.08]">
               {NEXT.map((s, i) => (
                 <li key={s} className="flex gap-5 border-b border-white/[0.08] py-4">
-                  <span className="vc-num w-6 shrink-0 font-bold text-[#BEF70A]">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="vc-num w-6 shrink-0 font-semibold text-[#0b1f10]">{String(i + 1).padStart(2, "0")}</span>
                   <span className="leading-6 text-white/85">{s}</span>
                 </li>
               ))}

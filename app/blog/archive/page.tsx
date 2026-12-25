@@ -1,26 +1,20 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site";
 import Link from "next/link";
 import { HeroBackground } from "@/components/HeroBackground";
 import { CTASection } from "@/components/CTASection";
 import { BlogArchiveExplorer } from "@/components/blog/BlogArchiveExplorer";
-import { getArchiveByDate, getArchiveStats, formatDate, type Post } from "@/lib/blog";
+import { getArchiveByDate, getArchiveStats } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Blog Archive by Date — Timeline, Calendar & Search",
+  title: "Blog archive by date",
   description:
-    "Advanced blog archive: search and filter Jadeed Solutions articles by year, month and topic. Timeline, calendar heatmap and list views.",
+    "Search and filter every Jadeed Solutions article by year, month and topic, with timeline, calendar and list views.",
+  alternates: { canonical: `${siteConfig.url}/blog/archive` },
 };
 
-// Only pass listing fields to the interactive archive, without article bodies.
-function archiveCard({ slug, title, category, cover, excerpt, date, readingTime, authorSlug }: Post) {
-  return { slug, title, category, cover, excerpt, date, dateLabel: formatDate(date), readingTime, authorSlug };
-}
-
 export default function BlogArchiveIndexPage() {
-  const archive = getArchiveByDate().map((year) => ({
-    ...year,
-    months: year.months.map((month) => ({ ...month, posts: month.posts.map(archiveCard) })),
-  }));
+  const archive = getArchiveByDate();
   const stats = getArchiveStats();
 
   return (
@@ -28,11 +22,11 @@ export default function BlogArchiveIndexPage() {
       <section className="relative isolate overflow-hidden bg-transparent pb-10 pt-32">
         <HeroBackground />
         <div className="container relative z-10 max-w-5xl">
-          <nav className="text-xs text-white/62">
-            <Link href="/blog" className="hover:text-[#BEF70A]">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 text-sm text-white/62">
+            <Link href="/blog" className="inline-flex min-h-11 items-center px-1.5 hover:text-[#0b1f10]">
               Blog
             </Link>
-            <span className="mx-1.5">/</span>
+            <span aria-hidden="true">/</span>
             <span className="text-white">Archive</span>
           </nav>
           <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -47,7 +41,7 @@ export default function BlogArchiveIndexPage() {
             </div>
             <Link
               href="/blog"
-              className="shrink-0 text-sm font-semibold text-[#BEF70A] hover:underline"
+              className="shrink-0 text-sm font-semibold text-[#0b1f10] hover:underline"
             >
               ← Back to blog
             </Link>
@@ -57,7 +51,7 @@ export default function BlogArchiveIndexPage() {
 
       <section className="bg-transparent py-10 md:py-14">
         <div className="container max-w-5xl">
-          <BlogArchiveExplorer archive={archive} stats={{ ...stats, latest: archive[0]?.months[0]?.posts[0] }} />
+          <BlogArchiveExplorer archive={archive} stats={stats} />
         </div>
       </section>
 

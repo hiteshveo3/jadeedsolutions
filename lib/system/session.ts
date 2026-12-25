@@ -1,7 +1,9 @@
+import { AsyncResource } from "node:async_hooks";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminAuth } from "@/lib/firebase/admin";
 import { SESSION_COOKIE } from "@/lib/firebase/config";
+import { safeNext } from "./safe-next";
 import { STAFF_ROLES, type Role } from "./types";
 
 /* Server helpers for the dashboard: who is signed in, and where the dashboard lives
@@ -15,13 +17,32 @@ export type SessionUser = {
   picture?: string;
   role: Role;
   clientId?: string;
+  /** Google accounts are always verified; email/password accounts only after the link. */
+  emailVerified: boolean;
 };
 
-export async function getSessionUser(): Promise<SessionUser | null> {
-  const value = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!value) return null;
-  try {
-    const d = await adminAuth().verifySessionCookie(value, true);
+// Keep unfiltered request data outside the promise chain handed to React.
+// Its development traces otherwise include intermediate cookie and token values.
+export function serverRead<T>(read: () => Promise<T>): Promise<T> {
+  if (process.env.NODE_ENV !== "development") return read();
+  const scope = new AsyncResource("SessionProjection");
+  return new Promise((resolve, reject) => {
+    read().then(scope.bind(resolve), scope.bind(reject)).finally(() => scope.emitDestroy());
+  });
+}
+
+export function getSessionUser(): Promise<SessionUser | null> {
+  return serverRead(async () => {
+    const value = (await cookies()).get(SESSION_COOKIE)?.value;
+    if (!value) return null;
+    // Only authentication failures become a signed-out session. Framework
+    // request errors above must still propagate during server rendering.
+    let d;
+    try {
+      d = await adminAuth().verifySessionCookie(value, true);
+    } catch {
+      return null;
+    }
     return {
       uid: d.uid,
       email: d.email ?? "",
@@ -29,22 +50,23 @@ export async function getSessionUser(): Promise<SessionUser | null> {
       picture: d.picture,
       role: ((d.role as Role | undefined) ?? "visitor") as Role,
       clientId: d.clientId as string | undefined,
+      emailVerified: d.email_verified === true,
     };
-  } catch {
-    return null;
-  }
+  });
 }
 
 /** "" on app.jadeedsolutions.com, "/app" everywhere else. */
-export async function appBase(): Promise<string> {
-  const host = (await headers()).get("host") ?? "";
-  return host.startsWith("app.") ? "" : "/app";
+export function appBase(): Promise<string> {
+  return serverRead(async () => (await headers()).get("host")?.startsWith("app.") ? "" : "/app");
 }
 
-/** For dashboard pages: redirects to the sign-in page when signed out. */
+/** For dashboard pages: redirects to the sign-in page when signed out, and back here afterwards. */
 export async function requireUser(): Promise<SessionUser> {
   const user = await getSessionUser();
-  if (!user) redirect(`${await appBase()}/login`);
+  if (!user) {
+    const next = safeNext(await serverRead(async () => (await headers()).get("x-app-path")));
+    redirect(`${await appBase()}/login${next ? `?next=${encodeURIComponent(next)}` : ""}`);
+  }
   return user;
 }
 

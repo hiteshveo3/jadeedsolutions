@@ -39,9 +39,9 @@ export function ChatReport({ saved, month }: { saved?: { report: string; chats: 
   return (
     <div>
       {report ? (
-        <RichText text={report} className="text-sm leading-relaxed text-white/85" />
+        <RichText text={report} className="text-sm leading-relaxed text-[#4a544a]" />
       ) : (
-        <p className="text-sm text-white/60">No report for {month} yet. Jadeed AI reads this month&apos;s chat summaries and open questions and writes one.</p>
+        <p className="text-sm text-[#5a6156]">No report for {month} yet. Jadeed AI reads this month&apos;s chat summaries and open questions and writes one.</p>
       )}
       <button
         type="button"

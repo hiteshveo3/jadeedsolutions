@@ -1,0 +1,38 @@
+.grid { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.grid li { border-radius: 20px; background: #eef3e6; }
+.grid figure { display: flex; flex-direction: column; height: 100%; margin: 0; padding: 26px; }
+.grid blockquote { margin: 0 0 26px; font-size: 20px; line-height: 1.45; letter-spacing: -.01em; text-wrap: pretty; }
+.grid mark { padding: .06em .16em .1em; margin-inline: -.16em; border-radius: .25em; background: #cfeb95; color: inherit; box-decoration-break: clone; }
+.grid figcaption { display: flex; align-items: center; gap: 14px; margin-top: auto; }
+.grid figcaption b, .ratings b { display: block; font-size: 16px; font-weight: 500; line-height: 1.35; }
+.grid small, .ratings small { display: block; color: #4a544a; font-size: 14px; line-height: 1.45; }
+.logo { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: #fff; }
+/* the lead quote */
+.grid li:first-child { background: #143c1f; color: #f4f7ee; }
+.grid li:first-child blockquote { font-size: clamp(27px, 3vw, 42px); line-height: 1.24; letter-spacing: -.022em; }
+.grid li:first-child mark { padding: 0; margin: 0; background: none; color: #a6e22e; }
+.grid li:first-child small { color: #c4d5bf; }
+.ratings { display: grid; gap: 0 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ratings a { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 18px; border-radius: 16px; color: #0b1f10; text-decoration: none; transition: background-color .2s; }
+.ratings a:hover { background: #eef3e6; }
+.ratings a > svg:last-child { flex: none; color: #4a544a; }
+.mark { flex: none; width: 32px; height: 32px; }
+.name { flex: 1; min-width: 0; }
+.score { display: grid; justify-items: end; gap: 2px; }
+.score b { font-size: 20px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+@media (min-width: 720px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid li:first-child { grid-column: 1 / -1; }
+  .grid li:first-child figure { padding: 40px; }
+  .grid li:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) { .ratings { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { /* the lead on the left, the other three stacked on the right */
+  .grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+  .grid li:first-child { grid-row: 1 / 4; grid-column: 1; }
+  .grid li:last-child { grid-column: 2; }
+  .grid li:first-child figure { padding: 48px; }
+  .grid li:not(:first-child) blockquote { margin-bottom: 20px; }
+}
+@media (max-width: 719px) { .ratings li + li { border-top: 1px solid #e3e7dc; } .ratings a { padding-inline: 4px; border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .ratings a { transition: none; } }

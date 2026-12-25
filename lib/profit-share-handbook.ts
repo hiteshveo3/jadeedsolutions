@@ -14,9 +14,9 @@ export const handbookMeta = {
   titleRest: "What We Need From You Before We Take a Percentage Instead of a Fee",
   subtitle:
     "A working guide for business owners considering a performance-based partnership with an outside growth partner.",
-  seoTitle: "Profit-Share Handbook: what we need before we take a percentage",
+  seoTitle: "Profit-share handbook for business owners",
   seoDescription:
-    "A working guide for business owners considering a performance-based partnership: the four deal structures, what counts as profit, attribution, the documents we need, cross-border payment and how disputes resolve.",
+    "A working guide to a revenue-linked partnership: deal structures, attribution, the records we need, cross-border payment and how disputes are resolved.",
   published: "2026-09-29",
   updated: "2026-10-04",
   disclaimer:
@@ -56,7 +56,7 @@ One more thing before we start. Most of what follows protects both sides. A badl
 
 > **Our standard Growth Partnership is lighter than this**
 >
-> Most partners never need the heavy documents below. Our standard deal — Structure C in [Section 3](#section-3) — is £0 upfront: no setup fee, no retainer, no minimum spend, and the audit is free. The fee is 10% of the full customer invoice after it is paid, only for customers who first reached you through the channels we built and run. Day-to-day reporting runs on trust: you mark what happened with each customer in a shared record, and we ask for evidence only if one entry is ever in question. We never ask for bank statements as routine. The deeper financial checks in this handbook apply when a fee is calculated from profit or total revenue (Structures A, B and D), because then our payment depends on figures inside your accounts.
+> Most partners never need the heavy documents below. Our standard deal — Structure C in [Section 3](#section-3) — has no upfront fee and no fixed monthly fee for selected partners. The share is up to 10% of eligible collected revenue (5% for larger businesses), taken after the customer pays, only for customers who first reached you through the channels we built and run. Day-to-day reporting is light: we record every tracked call, WhatsApp message and form for you, check with you once a week which jobs happened, and send a monthly statement you have 7 days to correct. Jobs of about £300 or more carry your own invoice or quotation number, jobs of about £1,000 or more also a payment confirmation with names and card numbers hidden, and for smaller jobs your word is enough, with a few checked at random each month (thresholds in other currencies are on the [pricing page](/pricing)). We never ask for bank statements as routine. The deeper financial checks in this handbook apply when a fee is calculated from profit or total revenue (Structures A, B and D), because then our payment depends on figures inside your accounts.
 `,
   },
   {
@@ -133,9 +133,9 @@ Ten percent of net profit and ten percent of revenue are wildly different amount
 
 > **How this maps to our pricing page**
 >
-> Our [pricing page](/pricing) uses shorter names for the same ideas. **Performance** is Structure C: a percentage — typically 10% of the paid invoice for standard-ticket jobs — of revenue that can be traced to the work, with £0 upfront and no retainer. **Tiered** is also Structure C, priced as a fixed fee per completed job instead of a percentage, which suits high-ticket and variable-ticket work. **Flat fee** is not a profit share at all: a fixed monthly or milestone price, so most of this document does not apply to it. Structures A, B and D are available when a business needs them, with D as the fallback when attribution is not possible.
+> Our [pricing page](/pricing) offers one standard Growth Partnership. It is Structure C: a percentage — up to 10% for small and new businesses and 5% for larger ones — of eligible collected revenue that can be traced to the work, with no setup fee and no monthly fee. Structures A, B and D, or a fixed fee per completed job, are exceptions used only when an individual written agreement sets them out. A fixed-price project for one service or for software is not a profit share at all, so most of this document does not apply to it.
 >
-> Performance and tiered deals run for a six-month initial term, then month to month; either side can end them with 30 days' written notice after the initial term ([Section 12.3](#section-12-3)). Fixed-fee SEO plans have a six-month minimum.
+> The standard partnership runs for a 12-month initial term, then month to month; either side can end them with 30 days' written notice after the initial term ([Section 12.3](#section-12-3)).
 `,
   },
   {
@@ -253,7 +253,7 @@ Attribution is not a spreadsheet exercise done at the end of the month. It requi
 - **Consistent source tagging** on every campaign link.
 - **A single reporting point** where those sources meet the eventual revenue figure — because a lead that closes six weeks later at a different value than quoted is the norm, not the exception.
 
-If none of this exists today, that is normal and not a problem. It is, however, work that has to happen in the first weeks, and it is work we usually ask to be paid for separately, because it produces no revenue by itself.
+If none of this exists today, that is normal and not a problem. It is, however, work that has to happen in the first weeks. On the standard Growth Partnership we set it up as part of the partnership, with no setup fee; under an individual custom agreement, any charge for it is written into that agreement before work starts.
 
 ### 5.4 The lead-to-sale gap
 
@@ -316,7 +316,7 @@ Nothing here is unusual. Any bank extending credit, any investor writing a chequ
     body: `
 This is the section owners find most uncomfortable, so it is worth repeating why it exists: our fee is a function of your financial statements. We are not auditing you out of curiosity.
 
-The depth required depends entirely on the structure chosen in [Section 3](#section-3). Our standard Structure C, on paid invoices from customers we brought in, needs none of 7.1: reporting runs on trust, through a shared record of each customer, and evidence is requested only for a disputed entry. Among the profit and revenue structures, Structure B needs the least and Structure A needs the most.
+The depth required depends entirely on the structure chosen in [Section 3](#section-3). Our standard Structure C, on paid invoices from customers we brought in, needs none of 7.1: reporting runs on trust, through a shared record of each customer. The only routine proof is the invoice or quotation number and payment confirmation set by job size, described above; anything more is requested only for a disputed entry. Among the profit and revenue structures, Structure B needs the least and Structure A needs the most.
 
 ### 7.1 Historic records
 
@@ -566,7 +566,7 @@ What we will do, in specific terms. Equally important, what we will not do — a
 
 ### 12.3 Term and exclusivity
 
-The initial term, which for a percentage deal should be long enough for the work to produce results. Ours is six months, then month to month, with 30 days' written notice to end it after the initial term; the agreement covers early termination for breach. Whether either side is exclusive, and in what field and territory. During an active exclusive partnership we generally don't work with a competing business in the same agreed territory — a service radius, a cluster of postcodes or ZIP codes, or a city boundary — defined in writing when we sign. Not every city is automatically exclusive.
+The initial term, which for a percentage deal should be long enough for the work to produce results. Ours is 12 months with a review every quarter, then month to month, with 30 days' written notice to end it after the initial term; the agreement covers early termination for breach. Whether either side is exclusive, and in what field and territory. During an active exclusive partnership we generally don't work with a competing business in the same agreed territory — a service radius, a cluster of postcodes or ZIP codes, or a city boundary — defined in writing when we sign. Not every city is automatically exclusive.
 
 ### 12.4 The calculation
 
@@ -590,7 +590,7 @@ Amount, currency, due date, and method. Which party bears bank charges and inter
 
 Two optional protections worth discussing:
 
-**A floor** guarantees the agency a minimum monthly amount regardless of performance, which reduces the agency's risk and usually buys you a lower percentage. Our standard Growth Partnership has no floor: no retainer and no monthly minimum.
+**A floor** guarantees the agency a minimum monthly amount regardless of performance, which reduces the agency's risk and usually buys you a lower percentage. Our standard Growth Partnership has no floor: no fixed monthly fee and no monthly minimum.
 
 **A cap** limits the total percentage payable in a period. Owners like caps. Agencies dislike them, because the upside is what compensates for the downside. If a cap is agreed, it should be generous enough that hitting it is a good year, not a normal one.
 
@@ -870,7 +870,7 @@ export const paymentSpread = [
 export const onboardingPhases: { phase: number; title: string; when?: string; body: string }[] = [
   {
     phase: 0,
-    title: "Qualification and free growth plan",
+    title: "Qualification and partnership application",
     when: "One call · free",
     body: `What the business does, what it wants, roughly what size it is, whether there is capacity to grow, whether the books exist. Thirty minutes. Most conversations end here, and that is a success rather than a failure.
 
@@ -886,9 +886,9 @@ This call is free, and so is the short growth plan that comes out of it: a revie
     phase: 2,
     title: "Deep audit",
     when: "Weeks 2 to 3 · free",
-    body: `This is the deep version of the free growth plan. The growth plan tells you whether there is an opportunity; the audit measures it precisely enough to put money against. We review the current marketing, the analytics, the competitive position and the capacity constraints — and, only for profit or revenue structures, the accounts — and produce a written assessment: what the opportunity actually is, what structure suits it, what we would track, and what needs to be fixed first.
+    body: `This is the deep version of the partnership application. The growth plan tells you whether there is an opportunity; the audit measures it precisely enough to put money against. We review the current marketing, the analytics, the competitive position and the capacity constraints — and, only for profit or revenue structures, the accounts — and produce a written assessment: what the opportunity actually is, what structure suits it, what we would track, and what needs to be fixed first.
 
-Like everything before launch, it costs you nothing: the Growth Partnership is £0 upfront, and we earn only after your customers pay. The assessment is yours either way: if you decide not to proceed, you keep a document worth having.`,
+Like everything before launch, it costs you nothing: the Growth Partnership has no upfront fee, and we earn only after your customers pay. The assessment is yours either way: if you decide not to proceed, you keep a document worth having.`,
   },
   {
     phase: 3,
@@ -1024,7 +1024,7 @@ export const handbookFaqs: { question: string; answer: string }[] = [
   {
     question: "Do you work with businesses that have never advertised?",
     answer:
-      "Yes, and often they are the best fit, because the baseline is clean and improvement is easy to see. The first months are slower, which is what the six-month initial term is for. There is still no retainer: the standard Growth Partnership is £0 upfront.",
+      "Yes, and often they are the best fit, because the baseline is clean and improvement is easy to see. The first months are slower, which is one reason the initial term is 12 months. There is still no upfront or fixed monthly fee.",
   },
   {
     question: "Do I have to use your systems?",

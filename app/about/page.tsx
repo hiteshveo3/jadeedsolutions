@@ -1,3 +1,7 @@
+import { FilmButton } from "@/components/films/FilmButton";
+import { CardSection } from "@/components/cards/CardSection";
+import { ArtGrid } from "@/components/site/ArtGrid";
+import { aboutArt } from "@/lib/art-placements";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { WorldClocks } from "@/components/jadeed/interactive";
@@ -25,15 +29,15 @@ import {
 } from "@/components/site/ui";
 
 export const metadata: Metadata = {
-  title: "About — A Founder-Led Growth Partner for Local Services",
+  title: { absolute: "About Jadeed Solutions: a founder-led partner" },
   description:
-    "Jadeed Solutions is a founder-led growth partner based in Narowal, Pakistan, helping local service businesses in the UK, USA and worldwide win more bookings with SEO, websites, apps and ads.",
+    "Jadeed Solutions is a founder-led growth and technology partner for service businesses: websites, SEO, social media, software and AI, run as one system.",
   alternates: { canonical: `${siteConfig.url}/about` },
 };
 
 const values = [
   { icon: TargetIcon, title: "Conversion first", text: "Every page and campaign exists to win bookings — not vanity traffic." },
-  { icon: HeartIcon, title: "Honest scale", text: "Around 10 active clients. We won’t pretend to be a 200-person agency." },
+  { icon: HeartIcon, title: "Honest scale", text: "A small, growing client list. We won’t pretend to be a 200-person agency." },
   { icon: ZapIcon, title: "Organic by default", text: "Most clients grow without ads first. If you want paid ads later, you fund the spend." },
   { icon: UsersIcon, title: "Senior by default", text: "You work with the people who ship the work — not a revolving junior bench." },
 ];
@@ -51,12 +55,13 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title={<>A small team that measures<span className="text-[#BEF70A]"> success in booked jobs.</span></>}
+        title={<>A small team that measures<span className="text-[#0b1f10]"> success in booked jobs.</span></>}
         lead="Jadeed Solutions was founded in December 2024 in Narowal, Pakistan. We help local service businesses in the UK, USA and beyond win more work from Google — with SEO, websites, apps and optional ads."
         actions={
           <>
-            <ButtonLink href="/contact">Get a free growth plan</ButtonLink>
+            <ButtonLink href="/contact">Apply for partnership</ButtonLink>
             <ButtonLink href="/sameer-ahmad-basra" variant="outlineLight">Read the founder story</ButtonLink>
+            <FilmButton film="team" />
           </>
         }
         aside={
@@ -64,10 +69,12 @@ export default function AboutPage() {
             title="At a glance"
             rows={[
               { label: "Founded", value: "December 2024" },
-              { label: "Based in", value: "Narowal, Pakistan" },
-              { label: "Active clients", value: "Around 10" },
-              { label: "Google rating", value: "5.0 · 35 reviews" },
-              { label: "Markets", value: "UK · US · UAE · PK" },
+              /* brief F19: office, where partnerships are open, and past work are three different things */
+              { label: "Office", value: "Narowal, Pakistan (we work remotely)" },
+              { label: "Team", value: "Small, founder-led" },
+              { label: "Public reviews", value: "Trustpilot · Clutch" },
+              { label: "Partnerships open in", value: "UK · US · Canada · UAE" },
+              { label: "Past client work", value: "UK · UAE · US · Pakistan" },
             ]}
           />
         }
@@ -76,12 +83,12 @@ export default function AboutPage() {
       <Section tone="cream" labelledBy="founder-heading">
         <div className="grid gap-10 md:grid-cols-[.85fr_1.15fr] md:items-center lg:gap-16">
           <div className="-mx-5 -mt-14 md:mx-0 md:mt-0">
-            <Image src={founder.avatar} alt={`${founder.name}, founder of Jadeed Solutions`} width={1024} height={1024} sizes="(min-width: 768px) 480px, 100vw" className="aspect-square w-full object-cover md:rounded-[28px]" />
+            <Image src={founder.avatar} alt={`${founder.name}, founder of Jadeed Solutions`} width={1024} height={1024} sizes="(min-width: 768px) 480px, 100vw" className="aspect-square w-full object-cover md:rounded-[16px]" />
           </div>
           <div>
             <Eyebrow>Founder</Eyebrow>
-            <h2 id="founder-heading" className="mt-3 font-sans text-[32px] font-semibold leading-[1.05] tracking-[-.045em] sm:text-5xl">{founder.name}</h2>
-            <p className="mt-2 font-semibold text-[#BEF70A]">{founder.role}</p>
+            <h2 id="founder-heading" className="mt-3 font-sans text-[32px] font-semibold leading-[1.05] tracking-[-.045em] sm:text-5xl"><a href="/sameer-ahmad-basra" className="underline decoration-1 underline-offset-8">{founder.name}</a></h2>
+            <p className="mt-2 font-semibold text-[#0b1f10]">{founder.role}</p>
             <p className="mt-5 leading-7 text-white/78">{founder.longBio}</p>
             {founder.highlights && (
               <div className="mt-8">
@@ -104,7 +111,7 @@ export default function AboutPage() {
             eyebrow="Our mission"
             title="Make growth predictable for the businesses we serve"
           />
-          <figure className="relative pl-9 before:absolute before:left-0 before:-top-1 before:font-display before:text-[46px] before:leading-none before:text-[#BEF70A] before:content-['“']">
+          <figure className="relative pl-9 before:absolute before:left-0 before:-top-1 before:font-display before:text-[46px] before:leading-none before:text-[#0b1f10] before:content-['“']">
             <blockquote className="text-2xl font-medium leading-snug tracking-[-.02em] sm:text-3xl">
               “We don’t sell fluff. We sell bookings — and we back it up with Search Console data and clear reporting.”
             </blockquote>
@@ -128,6 +135,8 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      <ArtGrid set={aboutArt} />
+      <CardSection kicker="Who we work with" title="A small team, choosing partners carefully." cards={[23, 24, 31]} />
       <Section tone="mint" labelledBy="team-heading">
         <SectionHeader id="team-heading" tone="mint" eyebrow="Our team" title="The people behind your growth" />
         <ul className="mt-10 grid border-t border-white/[0.08] md:grid-cols-3 md:gap-x-10">
@@ -137,10 +146,10 @@ export default function AboutPage() {
                 {member.photo ? (
                   <Image src={member.photo} alt={member.name} width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
                 ) : (
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-[#BEF70A] text-lg font-semibold text-[#0B1F12]">{member.initials}</span>
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-[#e6ecdc] text-lg font-semibold text-[#0b1f10]">{member.initials}</span>
                 )}
                 <div>
-                  <p className="text-lg font-bold">{member.name}</p>
+                  <p className="text-lg font-semibold">{member.name}</p>
                   <p className="text-sm text-white/78">{member.role}</p>
                 </div>
               </>
@@ -157,7 +166,7 @@ export default function AboutPage() {
           })}
         </ul>
         <div className="mt-12">
-          <p className="mb-4 text-[11px] font-bold uppercase tracking-[.14em] text-white/55">A remote team, in the open · right now</p>
+          <p className="mb-4 text-[13px] font-medium text-[#5a6156]">A remote team, in the open · right now</p>
           <WorldClocks />
         </div>
         <p className="mt-8 text-sm text-white/78">

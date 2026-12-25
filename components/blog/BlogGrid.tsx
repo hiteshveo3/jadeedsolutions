@@ -1,122 +1,100 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
-import { HugeiconsIcon, ArrowRightIcon, SearchIcon } from "@/components/icons";
-import { BlogCover } from "@/components/blog/BlogCover";
+import { useEffect, useRef, useState } from "react";
+import { PostCard, type PostCardData } from "@/components/blog/PostCard";
+import { PaintedBanner, motifForTopic, topicLine } from "@/components/site/PaintedBanner";
 
-const PAGE_SIZE = 12;
+export type PostSummary = PostCardData;
 
-export type PostSummary = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  cover: string;
-  category: string;
-  readingTime: string;
-  date: string;
-  dateLabel: string;
-};
+const STEP = 6;
 
-export function BlogGrid({ posts, topics, featuredSlug }: { posts: PostSummary[]; topics: string[]; featuredSlug: string }) {
+/** Topic filter, article cards, and "Show more" six at a time. Every card stays in the HTML
+ *  (hidden, not removed), so search engines and Ctrl+F-style tools still reach all the links. */
+export function BlogGrid({ posts, topics, pick }: { posts: PostSummary[]; topics: string[]; pick?: { topic: string } }) {
   const [topic, setTopic] = useState("All");
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState("newest");
-  const [limit, setLimit] = useState(PAGE_SIZE);
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const matches = posts.filter((p) => {
-    const text = `${p.title} ${p.category} ${p.excerpt}`.toLowerCase();
-    return words.every((word) => text.includes(word));
-  });
-  // Skip the spotlight in the default feed, but keep it discoverable in every search and topic.
-  const browsing = topic === "All" && !words.length && sort === "newest";
-  const results = matches.filter((post) =>
-    (!browsing || post.slug !== featuredSlug) && (topic === "All" || post.category === topic),
-  );
-  if (sort === "oldest") results.reverse();
-  if (sort === "title") results.sort((a, b) => a.title.localeCompare(b.title, "en"));
-  const visible = results.slice(0, limit);
+  const [limit, setLimit] = useState(STEP);
+  const focusAt = useRef<number | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const visible = topic === "All" ? posts : posts.filter((p) => p.category === topic);
+  const shown = Math.min(limit, visible.length);
+
+  // A topic chosen elsewhere on the page (the topic row under the banner).
+  useEffect(() => {
+    if (!pick) return;
+    setTopic(pick.topic);
+    setLimit(STEP);
+  }, [pick]);
+
+  // After "Show more", move the keyboard to the first new card; its button may be gone.
+  useEffect(() => {
+    if (focusAt.current === null) return;
+    grid.current?.querySelectorAll<HTMLElement>("a")[focusAt.current]?.focus({ preventScroll: true });
+    focusAt.current = null;
+  }, [limit]);
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap gap-3">
-        <label className="flex h-11 min-w-0 flex-1 basis-64 items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-4 text-sm focus-within:border-[#BEF70A]">
-          <HugeiconsIcon icon={SearchIcon} size={17} aria-hidden="true" />
-          <input
-            type="search"
-            aria-label="Search articles"
-            placeholder="Search articles"
-            value={query}
-            onChange={(e) => { setQuery(e.target.value); setLimit(PAGE_SIZE); }}
-            className="min-w-0 flex-1 bg-transparent text-white outline-none"
-          />
-        </label>
-        <select
-          aria-label="Sort articles"
-          value={sort}
-          onChange={(e) => { setSort(e.target.value); setLimit(PAGE_SIZE); }}
-          className="h-11 rounded-full border border-white/20 bg-transparent px-4 text-sm text-white"
-        >
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="title">Title A–Z</option>
-        </select>
-      </div>
-      <div role="group" aria-label="Filter by topic" className="flex flex-wrap gap-2">
+      <div role="radiogroup" aria-label="Filter by topic" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
         {["All", ...topics].map((t) => {
           const checked = topic === t;
-          const count = t === "All" ? matches.length : matches.filter((p) => p.category === t).length;
+          const count = t === "All" ? posts.length : posts.filter((p) => p.category === t).length;
           return (
             <button
               key={t}
               type="button"
-              aria-pressed={checked}
-              onClick={() => { setTopic(t); setLimit(PAGE_SIZE); }}
-              className={`min-h-[40px] rounded-full border px-3.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BEF70A] ${
-                checked ? "border-[#BEF70A] bg-[#BEF70A] text-[#0B1F12]" : "border-white/[0.08] bg-white/[0.05] text-white/78 hover:bg-white/[0.09]"
+              role="radio"
+              aria-checked={checked}
+              onClick={() => {
+                setTopic(t);
+                setLimit(STEP);
+              }}
+              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-[15px] font-normal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1f10] ${
+                checked ? "bg-[#143c1f] text-[#f4f7ee]" : "bg-[#ffffff] text-[#0b1f10] hover:bg-[#e6ecdc]"
               }`}
             >
-              {t} <span className="opacity-80">{count}</span>
+              {t} <span className={checked ? "text-[#c9d4c5]" : "text-[#5a6156]"}>{count}</span>
             </button>
           );
         })}
       </div>
 
-      <p role="status" className="mt-5 text-sm text-white/70">
-        {results.length === 0 ? "No results for these filters." : (
-          <>Showing {visible.length + Number(browsing)} of {results.length + Number(browsing)}{browsing ? " including the featured article" : ""}</>
-        )}
-      </p>
-      {results.length === 0 && (
-        <button type="button" onClick={() => { setTopic("All"); setQuery(""); setLimit(PAGE_SIZE); }} className="mt-2 text-sm font-bold text-[#BEF70A]">Clear filters</button>
-      )}
-      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {visible.map((post) => (
-          <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col rounded-[24px] border border-white/[0.08] bg-white/[0.05] p-5 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.09]">
-            <BlogCover post={post} className="rounded-xl" />
-            <p className="mt-4 text-xs font-semibold text-[#BEF70A]">{post.category} · {post.readingTime}</p>
-            <h3 className="mt-2 text-lg font-semibold leading-snug tracking-[-.02em] group-hover:text-[#BEF70A]">{post.title}</h3>
-            <p className="mb-5 mt-2 line-clamp-3 text-sm leading-6 text-white/68">{post.excerpt}</p>
-            <div className="mt-auto flex items-center justify-between border-t border-white/[0.08] pt-4 text-[13px]">
-              <time dateTime={post.date} className="text-white/58">{post.dateLabel}</time>
-              <span className="inline-flex items-center gap-1 font-bold text-[#BEF70A]">
-                Read <HugeiconsIcon icon={ArrowRightIcon} size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
-      {limit < results.length && (
-        <div className="mt-8 text-center">
-          <button
-            type="button"
-            onClick={() => setLimit((previous) => previous + PAGE_SIZE)}
-            className="rounded-full bg-[#BEF70A] px-6 py-3 text-sm font-bold text-[#0B1F12] hover:bg-white"
-          >
-            Load more articles
-          </button>
+      {/* The chosen topic gets its own painted banner (19 Dec 2026). */}
+      {topic !== "All" && (
+        <div className="mt-7">
+          <PaintedBanner as="h3" compact motif={motifForTopic(topic)} eyebrow={`${visible.length} ${visible.length === 1 ? "article" : "articles"}`} title={topic} lead={topicLine(topic)} />
         </div>
       )}
+
+      <div ref={grid} className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((post, i) => (
+          <div key={post.slug} hidden={i >= shown}>
+            <PostCard post={post} />
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-10 flex flex-col items-center gap-4">
+        <p className="text-[14px] text-[#5a6156]" aria-live="polite">
+          Showing {shown} of {visible.length} {visible.length === 1 ? "article" : "articles"}
+        </p>
+        {shown < visible.length && (
+          <>
+            <span aria-hidden="true" className="h-[3px] w-40 overflow-hidden rounded-full bg-[#d9e3cc]">
+              <span className="block h-full rounded-full bg-[#2e7d3c]" style={{ width: `${(shown / visible.length) * 100}%` }} />
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                focusAt.current = shown;
+                setLimit(limit + STEP);
+              }}
+              className="inline-flex h-12 items-center rounded-[10px] border border-[#c9d0c2] bg-[#ffffff] px-6 text-[15px] font-medium text-[#0b1f10] transition-colors hover:border-[#0b1f10] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b1f10]"
+            >
+              Show more articles
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 }

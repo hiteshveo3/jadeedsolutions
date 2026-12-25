@@ -79,6 +79,33 @@ export async function recordTurn(input: {
   }
 }
 
+/** The visitor's thumbs up or down on one reply. Only the visitor who had the chat can vote. */
+export async function recordVote(input: { chatId: string; visitorId: string; messageId: string; vote: "up" | "down" | null }) {
+  if (!firestoreReady() || !CHAT_ID.test(input.chatId)) return false;
+  const ref = adminDb().collection("chats").doc(input.chatId);
+  try {
+    return await withTimeout(
+      adminDb().runTransaction(async (tx) => {
+        const snap = await tx.get(ref);
+        const messages: ChatMessageRecord[] = snap.get("messages") ?? [];
+        if (snap.get("visitorId") !== input.visitorId || !messages.some((m) => m.id === input.messageId)) return false;
+        tx.update(ref, {
+          messages: messages.map(({ vote, ...m }) => {
+            const next = m.id === input.messageId ? input.vote : vote;
+            return next ? { ...m, vote: next } : m;
+          }),
+        });
+        return true;
+      }),
+      4000,
+      "Saving the vote"
+    );
+  } catch (error) {
+    log("Saving a vote", error);
+    return false;
+  }
+}
+
 export async function updateChat(id: string, fields: Record<string, unknown>) {
   try {
     await withTimeout(adminDb().collection("chats").doc(id).update({ ...fields, updatedAt: FieldValue.serverTimestamp() }), 4000, "Updating the chat");

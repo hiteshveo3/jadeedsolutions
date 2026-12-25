@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NewClientForm, type ClientPrefill } from "@/components/portal/Clients";
 import { Icon } from "@/components/system/Icon";
-import { EmptyState, PageHeader, Panel } from "@/components/system/Page";
-import { Chip, card, primaryButton } from "@/components/system/ui";
+import { BackLink, EmptyState, PageHeader, Panel } from "@/components/system/Page";
+import { Chip, primaryButton } from "@/components/system/ui";
 import { adminDb } from "@/lib/firebase/admin";
 import { listClients } from "@/lib/portal/data";
 import { appBase, isStaff, requireUser } from "@/lib/system/session";
 import { CLIENT_STATUS_LABEL } from "@/lib/system/types";
-import { ago, cn } from "@/lib/utils";
+import { ago, initials } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Clients" };
 
@@ -40,51 +40,45 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
   const waiting = (c: (typeof clients)[number]) => c.lastMessageFrom === "client";
   const sorted = [...clients].sort((a, b) => Number(waiting(b)) - Number(waiting(a)) || (b.lastMessageAt ?? b.createdAt).localeCompare(a.lastMessageAt ?? a.createdAt));
 
+  if (showForm) {
+    return (
+      <div className="mx-auto max-w-[760px]">
+        {clients.length ? <BackLink href={`${base}/clients`}>Clients</BackLink> : null}
+        <PageHeader title="New client" />
+        <Panel><NewClientForm base={base} prefill={prefill} isAdmin={user.role === "admin"} /></Panel>
+      </div>
+    );
+  }
+
   return (
     <>
       <PageHeader
         title="Clients"
-        description="Each client's shared record, updates, messages, proposals and invoices — the same things they see in their portal."
         actions={
-          showForm ? null : (
-            <Link href={`${base}/clients?new=1`} className={primaryButton}>
-              <Icon name="plus" size={16} />
-              New client
-            </Link>
-          )
+          <Link href={`${base}/clients?new=1`} className={primaryButton}>
+            <Icon name="plus" size={18} />
+            New client
+          </Link>
         }
       />
-      {showForm ? (
-        <Panel title="New client" className="mb-4">
-          <NewClientForm base={base} prefill={prefill} isAdmin={user.role === "admin"} />
-        </Panel>
-      ) : null}
-      {sorted.length ? (
-        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <section className="jd-card jd-list" aria-label="Clients">
+        <ul className="jd-rows">
           {sorted.map((client) => (
             <li key={client.id}>
-              <Link href={`${base}/clients/${client.id}`} className={cn(card, "block h-full p-5 transition-colors hover:bg-white/[0.08]")}>
-                <div className="flex items-start justify-between gap-3">
-                  <p className="font-display text-lg font-extrabold leading-tight text-white">{client.businessName}</p>
-                  <Chip on={client.status === "active"}>{CLIENT_STATUS_LABEL[client.status]}</Chip>
-                </div>
-                <p className="mt-1 text-sm text-white/55">{[client.contactName, client.trade, [client.city, client.country].filter(Boolean).join(", ")].filter(Boolean).join(" · ")}</p>
-                <p className="mt-3 text-xs text-white/45">
-                  {client.feePercent}% fee · {client.currency}
-                  {client.territory ? ` · ${client.territory}` : ""}
-                  {client.lastMessageAt ? ` · last message ${ago(client.lastMessageAt)}` : ""}
-                </p>
-                {waiting(client) ? (
-                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#BEF70A]/[0.12] px-2.5 py-1 text-xs font-bold text-[#BEF70A]">
-                    <Icon name="message" size={13} />
-                    Waiting for our reply
-                  </p>
-                ) : null}
+              <Link href={`${base}/clients/${client.id}${waiting(client) ? "?tab=messages" : ""}`} className="jd-row">
+                <span className="jd-tile" aria-hidden="true">{initials(client.businessName)}</span>
+                <span className="g">
+                  <span>{client.businessName}</span>
+                  <small>{[client.trade, client.city, `${client.feePercent}% fee`].filter(Boolean).join(" · ")}</small>
+                </span>
+                {waiting(client) ? <span className="jd-pill full">Reply</span> : <Chip on={client.status === "active"}>{CLIENT_STATUS_LABEL[client.status]}</Chip>}
+                {client.lastMessageAt ? <time dateTime={client.lastMessageAt} className="hidden sm:block">{ago(client.lastMessageAt)}</time> : null}
+                <Icon name="chevronRight" size={18} className="end" />
               </Link>
             </li>
           ))}
         </ul>
-      ) : null}
+      </section>
     </>
   );
 }

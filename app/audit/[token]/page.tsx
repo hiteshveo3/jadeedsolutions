@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Your free audit",
+  title: "Your written assessment",
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };
@@ -55,16 +55,16 @@ export default async function AuditPage({ params }: { params: Promise<{ token: s
     <section className="bg-glow">
       <div className="container max-w-3xl pb-20 pt-28 sm:pt-36">
         <p className="eyebrow">Private audit page</p>
-        <h1 className="mt-4 text-[38px] leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl">Your free audit, {firstName}</h1>
+        <h1 className="mt-4 text-[38px] leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl">Your written assessment, {firstName}</h1>
         <p className="mt-4 text-[17px] leading-7 text-white/70">Only people with this link can open this page. Keep it to come back any time.</p>
 
         {summary ? (
-          <div className="mt-8 flex items-start gap-3 rounded-[22px] border border-white/[0.08] bg-white/[0.05] p-5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#BEF70A] text-[#0B1F12]">
+          <div className="mt-8 flex items-start gap-3 rounded-[16px] border border-white/[0.08] bg-white/[0.05] p-5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e6ecdc] text-[#0b1f10]">
               <Icon name="sparkles" size={18} />
             </span>
             <div>
-              <p className="text-sm font-bold text-white">Jadeed AI</p>
+              <p className="text-sm font-semibold text-white">Jadeed AI</p>
               <p className="mt-1 text-[15px] leading-relaxed text-white/80">{summary}</p>
             </div>
           </div>
@@ -76,16 +76,16 @@ export default async function AuditPage({ params }: { params: Promise<{ token: s
               {i < steps.length - 1 ? <span aria-hidden="true" className="absolute bottom-0 left-[17px] top-10 w-px bg-white/[0.12]" /> : null}
               <span
                 className={cn(
-                  "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-extrabold",
-                  step.state === "done" ? "bg-[#BEF70A] text-[#0B1F12]" : step.state === "now" ? "bg-[#BEF70A]/[0.15] text-[#BEF70A]" : "bg-white/[0.07] text-white/50"
+                  "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
+                  step.state === "done" ? "bg-[#e6ecdc] text-[#0b1f10]" : step.state === "now" ? "bg-[#e6ecdc] text-[#0b1f10]" : "bg-white/[0.07] text-[#5a6156]"
                 )}
               >
                 {step.state === "done" ? <Icon name="check" size={15} /> : i + 1}
               </span>
               <div className="pt-1.5">
-                <p className="text-base font-bold text-white">
+                <p className="text-base font-semibold text-white">
                   {step.title}
-                  {step.state === "now" ? <span className="ml-2 rounded-full bg-[#BEF70A]/[0.15] px-2 py-0.5 text-xs font-bold text-[#BEF70A]">Now</span> : null}
+                  {step.state === "now" ? <span className="ml-2 rounded-full tint-tag px-2 py-0.5 text-xs font-semibold">Now</span> : null}
                 </p>
                 <p className="mt-0.5 text-sm text-white/60">{step.body}</p>
               </div>
@@ -102,14 +102,14 @@ export default async function AuditPage({ params }: { params: Promise<{ token: s
           </div>
         ) : null}
 
-        <div className="mt-10 rounded-[22px] border border-white/[0.08] bg-white/[0.05]">
+        <div className="mt-10 rounded-[16px] border border-white/[0.08] bg-white/[0.05]">
           <h2 className="border-b border-white/[0.08] px-5 py-4 text-lg text-white">What you told us</h2>
           <dl className="divide-y divide-white/[0.06]">
             {answers
               .filter((row): row is [string, string] => Boolean(row[1]))
               .map(([label, value]) => (
                 <div key={label} className="grid gap-1 px-5 py-3.5 sm:grid-cols-[11rem_1fr]">
-                  <dt className="text-sm font-semibold text-white/55">{label}</dt>
+                  <dt className="text-sm font-semibold text-[#5a6156]">{label}</dt>
                   <dd className="whitespace-pre-wrap text-sm text-white/90">{value}</dd>
                 </div>
               ))}
@@ -118,16 +118,16 @@ export default async function AuditPage({ params }: { params: Promise<{ token: s
 
         <p className="mt-8 text-sm leading-relaxed text-white/60">
           Questions? Reply to your confirmation email or write to{" "}
-          <a href={`mailto:${siteConfig.email}`} className="font-semibold text-white underline decoration-[#BEF70A] decoration-2 underline-offset-4">
+          <a href={`mailto:${siteConfig.email}`} className="font-semibold text-white underline decoration-[#0b1f10] decoration-2 underline-offset-4">
             {siteConfig.email}
           </a>
           . While you wait, see{" "}
-          <Link href="/how-it-works" className="font-semibold text-white underline decoration-[#BEF70A] decoration-2 underline-offset-4">
+          <Link href="/how-it-works" className="font-semibold text-white underline decoration-[#0b1f10] decoration-2 underline-offset-4">
             how Jadeed works
           </Link>
           .
         </p>
-        <div className="mt-10 flex items-center gap-2.5 text-xs text-white/40">
+        <div className="mt-10 flex items-center gap-2.5 text-xs text-[#5a6156]">
           <Image src="/jadeed-favicon.webp" alt="" width={20} height={20} className="h-5 w-5 rounded-[6px]" />
           Jadeed Solutions · Narowal, Pakistan · working with local businesses in the UK, US, Canada and UAE
         </div>

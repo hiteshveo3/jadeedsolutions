@@ -6,9 +6,9 @@ export const vsUpwork: Comparison = {
   competitor: "Upwork contractors",
   competitorShort: "Upwork hire",
   h1: "Jadeed Solutions vs Upwork for service businesses",
-  seoTitle: "Jadeed Solutions vs Upwork — Hiring Contractors or a Growth Partner",
+  seoTitle: "Jadeed vs Upwork: contractor or partner?",
   seoDescription:
-    "Hiring on Upwork versus working with a growth partner for a local service business: management time, hourly vs outcome-based pricing, specialism, continuity — and when Upwork is the better choice.",
+    "Upwork contractors or a growth partner for a local service business: management time, hourly or outcome pricing, continuity, and when Upwork fits better.",
   published: "2026-07-26",
   updated: "2026-09-29",
   intro:
@@ -31,7 +31,7 @@ export const vsUpwork: Comparison = {
     ["What you are buying", "A contractor’s time or a fixed project", "A growth plan run end to end, or a fixed-scope project"],
     ["Hiring and vetting", "You post the job, interview and choose", "Already done — one team, one agreement"],
     ["Day-to-day management", "You brief, review and coordinate", "We plan and coordinate; you approve"],
-    ["Typical pricing", "Hourly or fixed-price contracts, plus platform fees", "Fixed plans, or a performance or tiered model"],
+    ["Typical pricing", "Hourly or fixed-price contracts, plus platform fees", "A share of eligible collected revenue (up to 10%, 5% for larger firms), or a fixed quote for one service"],
     ["Specialism", "Varies by contractor", "Local service businesses: movers, cleaners, plumbers, trades"],
     ["Continuity", "Depends on one person’s availability", "A small team with shared knowledge of your account"],
     ["Measured by", "Deliverables and hours logged", "Enquiries and booked jobs"],
@@ -73,11 +73,10 @@ Hourly contracts pay for time spent, which is fair for defined technical work bu
 
 With Jadeed you choose how to pay:
 
-- **Fixed-fee plans** for a defined scope and a predictable monthly cost — SEO from £300 a month with a six-month minimum, websites from £199.
-- **Performance deals** where the fee is a share of the paid jobs the work generates — typically 10% of the paid invoice for standard-ticket jobs, £0 upfront, on a 6-month initial term, then month to month.
-- **Tiered deals** with a fixed fee per completed job, for higher-value work.
+- We work through one Growth Partnership: up to 10% of eligible collected revenue for small and new businesses, 5% for larger ones, with no upfront or fixed monthly fee for selected partners and a 12-month initial term. The [pricing page](/pricing) sets out the terms.
+- **Fixed-price quotes** for a single service or software project, with no ongoing share.
 
-Performance deals need more from you — agreed attribution, access to booking records, response commitments — and our [Profit-Share Handbook](/profit-share-handbook) explains every requirement before you commit.
+A partnership needs more from you — agreed attribution, access to booking records, response commitments — and our [Profit-Share Handbook](/profit-share-handbook) explains every requirement before you commit.
 `,
     },
     {
@@ -85,7 +84,7 @@ Performance deals need more from you — agreed attribution, access to booking r
       body: `
 Many excellent contractors on Upwork are generalists: they build sites or run ads for any kind of business. Local service businesses have particular needs — map rankings, emergency and planned work, service areas, review generation, call handling — and experience with them shortens the learning curve.
 
-Continuity matters too. A single contractor can become unavailable, change focus or raise rates, and the knowledge of your account leaves with them. We are a small, founder-led team working with around ten active clients, so knowledge of your business is shared rather than held by one person — and because every account is in your business’s name, you are never locked in.
+Continuity matters too. A single contractor can become unavailable, change focus or raise rates, and the knowledge of your account leaves with them. We are a small, founder-led team working with a small, growing client list, so knowledge of your business is shared rather than held by one person — and because every account is in your business’s name, you are never locked in.
 `,
     },
     {

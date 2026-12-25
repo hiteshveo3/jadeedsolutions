@@ -1,3 +1,7 @@
+import { FilmButton } from "@/components/films/FilmButton";
+import { CardSection } from "@/components/cards/CardSection";
+import { ArtGrid } from "@/components/site/ArtGrid";
+import { documentsArt } from "@/lib/art-placements";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { HugeiconsIcon, ArrowRightIcon } from "@/components/icons";
@@ -17,7 +21,7 @@ import {
   structureComparison,
   structures,
 } from "@/lib/profit-share-handbook";
-import { siteConfig } from "@/lib/site";
+import { defaultOgImage, siteConfig } from "@/lib/site";
 
 const url = `${siteConfig.url}${handbookMeta.path}`;
 
@@ -32,6 +36,7 @@ export const metadata: Metadata = {
     url,
     publishedTime: handbookMeta.published,
     modifiedTime: handbookMeta.updated,
+    images: [defaultOgImage],
   },
   twitter: { card: "summary_large_image", title: handbookMeta.label, description: handbookMeta.subtitle },
 };
@@ -105,7 +110,7 @@ export default function ProfitShareHandbookPage() {
       <LongformHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Pricing", href: "/pricing" }, { label: handbookMeta.label }]}
         eyebrow={<Pill>{handbookMeta.eyebrow}</Pill>}
-        title={<>{handbookMeta.titleLead} <span className="text-[#BEF70A]">{handbookMeta.titleRest}</span></>}
+        title={<>{handbookMeta.titleLead} <span className="text-[#0b1f10]">{handbookMeta.titleRest}</span></>}
         subtitle={handbookMeta.subtitle}
         stats={[
           [String(handbookSections.length), "sections"],
@@ -119,6 +124,7 @@ export default function ProfitShareHandbookPage() {
               Start reading <HugeiconsIcon icon={ArrowRightIcon} size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </HeroButton>
             <HeroButton href={`#${sectionId(17)}`} variant="outline">Jump to the checklist</HeroButton>
+            <FilmButton film="leaving" />
           </>
         }
         meta={<>By {siteConfig.name} · Updated {updated}</>}
@@ -147,13 +153,15 @@ export default function ProfitShareHandbookPage() {
         />
         <p className="mt-8 border-t border-white/[0.08] pt-6 text-sm text-white/58">{handbookMeta.disclaimer}</p>
       </LongformBody>
+      <CardSection kicker="In practice" title="What the statement and review look like." cards={[29, 15, 30]} />
+      <ArtGrid set={documentsArt} tone="sage" />
     </>
   );
 }
 
 function StructureComparison() {
   return (
-    <div className="mt-7 overflow-x-auto rounded-2xl border border-white/[0.08]">
+    <div className="mt-7 surface overflow-x-auto rounded-2xl">
       <table className="w-full min-w-[720px] border-collapse text-[14px] leading-5">
         <caption className="sr-only">Structures A to D compared</caption>
         <thead>
@@ -161,8 +169,8 @@ function StructureComparison() {
             <td className="sticky left-0 z-10 w-[150px] bg-transparent" />
             {structures.map((s) => (
               <th key={s.key} scope="col" className={`px-3.5 py-3 text-left align-bottom ${s.recommended ? "bg-white/25" : "bg-transparent"}`}>
-                {s.recommended && <span className="mb-1.5 block w-fit rounded-full bg-[#BEF70A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#0B1F12]">Recommended</span>}
-                <span className="block text-lg font-bold">{s.letter}</span>
+                {s.recommended && <span className="mb-1.5 block w-fit rounded-full tint-tag px-2 py-0.5 text-[10px] font-semibold">Recommended</span>}
+                <span className="block text-lg font-semibold">{s.letter}</span>
                 <span className="block text-xs font-semibold text-white/68">{s.name}</span>
               </th>
             ))}
@@ -188,13 +196,13 @@ function PaymentSpread() {
   const min = Math.min(...paymentSpread.map((p) => p.value));
   return (
     <figure className="mt-7 rounded-2xl border border-white/[0.08] p-5 sm:p-6">
-      <figcaption className="text-sm font-bold">Same business, same year: three possible payments</figcaption>
+      <figcaption className="text-sm font-semibold">Same business, same year: three possible payments</figcaption>
       <ul className="mt-5 space-y-4">
         {paymentSpread.map((p) => (
           <li key={p.label}>
             <div className="flex items-baseline justify-between gap-4 text-sm">
               <span className="text-white/73">{p.label}</span>
-              <span className="font-bold tabular-nums">{p.value.toLocaleString("en-GB")}</span>
+              <span className="font-semibold tabular-nums">{p.value.toLocaleString("en-GB")}</span>
             </div>
             <div className="mt-1.5 h-3 rounded-[4px] bg-white/[0.05]">
               <div className="h-full min-w-[3px] rounded-[4px] bg-white/[0.05]" style={{ width: `${(p.value / max) * 100}%` }} />
@@ -212,11 +220,11 @@ function OnboardingPhases() {
     <ol className="mt-8">
       {onboardingPhases.map((phase, i) => (
         <li key={phase.phase} className="relative grid grid-cols-[40px_minmax(0,1fr)] gap-4 pb-9 last:pb-0 sm:gap-5">
-          {i < onboardingPhases.length - 1 && <span className="absolute bottom-0 left-[19px] top-11 w-px bg-black/30" aria-hidden="true" />}
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#BEF70A] text-sm font-bold text-[#0B1F12]">{phase.phase}</span>
+          {i < onboardingPhases.length - 1 && <span className="absolute bottom-0 left-[19px] top-11 w-px bg-[#0b1f10]/[0.06]" aria-hidden="true" />}
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e6ecdc] text-sm font-semibold text-[#0b1f10]">{phase.phase}</span>
           <div className="pt-1.5">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <h3 className="text-[19px] font-bold tracking-[-.02em]">Phase {phase.phase} — {phase.title}</h3>
+              <h3 className="text-[19px] font-semibold tracking-[-.02em]">Phase {phase.phase} — {phase.title}</h3>
               {phase.when && <span className="rounded-full bg-white/[0.05] px-2.5 py-0.5 text-xs font-semibold text-white/68">{phase.when}</span>}
             </div>
             <div className="mt-3">

@@ -1,0 +1,98 @@
+/* Global footer (19 Dec 2026), Ultahost structure: white, brand row with round social marks, a fine
+   rule, five columns with strong headings and grey links. Hovers change colour only. */
+.foot { position: relative; background: #ffffff; color: #4a5248; border-top: 1px solid #e3e7dc; font-family: var(--font-sans), "Satoshi", sans-serif; font-size: 17px; line-height: 1.5; }
+.wrap { position: relative; width: min(1240px, 100% - 40px); margin-inline: auto; padding: 48px 0 28px; }
+.foot a { color: inherit; text-decoration: none; }
+.foot a:focus-visible, .foot button:focus-visible { outline: 2px solid #0b1f10; outline-offset: 3px; border-radius: 6px; }
+.foot ul { margin: 0; padding: 0; list-style: none; }
+.foot p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Brand row */
+.topRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding-bottom: 32px; border-bottom: 1px solid #e6eae0; }
+.brandRow { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: #0b1f10 !important; font-size: 26px; font-weight: 500; letter-spacing: -0.01em; }
+.social { display: flex; gap: 14px; }
+.socialLink { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; transition: opacity .16s ease; }
+.socialLink:hover { opacity: .85; }
+
+/* Columns */
+.cols { display: grid; align-content: start; margin-top: 8px; }
+.col { border-bottom: 1px solid #eef1ea; }
+.colTitle { display: none; }
+.colToggle { display: flex; width: 100%; height: 56px; align-items: center; justify-content: space-between; padding: 0; border: 0; background: none; color: #0b1f10; font: 500 18px "Satoshi", sans-serif; cursor: pointer; }
+.chev { color: #6a7166; transition: transform .3s ease; }
+.colToggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.colList { display: none; gap: 4px; padding-bottom: 16px !important; }
+.colList[data-open] { display: grid; }
+.colList li { display: flex; flex-direction: column; align-items: flex-start; }
+.link { display: flex; align-items: center; min-height: 44px; color: #4a5248; }
+.link:hover, .bottom a:hover { color: #0b1f10; }
+.badge { display: inline-flex; align-items: center; gap: 5px; margin: -2px 0 -2px 10px; padding: 2px 9px 2px 6px; border: 1px solid #a3cf5a; border-radius: 999px; background: #e3f4c3; color: #0b1f10; font-size: 13px; font-weight: 500; line-height: 1.4; white-space: nowrap; transition: background-color .16s ease; }
+.link:hover .badge { background: #d5edaa; }
+/* The one loud pill in the footer: lime with ink text, as it is an action ("Apply now"). */
+.callout { margin: -4px 0 -4px 10px; padding: 4px 9px; border: 1px solid #8cc81f; border-radius: 999px; background: #a6e22e; color: #0b1f10; font-size: 14px; font-weight: 500; line-height: 1.4; white-space: nowrap; transition: background-color .16s ease; }
+.link:hover .callout { background: #98d420; }
+
+/* Founder panel: the one filled block, so the next step is clear */
+.panels { display: grid; gap: 16px; margin-top: 40px; }
+.founder { display: grid; gap: 20px; align-items: center; align-content: center; padding: 24px; border-radius: 20px; background: #f4f6ef; }
+.photo { display: block; width: 112px; height: 112px; }
+.photo img { display: block; width: 100%; height: 100%; border-radius: 16px; object-fit: cover; }
+.founderText { max-width: 460px; font-size: 16px; }
+.founderTitle { margin-bottom: 6px !important; font-size: 22px; font-weight: 500; line-height: 1.25; color: #0b1f10; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; font-size: 15px; font-weight: 500; color: #0b1f10 !important; transition: background-color .16s ease; }
+.primary { background: #a6e22e; }
+.primary:hover { background: #98d420; }
+.secondary { background: #ffffff; }
+.secondary:hover { background: #e6ecdc; }
+
+/* Latest articles: white cards on painted bands */
+.art { position: relative; display: grid; align-content: center; gap: 12px; overflow: hidden; padding: 24px; border-radius: 20px; background: #2e7d3c; }
+.artBg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.note { position: relative; display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #ffffff; color: #0b1f10 !important; }
+.noteTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.noteTop time { font-size: 13px; color: #5a6156; white-space: nowrap; }
+.noteTitle { overflow: hidden; font-size: 16px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.note:hover .noteTitle { color: #2e7d3c; }
+
+/* Office and reviews. This row and the legal line stay left: the chat button and the article
+   back-to-top button float over the bottom-right corner, so no empty strip is needed for them. */
+.proof { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 28px; font-size: 15px; }
+.proof address, .proof a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-style: normal; }
+.proof svg { flex: none; color: #2e7d3c; }
+.proof a:hover { color: #0b1f10; }
+
+/* Legal line */
+.bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; margin-top: 12px; padding-top: 16px; border-top: 1px solid #e6eae0; font-size: 14px; color: #5a6156; }
+.bottom ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.bottom a { display: inline-flex; min-height: 32px; align-items: center; }
+
+@media (max-width: 639px) {
+  .noteTitle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+  .actions > a { width: 100%; }
+}
+@media (min-width: 760px) {
+  .wrap { padding: 56px 0 28px; }
+  .founder { grid-template-columns: 112px minmax(0, 1fr); gap: 20px 28px; }
+  .actions { grid-column: 1 / -1; }
+  .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 56px; }
+  .col { border: 0; }
+  .colTitle { display: block; margin-bottom: 22px !important; font: 500 20px/1.3 "Satoshi", sans-serif; color: #0b1f10; }
+  .colToggle { display: none; }
+  .colList, .colList[data-open] { display: grid; gap: 0; padding: 0 !important; }
+  .link { min-height: 0; padding: 9px 0; }
+}
+@media (min-width: 1100px) {
+  .cols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .panels { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .founder { padding: 32px; }
+}
+/* Narrow five-column width: the badge drops its icon so "Free tools" stays on one line. */
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .badge { padding-left: 9px; }
+  .badge svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .foot * { transition: none !important; } }
+@media print { .foot { display: none; } }

@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createClient, draftInvoice, inviteClientStaff, removeClientUser, updateClient } from "@/app/app/(dash)/portal-actions";
 import { Icon } from "@/components/system/Icon";
-import { Notice, Select, card, field, primaryButton, secondaryButton } from "@/components/system/ui";
+import { Notice, Select, field, primaryButton, secondaryButton } from "@/components/system/ui";
 import { CLIENT_STATUS_LABEL, CURRENCIES, ROLE_LABEL, type Client, type ClientStatus, type Currency, type Role } from "@/lib/system/types";
-import { cn } from "@/lib/utils";
+import { cn, initials } from "@/lib/utils";
 
 /* The team's client tools (from Jadeed Marketing): add a client (usually from a won lead),
    client settings, the people with a portal login, and drafting an invoice. */
@@ -33,9 +33,9 @@ export function NewClientForm({ base, prefill, isAdmin }: { base: string; prefil
   const [notice, setNotice] = useState("");
   const [pending, start] = useTransition();
   const input = (key: keyof typeof form, label: string, placeholder = "", disabled = false) => (
-    <label className="block text-sm font-semibold text-white">
+    <label className="block text-sm text-[#4a544a]">
       {label}
-      <input value={form[key]} disabled={disabled} onChange={(e) => setForm({ ...form, [key]: e.target.value })} placeholder={placeholder} className={cn(field, "mt-1.5 font-normal disabled:opacity-50")} />
+      <input value={form[key]} disabled={disabled} onChange={(e) => setForm({ ...form, [key]: e.target.value })} placeholder={placeholder} className={cn(field, "mt-1.5")} />
     </label>
   );
   return (
@@ -51,7 +51,7 @@ export function NewClientForm({ base, prefill, isAdmin }: { base: string; prefil
       }}
       className="space-y-3"
     >
-      {form.leadId ? <p className="text-sm text-white/60">Filled in from the lead. It moves to Won when you save.</p> : null}
+      {form.leadId ? <p className="text-sm text-[#5a6156]">Filled in from the lead. It moves to Won when you save.</p> : null}
       <div className="grid gap-3 sm:grid-cols-2">
         {input("businessName", "Business name")}
         {input("contactName", "Owner's name")}
@@ -67,10 +67,10 @@ export function NewClientForm({ base, prefill, isAdmin }: { base: string; prefil
         <Select label="Currency" value={form.currency} options={CURRENCIES.map((c) => ({ value: c, label: c }))} onChange={(currency) => setForm({ ...form, currency })} />
       </div>
       <button type="submit" disabled={pending} className={primaryButton}>
-        <Icon name="briefcase" size={16} />
+        <Icon name="shop" size={16} />
         {pending ? "Adding…" : "Add client and invite the owner"}
       </button>
-      <p className="text-xs text-white/45">The owner gets an email, signs in with this address and lands in their portal.</p>
+      <p className="text-[13px] text-[#5a6156]">The owner gets an email, signs in with this address and lands in their portal.</p>
       <Notice text={notice} />
     </form>
   );
@@ -96,23 +96,23 @@ export function ClientSettings({ client, isAdmin }: { client: Client; isAdmin: b
     >
       <div className="grid gap-3 sm:grid-cols-3">
         <Select label="Status" value={status} options={(Object.keys(CLIENT_STATUS_LABEL) as ClientStatus[]).filter((s) => isAdmin || s !== "ended").map((s) => ({ value: s, label: CLIENT_STATUS_LABEL[s] }))} onChange={setStatus} />
-        <label className="block text-sm font-semibold text-white">
+        <label className="block text-sm text-[#4a544a]">
           Fee % of each paid invoice
-          <input value={fee} disabled={!isAdmin} onChange={(e) => setFee(e.target.value)} inputMode="decimal" className={cn(field, "mt-1.5 font-normal disabled:opacity-50")} />
+          <input value={fee} disabled={!isAdmin} onChange={(e) => setFee(e.target.value)} inputMode="decimal" className={cn(field, "mt-1.5")} />
         </label>
-        <label className="block text-sm font-semibold text-white">
+        <label className="block text-sm text-[#4a544a]">
           Territory
-          <input value={territory} onChange={(e) => setTerritory(e.target.value)} maxLength={120} placeholder="e.g. Plumbing · Croydon" className={cn(field, "mt-1.5 font-normal")} />
+          <input value={territory} onChange={(e) => setTerritory(e.target.value)} maxLength={120} placeholder="e.g. Plumbing · Croydon" className={cn(field, "mt-1.5")} />
         </label>
       </div>
-      <label className="block text-sm font-semibold text-white">
+      <label className="block text-sm text-[#4a544a]">
         Team notes (the client never sees these)
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} maxLength={4000} className={cn(field, "mt-1.5 font-normal")} />
+        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} maxLength={4000} className={cn(field, "mt-1.5")} />
       </label>
       <button type="submit" disabled={pending} className={primaryButton}>
         {pending ? "Saving…" : "Save"}
       </button>
-      {isAdmin ? <p className="text-xs text-white/45">A new fee applies to jobs added after the change; existing rows keep theirs.</p> : null}
+      {isAdmin ? <p className="text-[13px] text-[#5a6156]">A new fee applies to jobs added after the change; existing rows keep theirs.</p> : null}
       <Notice text={notice} tone={notice === "Saved." ? "good" : "neutral"} />
     </form>
   );
@@ -120,49 +120,52 @@ export function ClientSettings({ client, isAdmin }: { client: Client; isAdmin: b
 
 export type ClientPerson = { uid: string; name: string; email: string; role: Role };
 
-export function ClientPeople({ people, invites, clientId, canManage }: { people: ClientPerson[]; invites: string[]; clientId?: string; canManage: boolean }) {
+export function ClientPeople({ people, invites, clientId, canManage, embedded = false }: { people: ClientPerson[]; invites: string[]; clientId?: string; canManage: boolean; embedded?: boolean }) {
   const [email, setEmail] = useState("");
+  const [sure, setSure] = useState("");
   const [notice, setNotice] = useState("");
   const [pending, start] = useTransition();
   return (
     <div className="space-y-4">
-      <ul className={cn(card, "divide-y divide-white/[0.06]")}>
-        {people.map((person) => (
-          <li key={person.uid} className="flex items-center justify-between gap-3 px-4 py-3.5">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.1] text-xs font-bold text-white">{(person.name || person.email).slice(0, 1).toUpperCase()}</span>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-white">{person.name || person.email}</p>
-                <p className="truncate text-xs text-white/50">
-                  {person.email} · {person.role === "client" ? "Owner" : ROLE_LABEL[person.role]}
-                </p>
+      <section className={embedded ? "" : "jd-card jd-list"} aria-label="People">
+        <ul className="jd-rows">
+          {people.map((person) => (
+            <li key={person.uid} className="jd-line">
+              <div className="jd-row">
+                <span className="jd-tile !rounded-full" aria-hidden="true">{initials(person.name || person.email)}</span>
+                <span className="g">
+                  <span>{person.name || person.email}</span>
+                  <small>{person.email} · {person.role === "client" ? "Owner" : ROLE_LABEL[person.role]}</small>
+                </span>
               </div>
-            </div>
-            {canManage && person.role === "client_staff" ? (
-              <button
-                type="button"
-                disabled={pending}
-                onClick={() =>
-                  start(async () => {
-                    const result = await removeClientUser(clientId, person.uid);
-                    setNotice(result.ok ? "Removed." : result.error);
-                  })
-                }
-                className={secondaryButton}
-              >
-                Remove
-              </button>
-            ) : null}
-          </li>
-        ))}
-        {invites.map((invite) => (
-          <li key={invite} className="flex items-center justify-between gap-3 px-4 py-3.5">
-            <p className="truncate text-sm text-white">{invite}</p>
-            <span className="text-xs text-white/45">Invited, not signed in yet</span>
-          </li>
-        ))}
-        {!people.length && !invites.length ? <li className="px-4 py-3.5 text-sm text-white/55">Nobody has signed in yet.</li> : null}
-      </ul>
+              {canManage && person.role === "client_staff" ? (
+                <button
+                  type="button"
+                  disabled={pending}
+                  className="jd-act"
+                  onClick={() => {
+                    if (sure !== person.uid) return setSure(person.uid);
+                    start(async () => {
+                      const result = await removeClientUser(clientId, person.uid);
+                      setSure("");
+                      setNotice(result.ok ? "Removed." : result.error);
+                    });
+                  }}
+                >
+                  {sure === person.uid ? "Yes, remove" : "Remove"}
+                </button>
+              ) : null}
+            </li>
+          ))}
+          {invites.map((invite) => (
+            <li key={invite} className="jd-row">
+              <span className="jd-tile !rounded-full"><Icon name="mail" size={20} /></span>
+              <span className="g"><span>{invite}</span><small>Invited, not signed in yet</small></span>
+            </li>
+          ))}
+          {!people.length && !invites.length ? <li className="jd-empty">Nobody has signed in yet.</li> : null}
+        </ul>
+      </section>
       {canManage ? (
         <form
           onSubmit={(event) => {
@@ -178,17 +181,16 @@ export function ClientPeople({ people, invites, clientId, canManage }: { people:
           }}
           className="flex flex-col gap-2 sm:flex-row sm:items-end"
         >
-          <label className="block flex-1 text-sm font-semibold text-white">
+          <label className="block flex-1 text-sm font-medium text-[#0b1f10]">
             Add someone from the business
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@business.com" className={cn(field, "mt-1.5 font-normal")} />
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@business.com" className={cn(field, "mt-1.5")} />
           </label>
           <button type="submit" disabled={pending || !email.includes("@")} className={primaryButton}>
-            <Icon name="people" size={16} />
             Invite
           </button>
         </form>
       ) : null}
-      <p className="text-xs text-white/45">Staff see results, updates and messages, but not invoices or fees.</p>
+      {embedded ? <p className="jd-note">Staff see results, updates and messages, but not invoices or fees.</p> : null}
       <Notice text={notice} tone={notice.startsWith("Invited") || notice === "Removed." ? "good" : "neutral"} />
     </div>
   );
@@ -208,7 +210,7 @@ export function DraftInvoiceButton({ clientId }: { clientId: string }) {
             setNotice(result.ok ? "Draft made from every paid job not yet invoiced. Check it, then send it." : result.error);
           })
         }
-        className={primaryButton}
+        className={secondaryButton}
       >
         <Icon name="receipt" size={16} />
         {pending ? "Drafting…" : "Draft invoice from paid jobs"}

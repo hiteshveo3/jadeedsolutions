@@ -8,7 +8,7 @@ import { AskPanel, HeroButton, LongformBody, LongformHero, LongformSection, Pill
 import { defaultAuthorSlug, getAuthor } from "@/lib/authors";
 import { formatDate } from "@/lib/blog";
 import { getGuide, guides, guideWordCount } from "@/lib/guides";
-import { siteConfig } from "@/lib/site";
+import { defaultOgImage, siteConfig } from "@/lib/site";
 import { FaqCards, LinkRows } from "@/components/site/ui";
 
 export function generateStaticParams() {
@@ -26,7 +26,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     title: guide.seoTitle,
     description: guide.seoDescription,
     alternates: { canonical: url },
-    openGraph: { type: "article", title: guide.title, description: guide.seoDescription, url, publishedTime: guide.published, modifiedTime: guide.updated },
+    openGraph: { type: "article", title: guide.title, description: guide.seoDescription, url, publishedTime: guide.published, modifiedTime: guide.updated, images: [defaultOgImage] },
   };
 }
 
@@ -119,7 +119,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
         <AskPanel
           eyebrow="Talk it through"
           title="Want us to look at your business specifically?"
-          text="Tell us your services, areas and where you think customers are being lost. The growth plan call is free, and we will tell you honestly if the answer is “not yet”."
+          text="Tell us your services, areas and where you think customers are being lost. We reply in writing, and a call is optional if you would like one. We will tell you honestly if the answer is “not yet”. To apply for a partnership, use the application form; no call is needed."
           whatsappHref={whatsappHref}
           email={siteConfig.email}
           emailSubject={`Question about: ${guide.title}`}
@@ -127,7 +127,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
 
         {others.length > 0 && (
           <div className="mt-12">
-            <p className="mb-4 text-xs font-extrabold uppercase tracking-[.15em] text-[#BEF70A]">More guides</p>
+            <p className="mb-4 text-xs font-medium text-[#0b1f10]">More guides</p>
             <LinkRows items={others.map((g) => ({ href: `/guides/${g.slug}`, label: g.title, meta: g.eyebrow }))} />
           </div>
         )}

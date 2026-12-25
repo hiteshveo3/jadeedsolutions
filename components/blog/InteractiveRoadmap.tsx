@@ -50,9 +50,9 @@ const ROADMAP: MonthPlan[] = [
     month: "Month 2",
     badge: "Local Expansion",
     theme: {
-      tabActive: "bg-[#BEF70A] text-[#0B1F12] shadow-md",
-      pill: "bg-white/[0.07] text-[#BEF70A] border-white/[0.08]",
-      dot: "bg-[#BEF70A]",
+      tabActive: "bg-[#e6ecdc] text-[#0b1f10] shadow-md",
+      pill: "bg-white/[0.07] text-[#0b1f10] border-white/[0.08]",
+      dot: "bg-[#e6ecdc]",
       border: "border-white/[0.08]",
     },
     title: "Borough Landing Hubs & Schema Markup",
@@ -70,9 +70,9 @@ const ROADMAP: MonthPlan[] = [
     month: "Month 3",
     badge: "Topical Authority",
     theme: {
-      tabActive: "bg-amber-600 text-white shadow-md",
-      pill: "bg-white/[0.06] text-amber-300 border-white/[0.08]",
-      dot: "bg-amber-500",
+      tabActive: "bg-[#7a5200] text-white shadow-md",
+      pill: "bg-white/[0.06] text-[#7a5200] border-white/[0.08]",
+      dot: "bg-[#b07a12]",
       border: "border-white/[0.08]",
     },
     title: "Educational Content & Local Digital PR",
@@ -92,7 +92,7 @@ const ROADMAP: MonthPlan[] = [
     theme: {
       tabActive: "bg-transparent text-white shadow-md",
       pill: "bg-orange-50 text-orange-700 border-orange-200",
-      dot: "bg-[#BEF70A]",
+      dot: "bg-[#e6ecdc]",
       border: "border-orange-200",
     },
     title: "GSC Performance Tuning & Conversion Optimization",
@@ -113,21 +113,21 @@ export function InteractiveRoadmap() {
   const current = ROADMAP[activeTab];
 
   return (
-    <div className="my-8 overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.05] p-6 shadow-sm md:p-8">
+    <div className="my-8 overflow-hidden rounded-[18px] border border-white/[0.08] bg-white/[0.05] p-6 shadow-sm md:p-8">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white/80">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-semibold text-white/80">
             <HugeiconsIcon icon={ClockIcon} size={14} />
             Interactive Timeline
           </span>
-          <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white">
+          <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white">
             4-Month Local SEO Implementation Roadmap
           </h3>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="mt-6 flex flex-wrap gap-2 rounded-2xl bg-white/[0.06]/80 p-1.5">
+      <div className="mt-6 flex flex-wrap gap-2 surface rounded-2xl p-1.5">
         {ROADMAP.map((item, idx) => {
           const isActive = activeTab === idx;
           return (
@@ -135,7 +135,7 @@ export function InteractiveRoadmap() {
               key={item.month}
               type="button"
               onClick={() => setActiveTab(idx)}
-              className={`flex-1 min-w-[120px] rounded-xl px-4 py-2.5 text-center text-xs font-bold transition-all ${
+              className={`flex-1 min-w-[120px] rounded-xl px-4 py-2.5 text-center text-xs font-semibold transition-all ${
                 isActive
                   ? item.theme.tabActive
                   : "text-white/72 hover:bg-white/10 hover:text-white"
@@ -152,11 +152,11 @@ export function InteractiveRoadmap() {
       <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.06] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
           <div>
-            <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${current.theme.pill}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${current.theme.pill}`}>
               <span className={`h-2 w-2 rounded-full ${current.theme.dot}`} />
               {current.month} Priority
             </span>
-            <h4 className="mt-1.5 font-display text-lg font-bold text-white">
+            <h4 className="mt-1.5 font-display text-lg font-semibold text-white">
               {current.title}
             </h4>
           </div>
@@ -168,12 +168,12 @@ export function InteractiveRoadmap() {
 
         {/* Deliverables Checklist */}
         <div className="mt-4 space-y-2.5">
-          <p className="text-xs font-bold uppercase tracking-wider text-white/52">
+          <p className="text-xs font-semibold text-white/52">
             Key Deliverables & Action Items
           </p>
           {current.deliverables.map((deliv, i) => (
-            <div key={i} className="flex items-start gap-2.5 rounded-xl bg-white/[0.05] p-3 border border-white/15/60 shadow-2xs">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-black/35 text-white text-xs font-bold mt-0.5">
+            <div key={i} className="flex items-start gap-2.5 rounded-xl bg-[#f4f6ef] p-3">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0b1f10]/[0.06] text-white text-xs font-semibold mt-0.5">
                 {i + 1}
               </span>
               <span className="text-xs font-medium text-white leading-relaxed">
@@ -185,7 +185,7 @@ export function InteractiveRoadmap() {
 
         {/* Tools chips */}
         <div className="mt-5 flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.08]">
-          <span className="text-xs font-bold text-white/62">Recommended Tools:</span>
+          <span className="text-xs font-semibold text-white/62">Recommended Tools:</span>
           {current.recommendedTools.map((tool) => (
             <span
               key={tool}

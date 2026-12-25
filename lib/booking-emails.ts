@@ -22,7 +22,7 @@ export type BookedCallEmail = {
   calendarProblem?: string;
 };
 
-const FOOTER = "£0 upfront on the Growth Partnership. Jadeed's fee is due only after your customer pays.";
+const FOOTER = "There is no upfront fee on the Growth Partnership. Jadeed's share is due only after your customer pays.";
 
 function visitorTime(call: BookedCallEmail) {
   const zone = safeZone(call.timeZone);

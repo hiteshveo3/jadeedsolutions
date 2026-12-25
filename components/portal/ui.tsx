@@ -18,11 +18,11 @@ export function FileLink({ file, className }: { file: FileRef; className?: strin
       href={`/api/files/${file.id}`}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn("inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#06301D]/60 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#06301D]", className)}
+      className={cn("inline-flex min-h-11 max-w-full items-center gap-2 rounded-[12px] border border-[#cbdcb9] bg-[#ffffff] px-3 text-[14px] transition-colors hover:bg-[#eaf1df]", className)}
     >
-      <Icon name={file.type.startsWith("image/") ? "eye" : "document"} size={14} className="text-[#BEF70A]" />
+      <Icon name={file.type.startsWith("image/") ? "eye" : "document"} size={18} className="text-[#2e7d3c]" />
       <span className="truncate">{file.name}</span>
-      <span className="shrink-0 font-normal text-white/50">{fileSize(file.size)}</span>
+      <span className="shrink-0 text-[#5a6156]">{fileSize(file.size)}</span>
     </a>
   );
 }
@@ -80,6 +80,18 @@ export function useUploads(purpose: "message" | "update" | "payment" | "proposal
   };
 }
 
+/** A file that's been picked, with a cross to take it off again. */
+export function PickedFile({ name, onRemove }: { name: string; onRemove: () => void }) {
+  return (
+    <span className="inline-flex max-w-full items-center rounded-[12px] bg-[#eaf1df] pl-3 text-[14px]">
+      <span className="truncate">{name}</span>
+      <button type="button" aria-label={`Remove ${name}`} onClick={onRemove} className="grid h-11 w-10 shrink-0 place-items-center text-[#5a6156] hover:text-[#0b1f10]">
+        <Icon name="x" size={16} />
+      </button>
+    </span>
+  );
+}
+
 /** The "Attach" button plus chips for what's attached. */
 export function Attachments({ uploads, label = "Attach a file" }: { uploads: ReturnType<typeof useUploads>; label?: string }) {
   return (
@@ -90,15 +102,10 @@ export function Attachments({ uploads, label = "Attach a file" }: { uploads: Ret
         {uploads.busy ? "Uploading…" : label}
       </button>
       {uploads.files.map((file) => (
-        <span key={file.id} className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-xs text-white">
-          <span className="truncate">{file.name}</span>
-          <button type="button" aria-label={`Remove ${file.name}`} onClick={() => uploads.remove(file.id)} className="text-white/55 hover:text-white">
-            <Icon name="x" size={14} />
-          </button>
-        </span>
+        <PickedFile key={file.id} name={file.name} onRemove={() => uploads.remove(file.id)} />
       ))}
       {uploads.error ? (
-        <p role="alert" className="basis-full text-sm text-[#ffb4a8]">
+        <p role="alert" className="jd-err basis-full">
           {uploads.error}
         </p>
       ) : null}

@@ -1,0 +1,45 @@
+/* Homepage v4 wireframe additions. Uses the V3 tokens (--ink, --line, --sage ...) from the parent .page. */
+.est { display: grid; gap: 28px; margin-bottom: 18px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--sage); }
+@media (min-width: 860px) { .est { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 36px; } }
+.controls { display: grid; gap: 10px; }
+.controls label { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+.controls output { font-family: "Satoshi", sans-serif; color: var(--green); }
+.controls input[type="range"] { width: 100%; accent-color: var(--green); min-height: 44px; margin-bottom: 4px; }
+.rates { margin: 6px 0 0; padding: 0; border: 0; display: grid; gap: 8px; }
+.rates legend { padding: 0; margin-bottom: 6px; font-weight: 500; }
+.rates label { justify-content: flex-start; align-items: center; min-height: 44px; font-weight: 400; }
+.rates input { width: 20px; height: 20px; accent-color: var(--green); }
+.result { display: grid; gap: 0; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.result div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.result div:last-child { border-bottom: 0; }
+.result dt { color: var(--sec); }
+.result dd { margin: 0; font-family: "Satoshi", sans-serif; font-size: 22px; }
+.keep dd { color: var(--green); font-size: 26px; }
+
+.strip { display: grid; gap: 12px; padding: 20px 0; border-block: 1px solid var(--line); }
+@media (min-width: 720px) { .strip { grid-template-columns: repeat(3, 1fr); } }
+.strip li { display: flex; gap: 12px; align-items: flex-start; }
+.strip b { display: block; font-weight: 500; }
+.strip span { color: var(--sec); font-size: 15px; }
+.icon { flex: none; display: grid; place-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--sage2); color: var(--green); }
+
+.wire { display: grid; gap: 14px; padding: 24px; border: 1px dashed #b9c2b0; border-radius: 14px; background: repeating-linear-gradient(135deg, #f4f6ef 0 12px, #eef1e8 12px 24px); }
+.wire h3 { font-size: 22px; }
+.wire ul { display: grid; gap: 6px; color: var(--sec); }
+.wire li::before { content: "– "; }
+.keepTag { justify-self: start; }
+
+.tiles { display: grid; gap: 14px; }
+@media (min-width: 820px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+.tile { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.tile .icon { margin-bottom: 14px; }
+.tile h3 { font-size: 20px; margin-bottom: 6px; }
+.tile p { color: var(--sec); font-size: 15px; }
+
+.guides { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.guides a { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; }
+.guides a:hover { color: var(--green); }
+
+.close { display: grid; gap: 18px; justify-items: start; padding: 36px; border-radius: 18px; background: var(--forest); color: #eef2e7; }
+.close h2 { font-size: clamp(26px, 4vw, 36px); line-height: 1.2; }
+.close p { color: rgba(238,242,231,.8); max-width: 620px; }

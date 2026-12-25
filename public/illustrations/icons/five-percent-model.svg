@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title"><title id="title">Five Percent Model</title><g transform="translate(0 6) scale(2)" stroke="#0b1f10" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+    <path transform="rotate(15 63 52)" fill="#0b1f10" d="M16 32q0-2 2-2h86q2 0 2 2v10c-11 0-11 18 0 18v11q0 2-2 2H18q-2 0-2-2V60c11 0 11-18 0-18Z"/>
+    <path fill="none" stroke="#2e7d3c" d="M48 49c-7.8 0-12.3-2.5-12.3-6.6 0-6 8.6-6.9 12.3 6.6Zm0 0c4.3-13.9 12.6-12.7 12.6-6.7 0 3.4-4 6.7-12.6 6.7Z"/>
+    <path d="M26 49h85a2 2 0 0 1 2 2v9c0 1.8-1.5 2.3-3 2.7a9 9 0 0 0 0 17.6c1.5.4 3 .9 3 2.7v9a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2v-9c0-1.8 1.5-2.3 3-2.7a9 9 0 0 0 0-17.6c-1.5-.4-3-.9-3-2.7v-9a2 2 0 0 1 2-2Z"/>
+    <path stroke="none" fill="#2e7d3c" d="M43.3 49.7h9.4v43.6h-9.4z"/>
+    <g fill="none" stroke-width="1.6">
+      <circle cx="70" cy="66" r="3.9"/>
+      <circle cx="84" cy="77" r="3.9"/>
+      <path d="m70 81 14-19"/>
+    </g>
+  </g></svg>

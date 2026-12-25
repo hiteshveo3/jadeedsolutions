@@ -1,17 +1,16 @@
 import { blogDate } from "@/lib/blog-calendar";
-import { instagramFruitCover as cover } from "@/lib/blog-cover-art";
-import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 import React from "react";
+import { RelatedPosts } from "@/components/blog/RelatedPosts";
+import { instagramFruitCover } from "@/lib/blog-cover-art";
 
-const published = blogDate("download-public-instagram-photos-without-login");
 const SITE = siteConfig.url.replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "How to Bulk Download Public Instagram Photos Without Login: 2026 Guide",
+  title: "Bulk download public Instagram photos",
   description:
-    "Learn how to bulk download photos and videos from a public Instagram profile without logging in using Python and Instaloader, then organize, convert and optimize the images for website SEO.",
+    "Bulk download photos and videos from a public Instagram profile without logging in, using Python and Instaloader, then optimise them for website SEO.",
   authors: [{ name: "Sameer Ahmad Basra", url: `${SITE}/author/sameer-ahmad-basra` }],
   publisher: "Jadeed Solutions",
   alternates: {
@@ -21,26 +20,26 @@ export const metadata: Metadata = {
     type: "article",
     title: "How to Bulk Download Public Instagram Photos Without Login: 2026 Guide",
     description:
-      "Learn how to bulk download photos and videos from a public Instagram profile without logging in using Python and Instaloader, then organize, convert and optimize the images for website SEO.",
+      "Bulk download photos and videos from a public Instagram profile without logging in, using Python and Instaloader, then optimise them for website SEO.",
     url: `${SITE}/blog/download-public-instagram-photos-without-login`,
     siteName: "Jadeed Solutions",
     locale: "en_US",
     images: [
       {
-        url: SITE + cover.src,
-        width: cover.width,
-        height: cover.height,
-        alt: cover.alt,
+        url: `${SITE}${instagramFruitCover.src}`,
+        width: instagramFruitCover.width,
+        height: instagramFruitCover.height,
+        alt: instagramFruitCover.alt,
       },
     ],
-    publishedTime: published + "T08:00:00.000Z",
+    publishedTime: blogDate("download-public-instagram-photos-without-login") + "T08:00:00.000Z",
   },
   twitter: {
     card: "summary_large_image",
     title: "How to Bulk Download Public Instagram Photos Without Login: 2026 Guide",
     description:
       "A complete guide to retrieving publicly accessible Instagram media in bulk, organizing it with AI agents, converting to WebP, and preparing it for website image SEO.",
-    images: [SITE + cover.src],
+    images: [`${SITE}${instagramFruitCover.src}`],
   },
   robots: {
     index: true,
@@ -78,11 +77,11 @@ const jsonLd = {
         "url": `${SITE}/`,
       },
       "headline": "How to Bulk Download Public Instagram Photos Without Login — And Turn Them Into an SEO-Ready Website Image Library",
-      "description": "Learn how to bulk download photos and videos from a public Instagram profile without logging in using Python and Instaloader, then organize, convert and optimize the images for website SEO.",
+      "description": "Bulk download photos and videos from a public Instagram profile without logging in, using Python and Instaloader, then optimise them for website SEO.",
       "inLanguage": "en-US",
       "mainEntityOfPage": `${SITE}/blog/download-public-instagram-photos-without-login`,
-      "datePublished": published + "T08:00:00.000Z",
-      "dateModified": published + "T08:00:00.000Z",
+      "datePublished": blogDate("download-public-instagram-photos-without-login") + "T08:00:00.000Z",
+      "dateModified": blogDate("download-public-instagram-photos-without-login") + "T08:00:00.000Z",
       "publisher": {
         "@id": `${SITE}/#organization`,
       },
@@ -93,7 +92,7 @@ const jsonLd = {
         "jobTitle": "Founder & Technical Lead",
       },
       "articleSection": "Development & SEO",
-      "image": SITE + cover.src,
+      "image": `${SITE}${instagramFruitCover.src}`,
     },
     {
       "@type": "BreadcrumbList",
